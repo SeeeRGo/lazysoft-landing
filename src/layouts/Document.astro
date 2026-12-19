@@ -96,17 +96,40 @@ const jsonLd = [...baseStructuredData, ...extraStructuredData];
         window.ym ||= function () { (window.ym.a ||= []).push(arguments); };
         window.ym.l = Date.now();
         ym(metrikaId, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: false });
+        // Keep the first render free of third-party work. Start tracking on intent
+        // or after the page settles, even when the visitor is only reading.
+        const triggers = new AbortController();
+        const options = { passive: true, signal: triggers.signal };
+        let timer;
         const loadAnalytics = () => {
+          if (triggers.signal.aborted) return;
+          triggers.abort();
+          clearTimeout(timer);
           const tag = document.createElement("script");
           tag.async = true;
           tag.fetchPriority = "low";
           tag.src = "https://mc.yandex.ru/metrika/tag.js";
           document.head.append(tag);
         };
+        for (const event of ["pointermove", "pointerdown", "keydown", "scroll", "focusin"]) {
+          window.addEventListener(event, loadAnalytics, options);
+        }
         window.addEventListener("load", () => {
-          if ("requestIdleCallback" in window) requestIdleCallback(loadAnalytics, { timeout: 1500 });
-          else setTimeout(loadAnalytics, 0);
-        }, { once: true });
+          timer = setTimeout(() => {
+            if ("requestIdleCallback" in window) requestIdleCallback(loadAnalytics, { timeout: 1000 });
+            else loadAnalytics();
+          }, 2000);
+        }, options);
+        // A very short visit may end before the JS counter starts. Use the same
+        // basic page-view pixel as the no-script fallback, without a second hit.
+        window.addEventListener("pagehide", (event) => {
+          if (event.persisted) return;
+          triggers.abort();
+          clearTimeout(timer);
+          fetch("https://mc.yandex.ru/watch/" + metrikaId, {
+            mode: "no-cors", credentials: "include", keepalive: true, cache: "no-store",
+          }).catch(() => {});
+        }, options);
       </script>
     )}
   </head>
