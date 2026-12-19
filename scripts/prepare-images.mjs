@@ -10,6 +10,11 @@ await sharp("public/lazysoft-logo.webp")
   .webp({ quality: 86, effort: 5 })
   .toFile(out + "/logo.webp");
 
+await sharp("public/coast/mark.webp")
+  .resize(64, 64)
+  .webp({ quality: 87, effort: 5 })
+  .toFile(out + "/mark.webp");
+
 for (const scene of ["pixel-palm", "real-palm"]) {
   for (const width of [768, 1088, 1440]) {
     await sharp("public/coast/" + scene + ".webp")

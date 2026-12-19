@@ -1,4 +1,5 @@
 ---
+import CoastFonts from "../components/coast/CoastFonts.astro";
 import { beachSizes, beachSrcset } from "../data/beach";
 
 export interface Props {
@@ -94,17 +95,13 @@ const jsonLd = [...baseStructuredData, ...extraStructuredData];
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
-    <link rel="icon" type="image/webp" href="/coast/mark.webp" />
-    <link
-      rel="preload"
-      href={coast ? "/coast/onest-cyrillic-wght-normal.woff2" : "/fonts/manrope-cyrillic-wght-normal.woff2"}
-      as="font" type="font/woff2" crossorigin
-    />
-    <link
-      rel="preload"
-      href={coast ? "/coast/onest-basic.woff2" : "/fonts/manrope-latin-wght-normal.woff2"}
-      as="font" type="font/woff2" crossorigin
-    />
+    <link rel="icon" type="image/webp" href={coast ? "/responsive/mark.webp" : "/coast/mark.webp"} />
+    {coast ? <CoastFonts /> : (
+      <>
+        <link rel="preload" href="/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+      </>
+    )}
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
     {metrikaId && (
       <script is:inline define:vars={{ metrikaId }}>
