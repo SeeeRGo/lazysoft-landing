@@ -5,21 +5,37 @@ const beach = q("#beach"),
   cases = q("#cases");
 const choices = all("#stylebar button"),
   valid = choices.map((b) => b.dataset.look);
-let look = "pixel";
 const key = "lazysoft.landscape";
-try {
-  let preferred = localStorage.getItem(key);
-  if (preferred === "real" || preferred === "model") look = "hybrid";
-  else if (valid.includes(preferred)) look = preferred;
-} catch {}
-function applyStyle(style) {
-  if (style === "hybrid")
-    for (const image of all("img[data-src]")) {
-      image.src = image.dataset.src;
-      image.removeAttribute("data-src");
+let look = document.body.dataset.look;
+const scenes = all("#cases, #tasks, #quality, .voyage, #contact");
+
+function loadScene(section) {
+  section.classList.add("near");
+  for (const image of section.querySelectorAll("img." + look + "view[data-src]")) {
+    if (image.dataset.srcset) image.srcset = image.dataset.srcset;
+    image.src = image.dataset.src;
+    image.removeAttribute("data-src");
+  }
+}
+
+if ("IntersectionObserver" in window) {
+  const approach = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      loadScene(entry.target);
+      approach.unobserve(entry.target);
     }
+  }, { rootMargin: "480px 0px" });
+  scenes.forEach((section) => approach.observe(section));
+} else {
+  scenes.forEach(loadScene);
+}
+
+function applyStyle(style) {
   look = style;
   document.body.dataset.look = style;
+  loadScene(beach);
+  scenes.filter((section) => section.classList.contains("near")).forEach(loadScene);
   choices.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.look === style)));
 }
 applyStyle(look);
@@ -308,13 +324,20 @@ let w,
   clock = 0,
   frame,
   glide = 0;
+// A font swap and ResizeObserver can report the same dimensions in one frame.
+let geometry;
 function size() {
   W = beach.clientWidth;
   H = beach.offsetHeight;
   initialWidth = sky.offsetWidth;
+  const casesHeight = cases.offsetHeight;
+  const viewport = document.documentElement.clientHeight;
+  const next = [look, reduce.matches, W, H, initialWidth, casesHeight, viewport].join(":");
+  if (next === geometry) return;
+  geometry = next;
   w = look === "pixel" ? round(min(540, max(190, W / 2.95))) : round(min(780, max(295, W / 1.76)));
   h = round((w * H) / W);
-  D = round((w * cases.offsetHeight) / W);
+  D = round((w * casesHeight) / W);
   S = round((max(145, min(240, W * 0.16)) * w) / W);
   for (let [can, ht] of [
     [ocean, h],
@@ -325,7 +348,7 @@ function size() {
     can.height = ht;
   }
   cases.style.setProperty("--surf", (S * W) / w + "px");
-  rest = max(0, H - document.documentElement.clientHeight);
+  rest = max(0, H - viewport);
   y0 = cases.getBoundingClientRect().top + scrollY;
   paint(clock, true);
 }
@@ -414,11 +437,11 @@ function paint(t, force) {
     const y = camera(p);
     plane(y, p, t);
   }
-  if ((dy < innerHeight + 20 && dy > -line.clientHeight) || force) surface(t, p);
-  if ((dy < innerHeight && dy > -cases.offsetHeight) || force) current(t, p);
+  if (dy < innerHeight + 20 && dy > -line.clientHeight) surface(t, p);
+  if (dy < innerHeight && dy > -cases.offsetHeight) current(t, p);
 }
 let last = 0,
-  dirty = true;
+  dirty = false;
 function tick(ms) {
   if (!document.hidden) {
     const anim = scrollY > rest + 0.38 * H && scrollY < y0 + cases.offsetHeight && !reduce.matches;

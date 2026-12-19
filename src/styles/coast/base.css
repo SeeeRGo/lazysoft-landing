@@ -91,6 +91,7 @@ nav a:hover {
 }
 .brand img {
   width: 0.68em;
+  height: 0.68em;
   clip-path: circle(43%);
   transform: translate(0.031em, 0.09em) scale(1.07);
   margin: 0 -0.013em 0 -0.007em;

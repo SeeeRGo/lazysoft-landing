@@ -8,7 +8,9 @@
     "dev": "astro dev",
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
     "preview": "astro preview",
-    "start": "node server.mjs"
+    "start": "node server.mjs",
+    "predev": "node scripts/prepare-images.mjs",
+    "prebuild": "node scripts/prepare-images.mjs"
   },
   "dependencies": {
     "@convex-dev/rate-limiter": "^0.3.2",
@@ -19,6 +21,7 @@
   "devDependencies": {
     "@types/node": "^26.2.0",
     "convex-test": "^0.0.56",
+    "sharp": "0.34.5",
     "typescript": "^7.0.2",
     "vitest": "^5.0.0"
   }

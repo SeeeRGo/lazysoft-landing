@@ -8,7 +8,7 @@ RUN npm ci
 COPY astro.config.mjs tsconfig.json ./
 COPY public ./public
 COPY src ./src
-COPY scripts/check-site.mjs ./scripts/check-site.mjs
+COPY scripts/check-site.mjs scripts/prepare-images.mjs ./scripts/
 
 ARG PUBLIC_YANDEX_METRIKA_ID
 ENV PUBLIC_YANDEX_METRIKA_ID=$PUBLIC_YANDEX_METRIKA_ID

@@ -50,7 +50,7 @@
 [data-look="pixel"] :is(.pixelview, canvas, #cases .bg) {
   image-rendering: pixelated;
 }
-[data-look="pixel"] #cases .bg {
+[data-look="pixel"] #cases.near .bg {
   background-image: url(/coast/reef.webp);
 }
 [data-look="pixel"] #stylebar {
@@ -69,7 +69,7 @@
 [data-look="hybrid"] #beach {
   background: #72dff9;
 }
-[data-look="hybrid"] #cases .bg {
+[data-look="hybrid"] #cases.near .bg {
   background-image: url(/coast/hybridreef.webp);
 }
 [data-look="hybrid"] :is(.primary, .write, .buttons button, #down) {

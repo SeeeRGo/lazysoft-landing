@@ -1,12 +1,28 @@
 <div class="travel">
   <section id="beach">
     <div class="sky" aria-hidden="true">
-      <img fetchpriority="high" src="/coast/pixel-palm.webp" class="pixelview" alt="" /><img
-        fetchpriority="high"
-        data-src="/coast/real-palm.webp"
-        class="hybridview"
-        alt=""
-      />
+      {["pixel", "real"].map((kind) => (
+        <img
+          class={kind === "pixel" ? "pixelview" : "hybridview"}
+          data-src={`/coast/${kind}-palm.webp`}
+          data-srcset={`/responsive/${kind}-palm-768.webp 768w, /responsive/${kind}-palm-1088.webp 1088w, /coast/${kind}-palm.webp 1672w`}
+          sizes="(max-width: 760px) 148vw, 100vw"
+          width="1672" height="941" fetchpriority="high" alt=""
+        />
+      ))}
+      <script is:inline>
+        // Select the saved landscape before the module and before either image is fetched.
+        (() => {
+          let hybrid = false;
+          try { hybrid = ["hybrid", "real", "model"].includes(localStorage.getItem("lazysoft.landscape")); } catch {}
+          document.body.dataset.look = hybrid ? "hybrid" : "pixel";
+          const hero = document.querySelector(hybrid ? ".sky .hybridview" : ".sky .pixelview");
+          hero.srcset = hero.dataset.srcset;
+          hero.src = hero.dataset.src;
+          hero.removeAttribute("data-src");
+        })();
+      </script>
+      <noscript><img class="pixelview" src="/coast/pixel-palm.webp" alt="" /></noscript>
     </div>
     <canvas id="ocean" aria-hidden="true"></canvas>
     <header>

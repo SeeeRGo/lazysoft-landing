@@ -10,3 +10,4 @@ dist/
 artifacts/*
 *.xlsx
 *.docx
+/public/responsive/
