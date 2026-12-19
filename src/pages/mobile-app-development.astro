@@ -1,12 +1,13 @@
 ---
+import DirectContact from "../components/DirectContact.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
-import "../styles/mvp.css";
+import "../styles/service-detail.css";
 import "../styles/mobile-app.css";
 
 const title = "Разработка мобильных приложений от 50 000 ₽ | Lazysoft";
 const description =
-  "Разработка мобильного приложения от 1 недели и 50 000 рублей. Опишите идею текстом или голосом — в течение 24 часов получите демо интерфейса и ТЗ с вариантами функций, сроков и стоимости.";
+  "Разработка мобильного приложения от 1 недели и 50 000 рублей. Обсудим идею, подберём платформы и определим объём первой версии, сроки и стоимость.";
 
 const structuredData = [
   {
@@ -30,7 +31,7 @@ const structuredData = [
     mainEntity: [
       {
         "@type": "Question",
-        name: "Что я получу в течение 24 часов?",
+        name: "Что входит в предварительный разбор?",
         acceptedAnswer: {
           "@type": "Answer",
           text: "Демонстрацию ключевого интерфейса и ТЗ с несколькими вариантами состава функций, ориентировочными сроками, стоимостью, рисками и этапами развития.",
@@ -64,8 +65,7 @@ const structuredData = [
       <p class="mvp-lead-badge"><span></span> Разработка мобильных приложений</p>
       <h1 id="mobile-app-title">Мобильное приложение.<br /><em>От 1 недели</em><br /><strong>и 50 000 ₽.</strong></h1>
       <p class="mvp-lead-lede">
-        Опишите идею обычными словами. В течение <strong>24 часов</strong> я пришлю демо ключевого интерфейса
-        и ТЗ с несколькими вариантами по функциям, срокам и стоимости.
+        Обсудим идею, наметим ключевые экраны и сравним варианты по функциям, срокам и стоимости.
       </p>
 
       <ul class="mvp-lead-value" aria-label="Что будет в результате">
@@ -78,69 +78,14 @@ const structuredData = [
       <p class="mvp-lead-fineprint">1 неделя и 50 000 ₽ — стартовая граница для небольшой согласованной версии, а не фиксированная цена любого приложения.</p>
     </div>
 
-    <aside class="mvp-request-card mobile-app-request-card">
-      <div class="mvp-request-heading">
-        <p>Заявка на разбор приложения</p>
-        <h2>Достаточно 2–3 предложений</h2>
-        <span>Можно написать или наговорить. Платформу и технический стек определим после разбора.</span>
-      </div>
-
-      <form data-mobile-request-form data-default-campaign="mobile_app_development" novalidate>
-        <label class="mvp-request-field mvp-request-idea">
-          <span>Какое приложение хотите сделать? <b>*</b></span>
-          <textarea name="idea" rows="4" minlength="20" maxlength="3000" required placeholder="Например: приложение для записи клиентов, где пользователь выбирает услугу и время, а администратор управляет расписанием..."></textarea>
-          <button type="button" class="mvp-voice-button" data-voice-button aria-label="Наговорить идею мобильного приложения">● Наговорить</button>
-        </label>
-
-        <fieldset class="mvp-contact-choice">
-          <legend>Куда прислать демо и ТЗ? <b>*</b></legend>
-          <div>
-            <label><input type="radio" name="contactMethod" value="telegram" checked /><span>Telegram</span></label>
-            <label><input type="radio" name="contactMethod" value="max" /><span>MAX</span></label>
-            <label><input type="radio" name="contactMethod" value="email" /><span>Почта</span></label>
-          </div>
-        </fieldset>
-
-        <label class="mvp-request-field mvp-contact-field">
-          <span data-contact-label>Ваш Telegram <b>*</b></span>
-          <input type="text" name="contact" required minlength="3" maxlength="200" autocomplete="off" placeholder="@username" data-contact-input />
-          <small data-contact-hint>Укажите @username или ссылку на профиль.</small>
-        </label>
-
-        <label class="mvp-honeypot" aria-hidden="true">
-          <span>Сайт</span><input type="text" name="website" tabindex="-1" autocomplete="off" />
-        </label>
-
-        <button class="mvp-request-submit" type="submit">
-          <span>Получить варианты приложения →</span>
-          <small>Демо и ТЗ придут в течение 24 часов</small>
-        </button>
-
-        <p class="mvp-request-privacy">Описание и контакт нужны только для подготовки ответа. Не добавляйте пароли, платёжные данные и данные третьих лиц.</p>
-        <p class="mvp-request-status" data-request-status hidden aria-live="polite"></p>
-      </form>
-
-      <div class="mvp-request-success" data-request-success hidden tabindex="-1">
-        <span>Идея отправлена ✓</span>
-        <h2>Вернусь с вариантами в течение 24 часов</h2>
-        <p>Подготовлю демонстрацию ключевого интерфейса и ТЗ с вариантами функций, сроков и стоимости. Если для оценки не хватит одной детали, сначала задам короткий вопрос.</p>
-      </div>
-
-      <div class="mvp-direct-contact" aria-label="Прямые контакты">
-        <p>Если вам не ответили в течение 24 часов, напишите напрямую.</p>
-        <a class="mvp-direct-button" href="https://t.me/SeeeRGo88" target="_blank" rel="noopener noreferrer" data-direct-contact="telegram">Написать напрямую →</a>
-        <div>
-          <a href="mailto:hello@lazysoft.ru?subject=Идея мобильного приложения" data-direct-contact="email">hello@lazysoft.ru</a>
-          <a href="https://t.me/SeeeRGo88" target="_blank" rel="noopener noreferrer" data-direct-contact="telegram">Telegram: @SeeeRGo88</a>
-          <a href="https://max.ru/" target="_blank" rel="noopener noreferrer" title="Откройте MAX и найдите контакт по номеру" data-direct-contact="max">MAX: +7 929 712-49-04</a>
-        </div>
-      </div>
-    </aside>
+    <DirectContact title="Обсудим приложение?">
+      Расскажите, кто будет пользоваться приложением и какую задачу человек должен решить с телефона. Вместе определим, что войдёт в первую версию.
+    </DirectContact>
   </section>
 
   <section class="mvp-explanation section" id="result" aria-labelledby="mobile-result-title">
     <div class="section-head">
-      <p class="kicker">Что будет через 24 часа</p>
+      <p class="kicker">Как выбрать объём разработки</p>
       <h2 id="mobile-result-title">Не одна цифра, а варианты первого релиза</h2>
     </div>
     <div class="mvp-variants">
@@ -152,7 +97,7 @@ const structuredData = [
   </section>
 
   <section class="mvp-simple-faq section" id="faq" aria-labelledby="mobile-faq-title">
-    <div class="section-head"><p class="kicker">Коротко об условиях</p><h2 id="mobile-faq-title">До отправки идеи</h2></div>
+    <div class="section-head"><p class="kicker">Коротко об условиях</p><h2 id="mobile-faq-title">Перед началом работы</h2></div>
     <div class="faq-list">
       <details><summary>Что именно я получу?</summary><p>Ссылку на демонстрацию ключевого интерфейса и ТЗ в PDF: варианты состава функций, пользовательские сценарии, ориентировочные сроки, стоимость, риски и открытые вопросы.</p></details>
       <details><summary>Что можно сделать от 50 000 ₽?</summary><p>Небольшую согласованную первую версию с одним ключевым сценарием. Авторизация, сложная серверная логика, платежи, карты, чаты и внешние интеграции могут увеличить объём и оцениваются отдельно.</p></details>
@@ -161,5 +106,4 @@ const structuredData = [
     </div>
   </section>
 
-  <script src="../scripts/mvp-brief.ts"></script>
 </SiteLayout>

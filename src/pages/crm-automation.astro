@@ -1,7 +1,8 @@
 ---
+import DirectContact from "../components/DirectContact.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
-import "../styles/mvp.css";
+import "../styles/service-detail.css";
 import "../styles/crm-automation.css";
 
 const title = "Доработка CRM и автоматизация процессов | Lazysoft";
@@ -70,69 +71,14 @@ const structuredData = [
       </ul>
 
       <p class="mvp-lead-fineprint">
-        За 6 часов пришлю схему автоматизации, демо ключевого интерфейса и варианты реализации.
+        После разговора предложу схему автоматизации и варианты реализации.
         Небольшая первая версия — <strong>от 3 рабочих дней и 10 000 ₽.</strong>
       </p>
     </div>
 
-    <aside class="mvp-request-card crm-request-card">
-      <div class="mvp-request-heading">
-        <p>Бесплатный предварительный разбор</p>
-        <h2>Чего не хватает вашей CRM?</h2>
-        <span>Назовите систему и опишите недостающую функцию обычными словами или голосом.</span>
-      </div>
-
-      <form data-crm-request-form data-default-campaign="crm_automation" novalidate>
-        <label class="mvp-request-field mvp-request-idea">
-          <span>Что используется сейчас и что нужно изменить? <b>*</b></span>
-          <textarea name="idea" rows="4" minlength="20" maxlength="3000" required placeholder="Например: работаем в коробочном Битрикс24. Нужен экран контроля дней без звонков и сообщений с фильтрами по сотруднику и виду коммуникации..."></textarea>
-          <button type="button" class="mvp-voice-button" data-voice-button aria-label="Наговорить описание доработки">● Наговорить</button>
-        </label>
-
-        <fieldset class="mvp-contact-choice">
-          <legend>Куда прислать анализ и оценку?</legend>
-          <div>
-            <label><input type="radio" name="contactMethod" value="telegram" checked /><span>Telegram</span></label>
-            <label><input type="radio" name="contactMethod" value="max" /><span>MAX</span></label>
-            <label><input type="radio" name="contactMethod" value="email" /><span>Почта</span></label>
-          </div>
-        </fieldset>
-
-        <label class="mvp-request-field mvp-contact-field">
-          <span data-contact-label>Ваш Telegram <b>*</b></span>
-          <input type="text" name="contact" required minlength="3" maxlength="200" autocomplete="off" placeholder="@username" data-contact-input />
-          <small data-contact-hint>Укажите @username или ссылку на профиль.</small>
-        </label>
-
-        <label class="mvp-honeypot" aria-hidden="true">
-          <span>Сайт</span><input type="text" name="website" tabindex="-1" autocomplete="off" />
-        </label>
-
-        <button class="mvp-request-submit" type="submit">
-          <span>Получить схему автоматизации →</span>
-          <small>Разбор и демо в течение 6 часов</small>
-        </button>
-
-        <p class="mvp-request-privacy">Описание и контакт нужны только для подготовки ответа. Не добавляйте пароли, клиентские базы и данные третьих лиц.</p>
-        <p class="mvp-request-status" data-request-status hidden aria-live="polite"></p>
-      </form>
-
-      <div class="mvp-request-success" data-request-success hidden tabindex="-1">
-        <span>Процесс отправлен ✓</span>
-        <h2>Вернусь со схемой в течение 6 часов</h2>
-        <p>Покажу, можно ли доработать текущую CRM, как будет выглядеть интерфейс и сколько займут разные варианты.</p>
-      </div>
-
-      <div class="mvp-direct-contact" aria-label="Прямые контакты">
-        <p>Если не ответил в течение 6 часов, напишите напрямую.</p>
-        <a class="mvp-direct-button" href="https://t.me/SeeeRGo88" target="_blank" rel="noopener noreferrer" data-direct-contact="telegram">Написать напрямую →</a>
-        <div>
-          <a href="mailto:hello@lazysoft.ru?subject=Автоматизация заявок" data-direct-contact="email">hello@lazysoft.ru</a>
-          <a href="https://t.me/SeeeRGo88" target="_blank" rel="noopener noreferrer" data-direct-contact="telegram">Telegram: @SeeeRGo88</a>
-          <a href="https://max.ru/" target="_blank" rel="noopener noreferrer" title="Откройте MAX и найдите контакт по номеру" data-direct-contact="max">MAX: +7 929 712-49-04</a>
-        </div>
-      </div>
-    </aside>
+    <DirectContact title="Что хочется упростить в CRM?">
+      Напишите, какой CRM вы пользуетесь и что приходится делать вручную. Разберём один пример и выберем, с чего начать.
+    </DirectContact>
   </section>
 
   <section class="section crm-capabilities" id="capabilities" aria-labelledby="crm-capabilities-title">
@@ -201,7 +147,7 @@ const structuredData = [
   </section>
 
   <section class="mvp-simple-faq section" id="faq" aria-labelledby="crm-faq-title">
-    <div class="section-head"><p class="kicker">До отправки процесса</p><h2 id="crm-faq-title">Короткие ответы</h2></div>
+    <div class="section-head"><p class="kicker">До начала работы</p><h2 id="crm-faq-title">Короткие ответы</h2></div>
     <div class="faq-list">
       <details><summary>Обязательно ли разрабатывать CRM с нуля?</summary><p>Нет. Если бизнес уже работает в Битрикс24 или другой системе, сначала рассматриваем доработку: приложение, модуль, отчёт, интеграцию или связанный веб-инструмент.</p></details>
       <details><summary>Можно повторить недостающую функцию приложения из маркета?</summary><p>Можно независимо реализовать тот же бизнес-сценарий без копирования чужого кода и фирменного интерфейса. Но сначала стоит проверить, нельзя ли дешевле расширить или интегрировать уже найденное приложение.</p></details>
@@ -211,5 +157,4 @@ const structuredData = [
     </div>
   </section>
 
-  <script src="../scripts/mvp-brief.ts"></script>
 </SiteLayout>

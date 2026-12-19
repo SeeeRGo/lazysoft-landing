@@ -1,13 +1,38 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
-import { automationPhase, jobStatus, jobKind, clientEvent, demoOption, demoId, sourceVariant, workStage } from "./automationModel";
 import { portfolioContent } from './portfolioModel';
+
+// Retain the original table validators and indexes for archived data.
+
+const automationPhase = v.union(
+  v.literal("queued"), v.literal("generating"), v.literal("review"),
+  v.literal("revision_queued"), v.literal("revising"), v.literal("complete"), v.literal("failed"),
+);
+const jobStatus = v.union(v.literal("queued"), v.literal("running"), v.literal("succeeded"), v.literal("failed"));
+const workStage = v.union(v.literal("designing"), v.literal("checking"), v.literal("publishing"));
+const jobKind = v.union(v.literal("initial"), v.literal("revision"));
+const demoId = v.union(v.literal("1"), v.literal("2"), v.literal("3"));
+const demoOption = v.object({ id: demoId, title: v.string(), demoUrl: v.string() });
+const sourceVariant = v.object({ id: demoId, storageId: v.id("_storage") });
+const clientEvent = v.union(
+  v.literal("source_purchase_requested"),
+  v.literal("offer_purchase_requested"), v.literal("demo_selected"),
+  v.literal("viewed"), v.literal("opened_pdf"), v.literal("opened_demo"),
+  v.literal("revision_requested"), v.literal("accepted"), v.literal("development_requested"),
+  v.literal("checkout_started"), v.literal("payment_succeeded"), v.literal("source_downloaded"),
+  v.literal("request_received"), v.literal("generation_started"),
+  v.literal("result_ready"), v.literal("generation_failed"),
+  v.literal("client_notification_reminder"),
+  v.literal("delivery_failed"), v.literal("messenger_connected"),
+  v.literal("planning_survey_completed"),
+);
 
 export default defineSchema({
   portfolioAccess: defineTable({slug:v.string(),epoch:v.number(),keyHash:v.string()}).index('by_slug',['slug']),
   portfolioHistory: defineTable({slug:v.string(),event:v.string(),createdAt:v.number(),version:v.optional(v.number()),content:v.optional(portfolioContent)}).index('by_slug',['slug']).index('by_slug_version',['slug','version']),
   portfolios: defineTable({ slug: v.string(), content: portfolioContent, version: v.number() }).index('by_slug', ['slug']),
   portfolioAssets: defineTable({ slug: v.string(), storageId: v.id('_storage'), type: v.string(), size: v.number() }).index('by_slug', ['slug']).index('by_storage', ['storageId']),
+  // Historical records only. No handlers read or write these tables.
   mvpRequests: defineTable({
     requestId: v.string(),
     idea: v.string(),

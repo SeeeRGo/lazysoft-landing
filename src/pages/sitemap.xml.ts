@@ -1,7 +1,7 @@
 import { apps, services } from "../data/catalog";
 
 const site = "https://lazysoft.ru";
-const staticPaths = ["/", "/services/", "/about/", "/articles/", "/contact/", "/sayt-po-idee/", "/crm-automation/", "/mobile-app-development/"];
+const staticPaths = ["/", "/services/", "/about/", "/articles/", "/contact/", "/crm-automation/", "/mobile-app-development/"];
 
 export const GET = () => {
   const urls = [

@@ -10,17 +10,22 @@ const pages = new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) 
   assert.equal(new URL(url).origin, base);
   return new URL(url).pathname;
 }));
-for (const path of ["/", "/articles/", "/about/", "/contact/", "/services/", "/sayt-po-idee/", "/apps/script-factory/"]) {
+for (const path of ["/", "/articles/", "/about/", "/contact/", "/services/", "/apps/script-factory/"]) {
   assert(pages.has(path), path);
 }
 assert(!pages.has("/apps/"));
-for (const path of ["/request/", "/request-admin/"]) {
+for (const path of ["/request/", "/request-admin/", "/sayt-po-idee/", "/mvp-za-3-dnya/"]) {
   assert(!pages.has(path));
-  assert.match(await load(path + "index.html"), /name="robots" content="noindex/);
+  await assert.rejects(access(join("dist", path, "index.html")), {code:"ENOENT"});
 }
 for (const path of pages) {
   const page = await load(path + "index.html");
   assert(page.includes('rel="canonical" href="' + base + path + '"'), path);
+  assert.doesNotMatch(page, /(?:href|src|action)="\/(?:request(?:-admin)?|sayt-po-idee|mvp-za-3-dnya|api)(?:\/|[?#"])/);
+  assert.doesNotMatch(page, /<form(?![^>]*method="dialog")/i);
+  if (["/", "/contact/", "/crm-automation/", "/mobile-app-development/"].includes(path)) {
+    assert(page.includes('href="https://t.me/SeeeRGo88"') && page.includes('href="mailto:hello@lazysoft.ru"'),path);
+  }
   assert.match(page, /<title>[^<]+<\/title>/);
   assert(!page.includes('name="robots" content="noindex'), path);
 }

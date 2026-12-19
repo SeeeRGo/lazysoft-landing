@@ -8,6 +8,5 @@ dist/
 .local/
 .kilocode/
 artifacts/*
-!artifacts/examples/
 *.xlsx
 *.docx

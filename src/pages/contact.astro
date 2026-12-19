@@ -1,4 +1,5 @@
 ---
+import DirectContact from "../components/DirectContact.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 
@@ -18,12 +19,9 @@ const description =
         описать пользователя, текущий процесс и результат, который хочется получить.
       </p>
     </div>
-    <aside class="contact-direct-card">
-      <span>Написать напрямую</span>
-      <a href="mailto:hello@lazysoft.ru">hello@lazysoft.ru</a>
-      <p>Укажите в письме удобный способ связи. Репозитории и технический контекст можно приложить ссылками.</p>
-      <a class="btn btn-primary" href="mailto:hello@lazysoft.ru?subject=Задача для Lazysoft">Написать письмо →</a>
-    </aside>
+    <DirectContact title="Напишите мне напрямую">
+      Для начала хватит пары предложений. Я уточню детали и предложу следующий шаг.
+    </DirectContact>
   </section>
 
   <section class="section brief-section">
