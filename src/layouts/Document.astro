@@ -95,11 +95,12 @@ const jsonLd = [...baseStructuredData, ...extraStructuredData];
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
-    <link rel="icon" type="image/webp" href={coast ? "/responsive/mark.webp" : "/coast/mark.webp"} />
+    <link rel="icon" type="image/webp" href="/responsive/mark.webp" />
     {coast ? <CoastFonts /> : (
       <>
         <link rel="preload" href="/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
         <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
       </>
     )}
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
