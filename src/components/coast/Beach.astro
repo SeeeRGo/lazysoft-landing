@@ -1,20 +1,23 @@
+---
+import { beachSizes, beachSrcset } from "../../data/beach";
+import Icon from "./Icon.astro";
+---
+
 <div class="travel">
   <section id="beach">
     <div class="sky" aria-hidden="true">
-      {["pixel", "real"].map((kind) => (
+      {(["pixel", "real"] as const).map((kind) => (
         <img
           class={kind === "pixel" ? "pixelview" : "hybridview"}
           data-src={`/coast/${kind}-palm.webp`}
-          data-srcset={`/responsive/${kind}-palm-768.webp 768w, /responsive/${kind}-palm-1088.webp 1088w, /coast/${kind}-palm.webp 1672w`}
-          sizes="(max-width: 760px) 148vw, 100vw"
+          data-srcset={beachSrcset(kind)}
+          sizes={beachSizes}
           width="1672" height="941" fetchpriority="high" alt=""
         />
       ))}
       <script is:inline>
-        // Select the saved landscape before the module and before either image is fetched.
         (() => {
-          let hybrid = false;
-          try { hybrid = ["hybrid", "real", "model"].includes(localStorage.getItem("lazysoft.landscape")); } catch {}
+          const hybrid = document.documentElement.dataset.landscape === "hybrid";
           document.body.dataset.look = hybrid ? "hybrid" : "pixel";
           const hero = document.querySelector(hybrid ? ".sky .hybridview" : ".sky .pixelview");
           hero.srcset = hero.dataset.srcset;
@@ -32,7 +35,7 @@
           >О студии</a
         ><a href="/articles/">Статьи</a>
       </nav>
-      <a class="write" href="#contact">Написать <i>↗</i></a>
+      <a class="write" href="#contact">Написать <i><Icon name="diagonal" /></i></a>
     </header>
     <div class="intro">
       <h1>Пусть работает софт.<br /> А вы — чуть меньше.</h1>
@@ -41,7 +44,7 @@
         детали. Показываю рабочие версии, быстро вношу правки и лично отвечаю за качество.
       </p>
       <div class="actions">
-        <a class="primary" href="#contact">Обсудить задачу <i>→</i></a><a class="under" href="#cases"
+        <a class="primary" href="#contact">Обсудить задачу <i><Icon name="right" /></i></a><a class="under" href="#cases"
           >Смотреть кейсы</a>
       </div>
     </div>

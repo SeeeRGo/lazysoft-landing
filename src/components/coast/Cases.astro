@@ -1,3 +1,7 @@
+---
+import Icon from "./Icon.astro";
+---
+
 <section id="cases">
   <div class="bg"></div><canvas id="surface" aria-hidden="true"></canvas><canvas id="life" aria-hidden="true"
   ></canvas>
@@ -6,8 +10,8 @@
       <div class="heading">
         <h2>Избранные кейсы</h2>
         <div class="buttons">
-          <span class="counter">01 / 02</span><button class="prev" aria-label="Предыдущий проект">←</button
-          ><button class="next" aria-label="Следующий проект">→</button>
+          <span class="counter">01 / 02</span><button class="prev" aria-label="Предыдущий проект"><Icon name="left" /></button
+          ><button class="next" aria-label="Следующий проект"><Icon name="right" /></button>
         </div>
       </div>
       <div id="casesList" aria-live="polite">
@@ -18,30 +22,30 @@
             aria-label="Пример задания из 1С. Сервис скачал отчёт с сайта, сохранил на диск и проверил файл. Результат доставлен со второй попытки."
           >
             <div class="job-panel">
-              <div class="dots"><s></s><s></s><s></s>　Script Factory</div>
+              <div class="dots"><s></s><s></s><s></s>Script Factory</div>
               <div class="job-body">
                 <strong>Задание № 42</strong>
-                <div>1С <span>→</span> Компьютер</div>
-                <div class="job-line"><b>✓</b> Отчёт скачан</div>
-                <div class="job-line"><b>✓</b> Сохранён на диск</div>
-                <div class="job-line"><b>✓</b> Файл проверен</div>
+                <div>1С <span><Icon name="right" /></span> Компьютер</div>
+                <div class="job-line"><b><Icon name="check" /></b> Отчёт скачан</div>
+                <div class="job-line"><b><Icon name="check" /></b> Сохранён на диск</div>
+                <div class="job-line"><b><Icon name="check" /></b> Файл проверен</div>
               </div>
             </div>
             <div class="receipt">
               <div class="receipt-title"><b>1С</b> Доставка результата</div>
               <div><small>01</small> Нет связи</div>
-              <div><small>02</small> Доставлено <strong>✓</strong></div>
+              <div><small>02</small> Доставлено <strong><Icon name="check" /></strong></div>
             </div>
           </div>
           <div class="story">
-            <div class="meta">Script Factory　 /　 2026</div>
+            <div class="meta">Script Factory <span class="divider">/</span> 2026</div>
             <h3>Задачи на компьютере по команде из 1С</h3>
             <p>
               Сотрудник запускает задачу из 1С. Дальше Script Factory всё делает сам. Например, скачивает
               отчёт с сайта, сохраняет его в нужную папку на компьютере, проверяет файл и сообщает результат в
               1С.
             </p>
-            <button class="under more" aria-haspopup="dialog">Разобрать проект <i>↗</i></button>
+            <button class="under more" aria-haspopup="dialog">Разобрать проект <i><Icon name="diagonal" /></i></button>
           </div>
           <template>
             <h3 id="case-name">Что делать, если 1С не ответила?</h3>
@@ -73,19 +77,19 @@
               <div class="reply"><b>ИИ</b><div class="reply-lines"></div></div>
             </div>
             <div class="sources-sheet">
-              <strong>5 источников <span>⌃</span></strong>
+              <strong>5 источников <span><Icon name="chevron" /></span></strong>
               <div>Семинар РКН <small>1 сентября 2022</small></div>
               <div>Практика <small>Уведомления</small></div>
             </div>
           </div>
           <div class="story">
-            <div class="meta">ИИ-консультант　 /　 152-ФЗ</div>
+            <div class="meta">ИИ-консультант <span class="divider">/</span> 152-ФЗ</div>
             <h3>Как проверить ответ ИИ о персональных данных?</h3>
             <p>
               Вы задаёте вопрос своими словами. Сервис ищет разъяснения Роскомнадзора и составляет ответ. Под
               ним можно раскрыть источники и сверить детали.
             </p>
-            <button class="under more" aria-haspopup="dialog">Разобрать проект <i>↗</i></button>
+            <button class="under more" aria-haspopup="dialog">Разобрать проект <i><Icon name="diagonal" /></i></button>
           </div>
           <template>
             <h3 id="case-name">Один вопрос, разные формулировки</h3>

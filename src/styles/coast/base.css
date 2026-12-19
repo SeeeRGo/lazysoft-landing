@@ -122,6 +122,11 @@ nav a:hover {
   padding: 0.75vw 1.26vw;
   box-shadow: 0.28vw 0.28vw var(--ink);
 }
+.coast-icon {
+  vertical-align: -.14em;
+  flex: none;
+  pointer-events: none;
+}
 i {
   font-style: normal;
   font-size: 1.3em;
@@ -530,6 +535,8 @@ dialog a {
   background: #112e39;
   color: #fff;
 }
+.meta .divider { margin-inline: 1em; }
+.dots s:last-of-type { margin-right: calc(1em + 1cqw); }
 .job-panel .dots {
   font-size: 2.55cqw;
 }

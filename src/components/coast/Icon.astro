@@ -1,0 +1,18 @@
+---
+const paths = {
+  right: "M3 12h18m-7-7 7 7-7 7",
+  left: "M21 12H3m7-7-7 7 7 7",
+  diagonal: "M5 19 19 5M6 5h13v13",
+  check: "m4 12 5 5L20 6",
+  chevron: "m5 15 7-7 7 7",
+};
+interface Props { name: keyof typeof paths }
+const { name } = Astro.props;
+---
+<svg
+  class="coast-icon" width="1em" height="1em" viewBox="0 0 24 24"
+  fill="none" stroke="currentColor" stroke-width="2.25"
+  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+>
+  <path d={paths[name]} />
+</svg>

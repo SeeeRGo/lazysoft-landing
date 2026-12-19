@@ -4,19 +4,21 @@
 @import "./depth.css";
 @import "./quality.css";
 @import "./return.css";
+/* Onest Latin subset with the code points below, generated with fontTools.subset
+   from onest-latin-wght-normal.woff2 (44613d2). Keep variable weights and kerning. */
 @font-face {
   font-family: Onest;
-  src: url(/coast/onest-latin-wght-normal.woff2) format("woff2");
+  src: url(/coast/onest-basic.woff2) format("woff2");
   font-weight: 100 900;
   font-display: swap;
-  unicode-range: U+0000-03FF, U+2000-FFFF;
+  unicode-range: U+0020-007E, U+00A0-00BB, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212;
 }
 @font-face {
   font-family: Onest;
   src: url(/coast/onest-cyrillic-wght-normal.woff2) format("woff2");
   font-weight: 100 900;
   font-display: swap;
-  unicode-range: U+0400-052F;
+  unicode-range: U+0400-052F, U+2116;
 }
 [data-look="pixel"] img.hybridview,
 [data-look="hybrid"] img.pixelview {

@@ -1,4 +1,6 @@
 ---
+import { beachSizes, beachSrcset } from "../data/beach";
+
 export interface Props {
   coast?: boolean;
   title: string;
@@ -61,6 +63,20 @@ const jsonLd = [...baseStructuredData, ...extraStructuredData];
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {coast && (
+      <script is:inline define:vars={{ beachSizes, pixel: beachSrcset("pixel"), real: beachSrcset("real") }}>
+        let hybrid = false;
+        try { hybrid = ["hybrid", "real", "model"].includes(localStorage.getItem("lazysoft.landscape")); } catch {}
+        document.documentElement.dataset.landscape = hybrid ? "hybrid" : "pixel";
+        const link = document.createElement("link");
+        link.rel = "preload";
+        link.as = "image";
+        link.fetchPriority = "high";
+        link.imageSizes = beachSizes;
+        link.imageSrcset = hybrid ? real : pixel;
+        document.head.append(link);
+      </script>
+    )}
     <title>{title}</title>
     {import.meta.env.PUBLIC_BUILD_SHA && <meta name="build" content={import.meta.env.PUBLIC_BUILD_SHA} />}
     <meta name="description" content={description} />
@@ -86,7 +102,7 @@ const jsonLd = [...baseStructuredData, ...extraStructuredData];
     />
     <link
       rel="preload"
-      href={coast ? "/coast/onest-latin-wght-normal.woff2" : "/fonts/manrope-latin-wght-normal.woff2"}
+      href={coast ? "/coast/onest-basic.woff2" : "/fonts/manrope-latin-wght-normal.woff2"}
       as="font" type="font/woff2" crossorigin
     />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>

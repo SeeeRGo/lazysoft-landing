@@ -49,12 +49,13 @@ for (const [, url] of home.matchAll(/(?:href|src)="([/#][^"]+)"/g)) {
 }
 // Catch missing responsive files and accidental full-size images in the initial payload.
 for (const kind of ["pixel", "real"]) {
-  for (const width of [768, 1088]) {
+  for (const width of [768, 1088, 1440]) {
     const path = "/responsive/" + kind + "-palm-" + width + ".webp";
     assert(home.includes(path + " " + width + "w"), path);
-    assert((await stat(join("dist", path))).size < 120 * 1024, path);
+    assert((await stat(join("dist", path))).size < (width === 1440 ? 180 : 95) * 1024, path);
   }
 }
+assert((await stat("dist/coast/onest-basic.woff2")).size < 24 * 1024);
 assert((await stat("dist/responsive/logo.webp")).size < 12 * 1024);
 assert(!home.match(/<img[^>]*\ssrc="\/coast\/(?:real-palm|pixel-sub|break|repaired)\.webp"/));
 console.log("Checked homepage assets, navigation, canonical URLs and", pages.size, "public pages");

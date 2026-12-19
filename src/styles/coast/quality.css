@@ -69,8 +69,11 @@
   margin-left: auto;
 }
 .step button[aria-expanded="true"]:after {
-  content: "→";
-  color: #ff987b;
+  content: "";
+  width: 1em;
+  height: 1em;
+  background: #ff987b;
+  clip-path: polygon(0 45%, 78% 45%, 51% 18%, 59% 10%, 100% 50%, 59% 90%, 51% 82%, 78% 55%, 0 55%);
 }
 .step button[aria-expanded="true"],
 .step button:hover {

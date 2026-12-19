@@ -1,3 +1,7 @@
+---
+import Icon from "./Icon.astro";
+---
+
 <section id="tasks" aria-labelledby="process-title">
   <div class="deep-water" aria-hidden="true">
     <img data-src="/coast/pixel-sub.webp" class="pixelview" loading="lazy" alt="" />
@@ -13,7 +17,7 @@
           появлялась сделка с контактами клиента и задачей на звонок.
         </p>
         <button type="button" class="under" id="show-order" aria-haspopup="dialog"
-          >Пройти путь заявки <i>↗</i></button
+          >Пройти путь заявки <i><Icon name="diagonal" /></i></button
         >
       </details>
       <details name="need">
@@ -37,7 +41,7 @@
           черновик, сверит его с источником и решит, что отправить клиенту.
         </p>
         <button type="button" class="under" id="show-rag" aria-haspopup="dialog"
-          >Как устроен ИИ-консультант <i>↗</i></button
+          >Как устроен ИИ-консультант <i><Icon name="diagonal" /></i></button
         >
       </details>
       <details name="need">
@@ -49,7 +53,7 @@
       </details>
     </div>
     <footer>
-      <a href="#contact" class="primary">Обсудить задачу <i>→</i></a><a class="under" href="#quality"
+      <a href="#contact" class="primary">Обсудить задачу <i><Icon name="right" /></i></a><a class="under" href="#quality"
         >Как проверяю качество <i>↓</i></a>
     </footer>
   </div>
