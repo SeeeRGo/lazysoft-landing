@@ -1,0 +1,110 @@
+---
+export interface Props {
+  coast?: boolean;
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  image?: string;
+  pageType?: "website" | "article";
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  image = "/lazysoft-logo.webp",
+  pageType = "website",
+  structuredData,
+  noindex = false,
+  coast = false,
+} = Astro.props;
+
+const siteUrl = "https://lazysoft.ru";
+const canonical = new URL(canonicalPath, siteUrl).toString();
+const socialImage = new URL(image, siteUrl).toString();
+const metrikaValue = String(import.meta.env.PUBLIC_YANDEX_METRIKA_ID || "").trim();
+const metrikaId = /^\d+$/.test(metrikaValue) ? Number(metrikaValue) : null;
+const baseStructuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Lazysoft",
+    alternateName: "lazysoft",
+    url: siteUrl,
+    inLanguage: "ru-RU",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Lazysoft",
+    url: siteUrl,
+    logo: `${siteUrl}/lazysoft-logo.webp`,
+    slogan: "Пусть работает софт. А вы — чуть меньше.",
+    sameAs: [
+      "https://github.com/SeeeRGo/",
+      "https://habr.com/ru/users/SeeeRgo/articles/",
+    ],
+  },
+];
+const extraStructuredData = structuredData
+  ? Array.isArray(structuredData)
+    ? structuredData
+    : [structuredData]
+  : [];
+const jsonLd = [...baseStructuredData, ...extraStructuredData];
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    {import.meta.env.PUBLIC_BUILD_SHA && <meta name="build" content={import.meta.env.PUBLIC_BUILD_SHA} />}
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large"} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:type" content={pageType} />
+    <meta property="og:site_name" content="Lazysoft" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content="Черепаха Lazysoft отдыхает с ноутбуком" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <link rel="icon" type="image/webp" href="/coast/mark.webp" />
+    {coast ? (
+      <link rel="preload" href="/coast/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    ) : (<>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,400..700&family=Space+Mono:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    </>)}
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+    {metrikaId && (
+      <script is:inline define:vars={{ metrikaId }}>
+        window.__YANDEX_METRIKA_ID__ = metrikaId;
+        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+          m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+          k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+        (window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
+        ym(metrikaId,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:false});
+      </script>
+    )}
+  </head>
+  <body data-theme={coast ? "sea" : undefined} data-look={coast ? "pixel" : undefined}>
+    {metrikaId && (
+      <noscript><div><img src={`https://mc.yandex.ru/watch/${metrikaId}`} style="position:absolute;left:-9999px" alt="" /></div></noscript>
+    )}
+    <slot />
+  </body>
+</html>

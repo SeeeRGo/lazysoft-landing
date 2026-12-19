@@ -1,0 +1,24 @@
+@import "./base.css";
+@import "./dive.css";
+@import "./themes.css";
+@import "./depth.css";
+@import "./quality.css";
+@import "./return.css";
+@font-face {
+  font-family: Onest;
+  src: url(/coast/onest-latin-wght-normal.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-03FF, U+2000-FFFF;
+}
+@font-face {
+  font-family: Onest;
+  src: url(/coast/onest-cyrillic-wght-normal.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0400-052F;
+}
+[data-look="pixel"] img.hybridview,
+[data-look="hybrid"] img.pixelview {
+  display: none;
+}

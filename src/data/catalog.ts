@@ -15,7 +15,6 @@ export interface Service {
   problems: string[];
   deliverables: string[];
   useCases: string[];
-  relatedApps: string[];
   faq: FaqItem[];
 }
 
@@ -71,7 +70,6 @@ export const services: Service[] = [
       "Сервис обработки заявок и документов",
       "Интерфейс аналитики и отчётности",
     ],
-    relatedApps: ["script-factory", "linkedin-intelligence"],
     faq: [
       {
         question: "Можно начать с небольшой версии?",
@@ -122,7 +120,6 @@ export const services: Service[] = [
       "Последовательный запуск внутренних сценариев",
       "Синхронизация данных между сервисами",
     ],
-    relatedApps: ["script-factory", "swagger-converter"],
     faq: [
       {
         question: "Автоматизация обязательно заменяет текущие системы?",
@@ -173,7 +170,6 @@ export const services: Service[] = [
       "Заполнение повторяющихся форм",
       "Корпоративный помощник для внутреннего веб-сервиса",
     ],
-    relatedApps: ["swagger-converter", "calendar-integrator"],
     faq: [
       {
         question: "Можно сделать расширение только для сотрудников?",
@@ -224,7 +220,6 @@ export const services: Service[] = [
       "Проверка нового способа автоматизации",
       "Рабочая версия вместо презентационного прототипа",
     ],
-    relatedApps: ["linkedin-intelligence", "script-factory"],
     faq: [
       {
         question: "MVP — это одноразовый прототип?",
@@ -251,8 +246,8 @@ export const apps: App[] = [
     title: "Script Factory",
     seoTitle: "Script Factory — управление повторяемыми сценариями | Lazysoft",
     description:
-      "Сервис выполняет цепочки сценариев, управляет очередью и собирает результаты каждого шага в одном интерфейсе.",
-    benefit: "Повторяемые сценарии выполняются сами",
+      "Автоматизация работы на компьютере из 1С. Сценарий объединяет действия на сайтах, работу с файлами и отправку результата в 1С.",
+    benefit: "Задачи на компьютере по команде из 1С",
     year: "2026",
     category: "Автоматизация процессов",
     status: "Открытый репозиторий",
@@ -263,10 +258,10 @@ export const apps: App[] = [
     solution:
       "Script Factory объединяет шаги в управляемую цепочку, выполняет их через очередь и сохраняет состояние процесса в одном месте.",
     workflow: [
-      "Пользователь выбирает или настраивает цепочку сценариев.",
-      "Сервис помещает выполнение в очередь и запускает шаги последовательно.",
+      "Сотрудник запускает задачу из 1С.",
+      "Сервис ставит задачу в очередь, выполняет действия в браузере и обрабатывает файлы на компьютере.",
       "Статус и результат каждого шага сохраняются для проверки.",
-      "Готовый результат можно забрать без ручного контроля каждого запуска.",
+      "Сервис возвращает результат в 1С. При сбое связи он может повторить отправку.",
     ],
     capabilities: [
       "Цепочки повторяемых сценариев",
@@ -416,8 +411,8 @@ export const apps: App[] = [
 
 export const navLinks = [
   { href: "/services/", label: "Услуги" },
-  { href: "/apps/", label: "Приложения" },
-  { href: "/about/", label: "О разработчике" },
+  { href: "/#cases", label: "Кейсы" },
+  { href: "/about/", label: "О студии" },
   { href: "/articles/", label: "Статьи" },
 ];
 
@@ -461,4 +456,3 @@ export const articles = [
 ];
 
 export const getService = (slug: string) => services.find((service) => service.slug === slug);
-export const getApp = (slug: string) => apps.find((app) => app.slug === slug);

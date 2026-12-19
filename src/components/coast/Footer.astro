@@ -1,0 +1,31 @@
+<footer class="shore-links">
+  <a href="#beach" class="brand" aria-label="Lazysoft, на главную"
+    >lazys<img src="/coast/mark.webp" alt="o" />ft</a
+  >
+  <div class="foot-nav">
+    <a href="/services/">Услуги</a>
+    <a href="#cases">Кейсы</a>
+    <a href="https://github.com/SeeeRGo/" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="https://habr.com/ru/users/SeeeRgo/articles/" target="_blank" rel="noopener">Хабр ↗</a>
+  </div>
+  <button type="button" class="under" id="back-to-beach">На пляж ↑</button>
+</footer>
+<dialog id="case-detail" aria-labelledby="case-name">
+  <button class="close" aria-label="Закрыть">×</button><div id="info"></div><a class="under" href="#contact"
+    >Обсудить похожую задачу <i>→</i></a>
+</dialog>
+<dialog id="example" aria-labelledby="order-title">
+  <form method="dialog"><button class="close" aria-label="Закрыть пример">×</button></form>
+  <h3 id="order-title">Путь заявки</h3>
+  <p>
+    Клиент заказал замер на сайте. Посмотрите, что увидит менеджер в CRM, если заявка придёт дважды или
+    пропадёт связь.
+  </p>
+  <div class="scenarios" role="group" aria-label="Сценарий проверки">
+    <button aria-pressed="true">Новая заявка</button>
+    <button aria-pressed="false">Повтор</button>
+    <button aria-pressed="false">Сбой связи</button>
+  </div>
+  <ol class="trace" aria-live="polite" aria-atomic="true"></ol>
+  <small>Учебный пример. Данные никуда не отправляются.</small>
+</dialog>

@@ -3,7 +3,7 @@ import type { GetStaticPaths } from "astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import ContactBand from "../../components/ContactBand.astro";
-import { apps, services, type Service } from "../../data/catalog";
+import { services, type Service } from "../../data/catalog";
 
 export const getStaticPaths = (() =>
   services.map((service) => ({ params: { slug: service.slug }, props: { service } }))) satisfies GetStaticPaths;
@@ -13,7 +13,6 @@ interface Props {
 }
 
 const { service } = Astro.props;
-const relatedApps = apps.filter((app) => service.relatedApps.includes(app.slug));
 const canonicalPath = `/services/${service.slug}/`;
 const structuredData = [
   {
@@ -106,24 +105,9 @@ const structuredData = [
     </div>
   </section>
 
-  {relatedApps.length > 0 && (
-    <section class="section related-section">
-      <div class="section-head">
-        <p class="kicker">Практика</p>
-        <h2>Похожие задачи в приложениях</h2>
-      </div>
-      <div class="related-grid">
-        {relatedApps.map((app) => (
-          <a class="related-card" href={`/apps/${app.slug}/`}>
-            <span>{app.category}</span>
-            <h3>{app.title}</h3>
-            <p>{app.description}</p>
-            <strong>Открыть проект →</strong>
-          </a>
-        ))}
-      </div>
-    </section>
-  )}
+  <section class="section related-section">
+    <a class="btn btn-ghost" href="/#cases">Посмотреть кейсы →</a>
+  </section>
 
   <section class="section faq-section">
     <div class="section-head"><p class="kicker">Коротко о главном</p><h2>Вопросы и ответы</h2></div>

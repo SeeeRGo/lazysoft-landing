@@ -1,0 +1,208 @@
+.sky {
+  aspect-ratio: 16/9;
+}
+.sky img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  opacity: 0;
+}
+[data-look="pixel"] .sky .pixelview,
+[data-look="hybrid"] .sky .hybridview {
+  opacity: 1;
+}
+#stylebar {
+  position: fixed;
+  right: 3.3vw;
+  top: clamp(16px, 2.1vw, 48px);
+  z-index: 30;
+  background: #fffef4f5;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: #0a3735;
+  box-shadow: 0 3px 20px #04263626;
+  backdrop-filter: blur(14px);
+  padding: 4px;
+  border-radius: 32px;
+  font-size: clamp(13px, 1.08vw, 21px);
+}
+#stylebar button {
+  display: flex;
+  min-width: 4.35em;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-weight: 625;
+  border-radius: 32px;
+  padding: 0.68em 0.9em;
+  line-height: 1.04;
+}
+#stylebar button:hover {
+  background: #dcece7;
+}
+#stylebar button[aria-pressed="true"] {
+  background: #053e3c;
+  color: white;
+}
+
+[data-look="pixel"] :is(.pixelview, canvas, #cases .bg) {
+  image-rendering: pixelated;
+}
+[data-look="pixel"] #cases .bg {
+  background-image: url(/coast/reef.webp);
+}
+[data-look="pixel"] #stylebar {
+  border-radius: 0;
+  box-shadow:
+    0 0 0 2px var(--ink),
+    0.24vw 0.24vw 0 2px var(--ink);
+}
+[data-look="pixel"] #stylebar button {
+  border-radius: 0;
+}
+[data-look="hybrid"] {
+  --ink: #0c3234;
+  color: var(--ink);
+}
+[data-look="hybrid"] #beach {
+  background: #72dff9;
+}
+[data-look="hybrid"] #cases .bg {
+  background-image: url(/coast/hybridreef.webp);
+}
+[data-look="hybrid"] :is(.primary, .write, .buttons button, #down) {
+  border-radius: 2em;
+  border-color: transparent;
+  box-shadow: 0 4px 15px #072f4424;
+}
+[data-look="hybrid"] :is(.primary, .write, .buttons button, #down):hover {
+  translate: 0 -2px;
+}
+[data-look="hybrid"] :is(.primary, .buttons .next) {
+  background: #ff8869;
+  color: #372120;
+  box-shadow:
+    inset 0 3px 3px #fff8,
+    inset 0 -3px 5px #8c453655,
+    0 0.21em 0 #bd503b,
+    0 0.6em 0.8em #45221229;
+}
+[data-look="hybrid"] .write {
+  background: #ffffffef;
+}
+[data-look="hybrid"] .intro p {
+  font-weight: 520;
+}
+[data-look="hybrid"] h1 {
+  font-weight: 700;
+  letter-spacing: -0.052em;
+  text-shadow: none;
+}
+[data-look="hybrid"] .mock {
+  background: linear-gradient(135deg, #dcf8f6, #60a9bc);
+  border-radius: 1.5em;
+  box-shadow: 0 0.8em 3em #00152f51;
+  border: 2px solid #fff5;
+}
+[data-look="hybrid"] dialog {
+  border-radius: 25px;
+  border: 0;
+  box-shadow: 0 20px 70px #001c3355;
+}
+@media (max-width: 760px) {
+  #stylebar {
+    right: 4.7vw;
+    font-size: clamp(11px, 3.2vw, 15px);
+    top: 18px;
+    padding: 3px;
+  }
+  #stylebar button {
+    padding: 0.8em 0.75em;
+  }
+  .write {
+    display: none;
+  }
+  .brand {
+    font-size: clamp(28px, 7vw, 41px);
+  }
+}
+::view-transition-group(root) {
+  animation-duration: 0.36s;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root) {
+    animation: none;
+  }
+}
+body #cases .bg {
+  mask-image: linear-gradient(transparent, black 6%, black 85%, transparent);
+}
+@media (min-width: 761px) {
+  header {
+    height: 8vw;
+    margin: 0 32.5vw 0 5.7vw;
+    justify-content: flex-start;
+  }
+  .brand {
+    font-size: 3.05vw;
+    flex: 0 0 auto;
+  }
+  #stylebar {
+    left: 18.4vw;
+    right: auto;
+    top: 4vw;
+    transform: translateY(-50%);
+    font-size: 1.01vw;
+    padding: 0.25vw;
+    gap: 0.12vw;
+  }
+  #stylebar button {
+    padding: 0.69em 0.83em;
+  }
+  header nav {
+    position: absolute;
+    left: 25.6vw;
+    gap: 1.45vw;
+    font-size: 1.065vw;
+    white-space: nowrap;
+  }
+  .write {
+    margin-left: auto;
+    font-size: 1.04vw;
+    padding: 0.63vw 0.8vw;
+    gap: 0.5vw;
+    border: 0;
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  header {
+    height: 9vw;
+  }
+  #stylebar {
+    top: 4.5vw;
+    font-size: 1.28vw;
+    left: 20.1vw;
+  }
+  .brand {
+    font-size: 3.45vw;
+  }
+  header nav {
+    position: static;
+    margin-left: auto;
+    font-size: 1.33vw;
+    gap: 1.25vw;
+  }
+  .write {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  #stylebar {
+    right: 6vw;
+    top: 38px;
+    transform: translateY(-50%);
+    font-size: clamp(12px, 3.35vw, 15px);
+  }
+}

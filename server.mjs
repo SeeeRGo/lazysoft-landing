@@ -731,6 +731,10 @@ async function findStaticFile(pathname) {
 }
 
 async function serveStatic(request, response, url) {
+  if (/^\/apps(?:\/|\/index\.html)?$/.test(url.pathname)) {
+    response.writeHead(301, { Location: `/${url.search}#cases` });
+    return response.end();
+  }
   if (/^\/mvp-za-3-dnya(?:\/|\/index\.html)?$/.test(url.pathname)) {
     response.writeHead(301, { Location: `/sayt-po-idee/${url.search}` });
     return response.end();

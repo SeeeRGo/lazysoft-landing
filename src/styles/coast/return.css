@@ -1,0 +1,301 @@
+.surface-link {
+  display: flex;
+  justify-content: center;
+  background: #000f29;
+  color: #a6f6e0;
+  padding: 1.6em 0;
+  position: relative;
+}
+.surface-link a {
+  font-size: clamp(16px, 1.3vw, 24px);
+  border: 0;
+}
+.surface-link a:hover {
+  color: #ffb091;
+}
+.voyage {
+  --lift: min(36svh, 32vw);
+  position: relative;
+  background: #000f29;
+  color: #faffff;
+}
+.voyage:after {
+  content: "";
+  display: block;
+  height: var(--lift);
+}
+#about {
+  position: absolute;
+  top: var(--lift);
+  left: 0;
+  pointer-events: none;
+}
+.mooring,
+#contact {
+  isolation: isolate;
+  overflow: clip;
+  min-height: max(56.28vw, 100svh);
+  position: relative;
+}
+.mooring {
+  position: sticky;
+  top: 0;
+  background: #001449;
+}
+.evening,
+.workshop {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1672/941;
+}
+.evening img,
+.workshop img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+[data-look="pixel"] :is(.evening, .workshop) img {
+  image-rendering: pixelated;
+}
+[data-look="pixel"] :is(.evening, .workshop) .hybridview,
+[data-look="hybrid"] :is(.evening, .workshop) .pixelview {
+  display: none;
+}
+.evening {
+  mask-image: linear-gradient(transparent, black 7%);
+}
+.evening:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 18.7% 25%, #ffe8ae7a 0%, #ffae431c 4%, transparent 10%);
+  pointer-events: none;
+}
+.bio,
+.invitation {
+  position: absolute;
+  letter-spacing: -0.02em;
+  line-height: 1.45;
+  font-weight: 430;
+  font-size: clamp(16px, 1.43vw, 32px);
+}
+.bio {
+  width: 41.5%;
+  left: 51.5%;
+  top: calc(42% - 5.2vw);
+  transform: translateY(-50%);
+}
+.bio h2,
+.invitation h2 {
+  color: #fffaf0;
+  letter-spacing: -0.055em;
+  font-size: 4.7vw;
+  font-weight: 760;
+  line-height: 1.025;
+}
+.bio p,
+.invitation p {
+  margin: 1em 0;
+  text-wrap: pretty;
+}
+.bio-links,
+.direct {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.6em;
+  margin-top: 1.55em;
+  font-size: clamp(15px, 1.25vw, 26px);
+}
+.bio-links .under,
+.direct .under {
+  color: #ffdea3;
+  font-weight: 600;
+  gap: 0.45em;
+  border-bottom-width: 1px;
+}
+.bio-links a:hover,
+.direct .under:hover {
+  color: white;
+  border-color: white;
+}
+#lift {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+body.near-tower #stylebar {
+  left: auto;
+  right: 5.7vw;
+}
+#contact {
+  background: #010a24;
+  color: #edf6ff;
+  min-height: 56.28vw;
+}
+[data-look="hybrid"] #contact {
+  background: #020811;
+}
+.invitation {
+  width: 36.4%;
+  left: 8.7%;
+  top: 49%;
+  transform: translateY(-50%);
+}
+.invitation p {
+  max-width: 34ch;
+  margin: 1.25em 0 1.65em;
+}
+.direct {
+  font-size: clamp(14px, 1.2vw, 26px);
+  gap: 1.45em;
+}
+.direct .primary {
+  padding: 1em 1.2em;
+  gap: 0.75em;
+}
+[data-look="pixel"] .direct .primary {
+  border-color: #ffb49a;
+  box-shadow: 0.26em 0.26em #000411;
+}
+.shore-links {
+  color: #f4fffe;
+  padding: 2.4vw 8.7%;
+  background: #00091e;
+  margin: 0;
+}
+.shore-links .brand {
+  font-size: clamp(29px, 2.7vw, 56px);
+}
+.foot-nav {
+  display: flex;
+  align-items: center;
+  gap: 2em;
+  font-size: 0.92em;
+}
+.foot-nav a:hover,
+.shore-links button:hover {
+  color: #ffae90;
+}
+.shore-links button {
+  color: #95eddc;
+}
+@media (min-width: 801px) and (max-width: 1150px) {
+  .bio {
+    font-size: 1.64vw;
+    width: 44%;
+    left: 51%;
+  }
+  .bio-links {
+    margin-top: 1.1em;
+    font-size: 1.56vw;
+  }
+  .bio p {
+    margin: 0.85em 0;
+  }
+  .invitation {
+    font-size: 1.67vw;
+  }
+  .direct {
+    gap: 1.1em;
+    font-size: 1.5vw;
+  }
+  .invitation p {
+    margin: 1em 0;
+  }
+}
+@media (max-width: 800px), (max-aspect-ratio: 1/1) {
+  .voyage {
+    --lift: 26svh;
+  }
+  .mooring,
+  #contact {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0;
+    min-height: 0;
+  }
+  .mooring {
+    padding-top: 86px;
+  }
+  .bio,
+  .invitation {
+    width: 86%;
+    position: relative;
+    inset: auto;
+    transform: none;
+    font-size: clamp(16px, 4.2vw, 23px);
+  }
+  .bio h2,
+  .invitation h2 {
+    font-size: clamp(33px, 9vw, 66px);
+  }
+  .bio-links,
+  .direct {
+    font-size: clamp(14px, 3.8vw, 22px);
+    gap: 1.1em;
+    margin-top: 1.1em;
+  }
+  .evening,
+  .workshop {
+    position: relative;
+    inset: auto;
+    align-self: start;
+    order: 2;
+    width: 159%;
+    margin-top: 1em;
+    mask-image: linear-gradient(transparent, black 8%);
+  }
+  .evening:after {
+    display: none;
+  }
+  #contact {
+    padding-top: 86px;
+  }
+  .workshop {
+    width: 181%;
+    align-self: end;
+    margin-top: 2em;
+    mask-image: linear-gradient(transparent, black 8%);
+  }
+  .invitation p {
+    margin: 1em 0 1.3em;
+  }
+  .direct {
+    gap: 1em 1.3em;
+  }
+  .direct .primary {
+    padding: 0.9em 1.1em;
+  }
+  .shore-links {
+    flex-wrap: wrap;
+    padding: 6vw 7% 8vw;
+    font-size: clamp(15px, 3.6vw, 22px);
+    row-gap: 1.4em;
+  }
+  .foot-nav {
+    order: 3;
+    gap: 0;
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .voyage {
+    --lift: 0px;
+  }
+  .mooring {
+    position: relative;
+  }
+  #lift {
+    display: none;
+  }
+}

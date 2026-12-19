@@ -8,6 +8,7 @@ RUN npm ci
 COPY astro.config.mjs tsconfig.json ./
 COPY public ./public
 COPY src ./src
+COPY scripts/check-site.mjs ./scripts/check-site.mjs
 
 ARG PUBLIC_YANDEX_METRIKA_ID
 ENV PUBLIC_YANDEX_METRIKA_ID=$PUBLIC_YANDEX_METRIKA_ID
@@ -15,7 +16,8 @@ ENV PUBLIC_YANDEX_METRIKA_ID=$PUBLIC_YANDEX_METRIKA_ID
 ARG PUBLIC_SITE_OFFER_VARIANT=standard
 ENV PUBLIC_SITE_OFFER_VARIANT=$PUBLIC_SITE_OFFER_VARIANT
 
-RUN npm run build
+ARG PUBLIC_BUILD_SHA
+RUN PUBLIC_BUILD_SHA="$PUBLIC_BUILD_SHA" npm run build && node scripts/check-site.mjs
 
 FROM node:24-alpine
 

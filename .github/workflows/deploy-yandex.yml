@@ -32,6 +32,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
 
       - name: Set up Node.js
         uses: actions/setup-node@v6
@@ -51,8 +53,15 @@ jobs:
         run: npm test && npx tsc --noEmit -p convex/tsconfig.json
 
       - name: Deploy Convex functions
-        run: npx convex deploy --yes
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == push ]] &&
+             git diff --quiet "$BEFORE_SHA" HEAD -- convex package.json package-lock.json; then
+            echo "Convex unchanged"
+          else
+            npx convex deploy --yes
+          fi
         env:
+          BEFORE_SHA: ${{ github.event.before }}
           CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
 
       - name: Login to Yandex Container Registry
@@ -74,6 +83,7 @@ jobs:
           sbom: false
           tags: cr.yandex/${{ env.REGISTRY_ID }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
           build-args: |
+            PUBLIC_BUILD_SHA=${{ github.sha }}
             PUBLIC_YANDEX_METRIKA_ID=${{ vars.YANDEX_METRIKA_ID }}
             PUBLIC_SITE_OFFER_VARIANT=${{ vars.PUBLIC_SITE_OFFER_VARIANT || 'standard' }}
           cache-from: type=gha
@@ -103,14 +113,17 @@ jobs:
             DELIVERY_ENCRYPTION_KEY=${{ secrets.DELIVERY_ENCRYPTION_KEY }}
             PUBLIC_SITE_URL=https://lazysoft.ru
 
-      - name: Verify deployment through API Gateway
+      - name: Verify deployed revision through API Gateway and lazysoft.ru
         run: |
-          curl \
-            --fail \
-            --show-error \
-            --silent \
-            --retry 12 \
-            --retry-delay 5 \
-            --retry-all-errors \
-            "${GATEWAY_URL}/" |
-            grep --fixed-strings --quiet 'property="og:site_name" content="Lazysoft"'
+          for site in "$GATEWAY_URL" https://lazysoft.ru; do
+            for attempt in {1..12}; do
+              if curl -fsS --max-time 30 --output /tmp/lazysoft-home.html "$site/" &&
+                grep -Fq "name=\"build\" content=\"$GITHUB_SHA\"" /tmp/lazysoft-home.html &&
+                grep -Fq 'id="beach"' /tmp/lazysoft-home.html; then
+                echo "$site serves $GITHUB_SHA"
+                break
+              fi
+              if [[ "$attempt" == 12 ]]; then exit 1; fi
+              sleep 5
+            done
+          done

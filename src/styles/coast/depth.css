@@ -1,0 +1,280 @@
+#tasks {
+  --seafoam: #95f4df;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: max(56vw, 100svh);
+  padding: clamp(74px, 6vw, 128px) 0;
+  background: linear-gradient(#011642, #001337 32%, #001335 70%, #000f29);
+  display: grid;
+  align-items: center;
+}
+.deep-water {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  left: 0;
+  top: 50%;
+  transform: translateY(-46%);
+  width: 51vw;
+  aspect-ratio: 1;
+  mask-image:
+    linear-gradient(transparent, black 17%, black 85%, transparent),
+    linear-gradient(90deg, black 81%, transparent);
+  mask-composite: intersect;
+}
+.deep-water img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+}
+[data-look="pixel"] .deep-water .pixelview,
+[data-look="hybrid"] .deep-water .hybridview {
+  opacity: 1;
+}
+[data-look="pixel"] .deep-water img {
+  image-rendering: pixelated;
+}
+.brief {
+  margin: 0 6vw 0 49.5vw;
+}
+#tasks h2 {
+  color: #f4fffe;
+  font-size: clamp(31px, 4.17vw, 86px);
+  margin: 0 0 0.58em;
+  line-height: 1.04;
+}
+.needs details {
+  border-color: #a9deee50;
+  scroll-margin-top: 85px;
+}
+.needs summary {
+  font-size: clamp(17px, 1.52vw, 31px);
+  line-height: 1.25;
+  font-weight: 560;
+  padding: 0.91em 0;
+  letter-spacing: -0.025em;
+}
+.needs summary:after {
+  font-size: 1.35em;
+  line-height: 0.75;
+  font-weight: 450;
+  color: var(--seafoam);
+}
+.needs details[open] summary,
+.needs summary:hover {
+  color: var(--seafoam);
+}
+.needs details[open] summary:after {
+  color: #ff997d;
+}
+.needs p {
+  font-size: clamp(15px, 1.23vw, 23px);
+  line-height: 1.5;
+  max-width: 51ch;
+  padding: 0 1.4em 1.32em 0;
+  color: #d2e7fb;
+  font-weight: 420;
+  text-wrap: pretty;
+}
+#tasks .needs button {
+  font-size: clamp(15px, 1.19vw, 22px);
+  margin: -0.36em 0 1.35em;
+  color: #ffaf93;
+  border-width: 1px;
+  text-align: left;
+}
+#tasks .needs button:hover {
+  color: #fff3d4;
+}
+#tasks footer {
+  margin-top: 1.9em;
+  gap: 1em;
+  font-size: clamp(15px, 1.27vw, 24px);
+}
+#tasks footer .primary {
+  padding: 0.96em 1.28em;
+  gap: 0.8em;
+}
+#tasks footer .under {
+  border: 0;
+  font-weight: 500;
+  white-space: nowrap;
+}
+#tasks footer .under:hover {
+  text-decoration: underline;
+}
+#example {
+  width: min(94vw, 600px);
+  padding: clamp(20px, 3vw, 40px);
+  font-size: clamp(15px, 1.24vw, 18px);
+}
+#example h3 {
+  margin: 0 0 0.45em;
+  font-size: 1.85em;
+}
+#example p {
+  line-height: 1.5;
+  margin: 0 0 1.35em;
+  font-weight: 440;
+}
+#example .close {
+  margin-left: 10px;
+}
+.scenarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em;
+  font-size: 0.88em;
+}
+.scenarios button {
+  font-weight: 620;
+  padding: 0.6em 0.86em;
+  border: 1px solid #073c3866;
+}
+.scenarios button[aria-pressed="true"] {
+  color: white;
+  background: #074946;
+  border-color: #074946;
+}
+[data-look="hybrid"] .scenarios button {
+  border-radius: 1.6em;
+}
+.trace {
+  list-style: none;
+  padding: 0;
+  margin: 1.6em 0;
+  font-size: 0.96em;
+  line-height: 1.42;
+  font-weight: 430;
+}
+.trace li {
+  position: relative;
+  padding-left: 1.8em;
+}
+.trace li + li {
+  margin-top: 1.2em;
+}
+.trace li:not(:last-child):before {
+  content: "";
+  position: absolute;
+  left: 0.37em;
+  top: 0.82em;
+  bottom: -1.85em;
+  border-left: 2px dotted #10686366;
+}
+.trace li:after {
+  content: "";
+  position: absolute;
+  top: 0.33em;
+  left: 0;
+  width: 0.69em;
+  height: 0.69em;
+  border: 2px solid #073c38;
+  background: var(--seafoam, #8ff0dc);
+}
+.trace li:last-child:after {
+  background: #ff926e;
+}
+[data-look="hybrid"] .trace li:after {
+  border-radius: 50%;
+}
+.trace strong {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.16em;
+}
+#example small {
+  font-weight: 450;
+  color: #486562;
+}
+@media (min-width: 761px) and (max-width: 1024px) {
+  .brief {
+    margin: 0 4vw 0 46vw;
+  }
+  .deep-water {
+    width: 48vw;
+  }
+  #tasks h2 {
+    font-size: 4.7vw;
+  }
+}
+@media (max-width: 760px) {
+  #tasks {
+    display: block;
+    padding: 44px 0 58px;
+    min-height: 0;
+  }
+  .deep-water {
+    position: relative;
+    width: min(100%, 480px);
+    margin: 0 auto -6vw;
+    transform: none;
+    top: auto;
+    mask-image: linear-gradient(transparent, black 15%, black 70%, transparent);
+  }
+  .brief {
+    margin: 0 7vw;
+  }
+  #tasks h2 {
+    font-size: clamp(27px, 8.2vw, 48px);
+    margin-bottom: 0.8em;
+  }
+  .needs summary {
+    font-size: clamp(17px, 4.6vw, 23px);
+    scroll-margin-top: 84px;
+  }
+  .needs p {
+    padding-right: 0;
+    font-size: 16px;
+  }
+  #tasks footer {
+    font-size: clamp(13px, 3.8vw, 18px);
+  }
+  #tasks footer .primary {
+    padding: 0.86em 0.88em;
+    gap: 0.48em;
+  }
+  .scenarios {
+    gap: 0.32em;
+    font-size: clamp(12px, 3.35vw, 15px);
+  }
+  .scenarios button {
+    padding: 0.68em 0.53em;
+  }
+}
+@media (min-width: 1025px) and (min-aspect-ratio: 3/2) {
+  #tasks {
+    padding: 4.5vw 0;
+  }
+  .needs summary {
+    padding: 0.77em 0;
+  }
+  #tasks footer {
+    margin-top: 1.55em;
+  }
+}
+@media (min-width: 761px) and (max-aspect-ratio: 1/1) {
+  .brief {
+    margin: 0 auto;
+    width: 84vw;
+  }
+  #tasks {
+    display: block;
+    padding: 40px 0 70px;
+  }
+  #tasks h2 {
+    font-size: clamp(38px, 5vw, 58px);
+  }
+  #tasks h2 br {
+    display: none;
+  }
+  .deep-water {
+    position: relative;
+    width: min(78vw, 590px);
+    transform: none;
+    margin: 0 auto -6vw;
+  }
+}

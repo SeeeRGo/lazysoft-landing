@@ -1,0 +1,85 @@
+<section id="quality" aria-labelledby="quality-title" data-phase="0">
+  <div class="inspection">
+    <section class="copy">
+      <h2 id="quality-title">За качество<br /> отвечаю лично</h2>
+      <p class="lead">«Заявка одна. Почему клиенту позвонили два менеджера?»</p>
+      <div class="steps" aria-live="polite">
+        <div class="step">
+          <button aria-controls="quality-a" aria-expanded="true"><span>01</span>Разбираю ваш случай</button><p
+            id="quality-a"
+          >
+            Вместе с менеджером открываю обе карточки в CRM. Сверяю время звонков и шаг за шагом прослеживаю,
+            откуда взялась каждая сделка.
+          </p>
+        </div>
+        <div class="step">
+          <button aria-controls="quality-b" aria-expanded="false"><span>02</span>Нахожу причину</button><p
+            id="quality-b"
+            hidden
+          >
+            В журнале сайта вижу два запроса. CRM сохранила заявку, но ответ до сайта не дошёл. Сайт повторил
+            запрос, и CRM создала вторую сделку.
+          </p>
+        </div>
+        <div class="step">
+          <button aria-controls="quality-c" aria-expanded="false"><span>03</span>Исправляю и проверяю</button
+          ><p id="quality-c" hidden>
+            Добавляю проверку по номеру заявки. Снова обрываю связь в тестовой версии и показываю вам
+            результат. Повтор не создаёт дубль, а новый заказ того же клиента проходит.
+          </p>
+        </div>
+      </div>
+    </section>
+    <div class="scene">
+      <img loading="lazy" class="seabed pixelview" src="/coast/break.webp" alt="" />
+      <img loading="lazy" class="seabed hybridview" data-src="/coast/real-break.webp" alt="" />
+      <img loading="lazy" class="fixed pixelview" src="/coast/repaired.webp" alt="" />
+      <img loading="lazy" class="fixed hybridview" data-src="/coast/real-repaired.webp" alt="" />
+      <svg class="pulse" viewBox="0 0 1671 941" aria-hidden="true">
+        <defs
+          ><filter id="halo" x="-20%" y="-50%" width="140%" height="200%"
+            ><feGaussianBlur stdDeviation="9" result="blur"></feGaussianBlur><feMerge
+              ><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge
+            ></filter
+          ></defs
+        >
+        <path
+          d="M794 810 Q835 739 948 755 L1105 761 Q1204 788 1345 786 Q1432 785 1472 812"
+          stroke="#90ffec"
+          stroke-linecap="round"
+          stroke-width="8"
+          pathLength="700"
+          fill="none"
+          stroke-dasharray="71 940"
+          stroke-dashoffset="125"
+          filter="url(#halo)"></path>
+      </svg>
+      <button
+        type="button"
+        class="glass"
+        aria-controls="quality-a quality-b quality-c"
+        aria-label="Рассмотреть обрыв и узнать причину"
+      >
+        <span class="zoom" aria-hidden="true"
+          ><img loading="lazy" class="detail pixelview" src="/coast/break.webp" alt="" /><img
+            loading="lazy"
+            class="detail hybridview"
+            data-src="/coast/real-break.webp"
+            alt=""
+          /></span
+        >
+        <span class="tag"
+          ><svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"><path></path></svg
+          ><span></span></span
+        >
+      </button>
+    </div>
+  </div>
+</section>
