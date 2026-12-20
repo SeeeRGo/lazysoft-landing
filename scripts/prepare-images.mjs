@@ -24,7 +24,7 @@ for (const scene of ["pixel-sub", "real-sub"]) {
   }
 }
 
-for (const scene of ["reef", "hybridreef", "pixel-beacon", "real-beacon", "pixel-room", "real-studio"]) {
+for (const scene of ["reef", "hybridreef", "pixel-beacon", "real-beacon", "pixel-room", "real-studio", "pixel-radio", "real-radio"]) {
   await sharp("public/coast/" + scene + ".webp")
     .resize({ width: 960 })
     .webp({ quality: 80, effort: 5, smartSubsample: true })

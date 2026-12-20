@@ -27,17 +27,18 @@ const isGuide = isArticles && path !== "/articles/";
 const isMap = path.startsWith("/solutions/");
 const isProject = path.startsWith("/projects/");
 const showInvitation = !isContact && !isAbout && !noindex;
-const contact = project ? "/contact/?project=" + project.slug
+const contact = isContact ? "#contact"
+  : project ? "/contact/?project=" + project.slug
   : solution ? "/contact/?solution=" + solution.slug
-  : isGuide && service ? "/contact/?service=" + service.slug
-  : noindex ? "/contact/" : "#contact";
+  : service ? "/contact/?service=" + service.slug
+  : "/contact/";
 const links = navLinks.map(({href, label}) => [href, label]);
 const linksToSergey = contactLinks(project?.topic ?? solution?.topic ?? service?.title);
 const preview = isProject || noindex ? ["/coast/pixel-sub.webp", "Черепаха Lazysoft исследует морское дно на подлодке"]
   : isMap ? ["/harbor/pixel-pier-1440.webp", "Черепаха Lazysoft изучает карту на причале"]
   : isAbout ? ["/coast/pixel-beacon.webp", "Маяк и подлодка на берегу у студии Lazysoft"]
   : isArticles ? ["/coast/pixel-journal.webp", "Черепаха Lazysoft записывает в бортовой журнал заметки у иллюминатора"]
-  : isContact ? ["/coast/pixel-room.webp", "Рабочий стол у иллюминатора Lazysoft"]
+  : isContact ? ["/coast/pixel-radio.webp", "Черепаха Lazysoft в наушниках у судовой рации"]
   : ["/sail/pixel-boat-1440.webp", "Черепаха Lazysoft выбирает курс на маяк"];
 const darkHeader = path !== "/services/" && path !== "/solutions/";
 ---

@@ -24,6 +24,17 @@ const directory = await load("services/index.html");
 const solutions = ["ecommerce", "construction", "logistics", "small-business", "startups", "experts"];
 const map = await load("solutions/index.html");
 const contact = await load("contact/index.html");
+for (const mode of ["pixel", "real"]) {
+  const image = "/responsive/" + mode + "-radio-960.webp";
+  assert(contact.includes(image) && contact.includes("/coast/" + mode + "-radio.webp"), mode);
+  assert((await stat("dist" + image)).size < 80 * 1024, image);
+}
+assert.match(contact, /id="chat"[^>]+href="https:\/\/t\.me\/SeeeRGo88"/);
+assert.match(contact, /id="email"[^>]+href="mailto:hello@lazysoft\.ru"/);
+assert(contact.includes('id="topic"') && contact.includes('aria-describedby="hint"'));
+const topics = [...contact.matchAll(/<option value="((?:project|service|solution)=[^"]+)" data-prompt="[^"]+">/g)]
+  .map(match => match[1]);
+assert.equal(new Set(topics).size, topics.length);
 const journal = await load("articles/index.html");
 for (const mode of ["pixel", "real"]) {
   for (const width of [720, 960]) {
@@ -32,6 +43,9 @@ for (const mode of ["pixel", "real"]) {
   }
 }
 const jsonLd = html => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+const person = jsonLd(contact).find(item => item["@type"] === "ContactPage")?.mainEntity;
+assert.equal(person?.name, "Сергей Мизин");
+assert.equal(person?.email, "hello@lazysoft.ru");
 const collection = jsonLd(journal).find(item => item["@type"] === "CollectionPage");
 const guides = collection.mainEntity.itemListElement.map(item => new URL(item.url).pathname);
 assert.deepEqual(new Set(guides), new Set([...pages].filter(path => /^\/articles\/.+\/$/.test(path))));
@@ -81,6 +95,11 @@ for (const mode of ["pixel", "real"]) {
   }
 }
 const cases = [["script-factory", "business-automation"], ["ai-consultant", "ai"]];
+assert.deepEqual(new Set(topics), new Set([
+  ...cases.map(([slug]) => "project=" + slug),
+  ...solutions.map(slug => "solution=" + slug),
+  ...directions.map(path => "service=" + path.split("/").at(-2)),
+]));
 for (const [slug, service] of cases) {
   const path = "/projects/" + slug + "/";
   const page = await load(path + "index.html");
@@ -128,6 +147,9 @@ for (const path of pages) {
     assert(page.includes('href="' + link + '"'), path + " → " + link);
   }
   assert(page.includes('aria-label="Стиль сайта"'), path);
+  if (path !== "/contact/") {
+    assert.match(page, /class="write(?: btn)?" href="\/contact\/(?:\?(?:project|service|solution)=[\w-]+)?"/, path);
+  }
   assert.equal(page.match(/<h1\b/g)?.length, 1, path);
   assert(!page.includes('href="/apps/script-factory/'), path);
   assert(page.includes('rel="canonical" href="' + base + path + '"'), path);
@@ -135,6 +157,7 @@ for (const path of pages) {
   assert.doesNotMatch(page, /<form(?![^>]*method="dialog")/i);
   assert(page.includes('href="https://t.me/SeeeRGo88"') && page.includes('href="mailto:hello@lazysoft.ru"'),path);
   if (directions.includes(path)) {
+    assert(page.includes('href="/contact/?service=' + path.split("/").at(-2) + '"'), path);
     for (const id of ["example", "result", "faq", "contact"]) {
       assert(page.includes('id="' + id + '"'), path + "#" + id);
     }

@@ -36,8 +36,8 @@ const links = navLinks.map(({href, label}) => [href, label]);
       <nav aria-label="Основная навигация">
         {links.map(([href, title]) => <a {href}>{title}</a>)}
       </nav>
-      <a class="write" href="#contact">Написать <i><Icon name="diagonal" /></i></a>
-      <MobileMenu {links} contact="#contact" />
+      <a class="write" href="/contact/">Написать <i><Icon name="diagonal" /></i></a>
+      <MobileMenu {links} contact="/contact/" />
     </header>
     <div class="intro">
       <h1>Пусть работает софт.<br /> А вы — чуть меньше.</h1>

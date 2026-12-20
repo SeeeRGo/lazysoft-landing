@@ -50,7 +50,7 @@ const structuredData = [
         <p id="capabilities">{lead}</p>
         {offer && <p class="terms">от {offer.price.toLocaleString("ru-RU")}&nbsp;₽ <span>·</span> {offer.duration}</p>}
         <div class="actions">
-          <a class="btn" href="#contact">Обсудить задачу <Icon name="right" /></a>
+          <a class="btn" href={"/contact/?service=" + service.slug}>Обсудить задачу <Icon name="right" /></a>
           <a class="text-link" href="#result">Как работаем <Icon name="right" /></a>
         </div>
       </div>

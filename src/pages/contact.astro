@@ -6,82 +6,128 @@ import { services } from "../data/services";
 import { projects } from "../data/projects";
 import { telegram, email } from "../data/contact";
 import "../styles/contact.css";
+
+const address = email.slice("mailto:".length);
 const structuredData = [{
   "@context": "https://schema.org", "@type": "ContactPage",
-  name: "Обсудить задачу с Сергеем Мизиным", url: "https://lazysoft.ru/contact/",
-  mainEntity: { "@type": "Person", name: "Сергей Мизин", email: "hello@lazysoft.ru", url: telegram },
+  name: "Контакты студии Lazysoft", url: "https://lazysoft.ru/contact/",
+  mainEntity: {
+    "@type": "Person", name: "Сергей Мизин", jobTitle: "Разработчик и основатель Lazysoft",
+    email: address, url: "https://lazysoft.ru/about/", sameAs: [telegram],
+  },
 }];
 ---
-<StudioLayout title="Обсудить задачу с Сергеем Мизиным — Lazysoft"
-  description="Напишите Сергею Мизину в Telegram или на почту, чтобы обсудить разработку или автоматизацию. Для начала хватит примера из вашей работы."
+<StudioLayout title="Контакты Lazysoft — написать Сергею Мизину"
+  description="Обсудить разработку сайта, приложения или автоматизацию с Сергеем Мизиным. Напишите в Telegram или на hello@lazysoft.ru. Для начала хватит пары предложений."
   {structuredData}>
-  <section class="cabin">
+  <section class="radio-room" aria-labelledby="radio-title">
     <div class="wrap">
-      <div class="letter">
-        <h1>Обсудим задачу?</h1>
-        <p>Я Сергей Мизин. Напишите мне напрямую. Вместе разберём ваш пример и решим, с чего начать.</p>
+      <div class="radio-message">
+        <h1 id="radio-title">Расскажите, что хотите упростить</h1>
+        <p class="radio-intro">Я Сергей Мизин, разработчик Lazysoft. Напишите мне пару слов о задаче. Отвечу лично.</p>
         <div id="contact">
           <div class="subject">
-            <label for="topic">Тема разговора</label>
-            <select id="topic" aria-describedby="hint">
-              <option value="">Своя задача</option>
-              <optgroup label="Задачи из кейсов">
-                {projects.map(p => <option value={"project=" + p.slug} data-prompt={p.prompt}>{p.topic}</option>)}
-              </optgroup>
-              <optgroup label="Решения для бизнеса">
-                {solutions.map(s => <option value={"solution=" + s.slug} data-prompt={s.prompt}>{s.topic}</option>)}
-              </optgroup>
-              <optgroup label="Услуги">
-                {services.map(s => <option value={"service=" + s.slug} data-prompt={s.prompt}>{s.title}</option>)}
-              </optgroup>
-            </select>
+            <label for="topic">Тема</label>
+            <div class="topic-choice">
+              <span id="topic-name" aria-hidden="true">Своя задача</span>
+              <Icon name="chevron" />
+              <select id="topic" aria-describedby="hint">
+                <option value="">Своя задача</option>
+                <optgroup label="Услуги">
+                  {services.map(s => <option value={"service=" + s.slug} data-prompt={s.prompt}>{s.title}</option>)}
+                </optgroup>
+                <optgroup label="Задачи из кейсов">
+                  {projects.map(p => <option value={"project=" + p.slug} data-prompt={p.prompt}>{p.topic}</option>)}
+                </optgroup>
+                <optgroup label="Решения для бизнеса">
+                  {solutions.map(s => <option value={"solution=" + s.slug} data-prompt={s.prompt}>{s.topic}</option>)}
+                </optgroup>
+              </select>
+            </div>
           </div>
-          <p id="hint" aria-live="polite">Что вы делаете сейчас и что хотели бы упростить? Достаточно пары предложений.</p>
-          <div class="actions">
-            <a class="btn" id="chat" href={telegram} target="_blank" rel="noopener noreferrer">Написать в Telegram <Icon name="diagonal" /></a>
-            <a class="text-link" id="email" href={email}>hello@lazysoft.ru</a>
+          <p id="hint" aria-live="polite">Что отнимает больше всего времени? Что хочется поручить программе?</p>
+          <div class="channels">
+            <a class="btn" id="chat" href={telegram} target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21.95 3.28c.2-1.05-.56-1.5-1.37-1.17L2.43 9.12c-1.23.49-1.22 1.16-.24 1.46l4.67 1.46 10.77-6.81c.51-.31.97-.14.59.19l-8.73 7.89-.34 4.77c.51 0 .73-.23 1.01-.49l2.26-2.2 4.7 3.47c.86.48 1.48.24 1.7-.81l3.13-14.77Z" />
+              </svg>
+              <span><span class="verb">Написать в </span>Telegram</span>
+            </a>
+            <div class="mail">
+              <a class="text-link" id="email" href={email}>{address}</a>
+              <button type="button" class="copy-address" aria-label="Скопировать адрес почты" title="Скопировать адрес почты" hidden>
+                <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1" />
+                </svg>
+              </button>
+              <span class="copy-result" role="status"></span>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
-  <section class="decision">
-    <div class="wrap">
-      <h2>Что будет дальше</h2>
-      <div>
-        <p>Уточню детали и предложу, что стоит проверить первым. Если у вас есть пример отчёта, снимок экрана или набросок идеи, можно начать с него. Личные данные лучше скрыть.</p>
-        <p>До начала разработки обсудим состав первой версии, срок и стоимость. В процессе покажу, что уже работает, и быстро внесу правки.</p>
-        <a class="text-link" href="/projects/">Посмотреть кейсы <Icon name="right" /></a>
-      </div>
+  <section class="wrap conversation" aria-labelledby="next-steps">
+    <div>
+      <h2 id="next-steps">Что будет дальше</h2>
+      <a class="text-link" href="/about/#work">Как я работаю <Icon name="right" /></a>
     </div>
+    <ol>
+      <li>
+        <h3>Разберём вашу задачу</h3>
+        <p>Покажите, как вы работаете сейчас. Подойдёт снимок экрана или пример отчёта без личных данных. Я уточню детали и предложу, с чего начать.</p>
+      </li>
+      <li>
+        <h3>Согласуем срок и стоимость</h3>
+        <p>Вместе решим, что войдёт в первую версию. До начала разработки я назову срок и стоимость, а вы решите, подходит ли вам такой вариант.</p>
+      </li>
+      <li>
+        <h3>Дам доступ к первой версии</h3>
+        <p>Вы сами попробуете её на своей задаче. Затем обсудим, что стоит улучшить, и я оперативно внесу правки.</p>
+      </li>
+    </ol>
   </section>
 </StudioLayout>
 
 <script>
   import { contactLinks } from "../data/contact";
   const topic = document.querySelector<HTMLSelectElement>("#topic")!;
+  const name = document.querySelector<HTMLElement>("#topic-name")!;
   const hint = document.querySelector<HTMLElement>("#hint")!;
+  const chat = document.querySelector<HTMLAnchorElement>("#chat")!;
+  const mail = document.querySelector<HTMLAnchorElement>("#email")!;
   const generic = hint.textContent;
+  const keys = ["project", "solution", "service"];
+
   function showTopic() {
     const option = topic.selectedOptions[0];
     const links = contactLinks(option.value ? option.text : undefined);
-    document.querySelector<HTMLAnchorElement>("#chat")!.href = links.telegram;
-    document.querySelector<HTMLAnchorElement>("#email")!.href = links.email;
+    name.textContent = option.text;
     hint.textContent = option.dataset.prompt || generic;
+    chat.href = links.telegram;
+    mail.href = links.email;
   }
+
   function restoreTopic() {
     const params = new URLSearchParams(location.search);
-    const key = params.has("project") ? "project" : params.has("solution") ? "solution" : "service";
-    topic.value = key + "=" + params.get(key);
-    if (topic.selectedIndex < 0) topic.selectedIndex = 0;
+    topic.selectedIndex = 0;
+    for (const key of keys) {
+      const slug = params.get(key);
+      if (!slug) continue;
+      const match = Array.from(topic.options).find(option => option.value === key + "=" + slug);
+      if (match) {
+        topic.selectedIndex = match.index;
+        break;
+      }
+    }
     showTopic();
   }
+
   topic.addEventListener("change", () => {
     showTopic();
     const url = new URL(location.href);
-    url.searchParams.delete("service");
-    url.searchParams.delete("solution");
-    url.searchParams.delete("project");
+    keys.forEach(key => url.searchParams.delete(key));
     if (topic.value) {
       const [key, slug] = topic.value.split("=");
       url.searchParams.set(key, slug);
@@ -90,4 +136,25 @@ const structuredData = [{
   });
   restoreTopic();
   window.addEventListener("pageshow", restoreTopic);
+  window.addEventListener("popstate", restoreTopic);
+
+  const copy = document.querySelector<HTMLButtonElement>(".copy-address")!;
+  const result = document.querySelector<HTMLElement>(".copy-result")!;
+  let timer: number;
+  copy.hidden = false;
+  copy.addEventListener("click", async () => {
+    window.clearTimeout(timer);
+    try {
+      await navigator.clipboard.writeText(mail.textContent!.trim());
+      result.textContent = "Адрес скопирован";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(mail);
+      const selection = window.getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      result.textContent = "Скопируйте выделенный адрес";
+    }
+    timer = window.setTimeout(() => { result.textContent = ""; }, 3000);
+  });
 </script>
