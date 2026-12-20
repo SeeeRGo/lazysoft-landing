@@ -24,6 +24,15 @@ const directory = await load("services/index.html");
 const solutions = ["ecommerce", "construction", "logistics", "small-business", "startups", "experts"];
 const map = await load("solutions/index.html");
 const contact = await load("contact/index.html");
+const about = await load("about/index.html");
+for (const part of ["work", "contact"]) {
+  assert(about.includes('href="#' + part + '"') && about.includes('id="' + part + '"'), "/about/#" + part);
+}
+for (const revision of ["initial-report", "revised-report"]) {
+  assert(about.includes('id="' + revision + '"') && about.includes('for="' + revision + '"'), revision);
+}
+const aboutData = JSON.parse(about.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+assert.equal(aboutData.find(value => value["@type"] === "AboutPage")?.mainEntity?.name, "Сергей Мизин");
 const projectIndex = await load("projects/index.html");
 for (const mode of ["pixel", "real"]) {
   for (const width of [512, 896]) {
@@ -37,7 +46,7 @@ for (const [slug, service] of cases) {
   const path = "/projects/" + slug + "/";
   const page = await load(path + "index.html");
   assert(pages.has(path), path);
-  for (const html of [projectIndex, await load("index.html"), await load("services/" + service + "/index.html")]) {
+  for (const html of [projectIndex, about, await load("index.html"), await load("services/" + service + "/index.html")]) {
     assert(html.includes('href="' + path + '"'), path);
   }
   assert.equal(page.match(/<h1\b/g)?.length, 1, path);

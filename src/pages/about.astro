@@ -1,46 +1,98 @@
 ---
 import StudioLayout from "../layouts/StudioLayout.astro";
 import Icon from "../components/coast/Icon.astro";
+import Tool from "../components/services/Tool.astro";
+import ReportRevision from "../components/ReportRevision.astro";
+import { projects, projectPath } from "../data/projects";
+import { getService } from "../data/services";
 import { telegram, email } from "../data/contact";
 import "../styles/studio.css";
+import "../styles/about.css";
 
 const experience = [
-  ["2025–2026", "Продуктовые платформы", "Разрабатывал интерфейсы на React и Next.js. Настраивал сборку и автоматические проверки перед выпуском новой версии."],
-  ["2023–2025", "Банковские сервисы", "Переносил банковский сервис на новую платформу. Вместе с аналитиками разбирал сценарии работы сотрудников, проверял код и готовил релизы."],
-  ["2018–2022", "Образование, торговля и системы управления бизнесом", "Делал веб-приложения с картами, таблицами и формами. За это время прошёл путь от разработчика интерфейсов до руководителя команды."],
+  ["2025–2026", "Продуктовые платформы", "Разрабатывал интерфейсы на React и Next.js. Настраивал автоматические проверки перед выпуском новой версии."],
+  ["2023–2025", "Банковские сервисы", "Переносил банковский сервис на новую платформу. Вместе с аналитиками разбирал, как сотрудники работают с системой, проверял код и готовил релизы."],
+  ["2018–2022", "Образование и торговля", "Делал веб-приложения с картами, таблицами и формами. Прошёл путь от разработчика интерфейсов до руководителя команды."],
 ];
+const examples = [
+  {
+    slug: "script-factory",
+    text: "Отчёт уже на диске, а связь с 1С пропала. Я разделил загрузку файла и отправку результата. В тесте результат дошёл со второй попытки, а файл скачался один раз.",
+  },
+  {
+    slug: "ai-consultant",
+    text: "Что упустит ИИ, если задать вопрос другими словами? В панели управления я добавил возможность сверить каждый ответ с образцом и заметить, где потерялась важная оговорка.",
+  },
+].map(({slug, text}) => {
+  const project = projects.find(item => item.slug === slug)!;
+  const { icon } = getService(project.service);
+  return { title: project.title, url: projectPath(slug), icon, text };
+});
+const github = "https://github.com/SeeeRGo/";
 const structuredData = [{
   "@context": "https://schema.org", "@type": "AboutPage",
   name: "О студии Lazysoft", url: "https://lazysoft.ru/about/",
   mainEntity: {
-    "@type": "Person", name: "Сергей Мизин", jobTitle: "Senior Frontend Developer",
+    "@type": "Person", name: "Сергей Мизин", jobTitle: "Разработчик и основатель Lazysoft",
+    url: "https://lazysoft.ru/about/",
     worksFor: { "@type": "Organization", name: "Lazysoft", url: "https://lazysoft.ru" },
-    sameAs: ["https://github.com/SeeeRGo/", "https://habr.com/ru/users/SeeeRgo/articles/"],
+    sameAs: [github, "https://habr.com/ru/users/SeeeRgo/articles/"],
   },
 }];
 ---
 <StudioLayout title="О студии Lazysoft — Сергей Мизин, разработчик сайтов и приложений"
-  description="Я Сергей Мизин. Уже 9 лет разрабатываю приложения для бизнеса. Как я работаю с заказчиками, что проверяю до запуска и какие проекты делал."
+  description="Я Сергей Мизин, основатель Lazysoft. Уже 9 лет в разработке. Показываю, как мы с заказчиком пробуем первую версию, обсуждаем правки и проверяем результат."
   {structuredData}>
   <section class="anchorage near about-scene">
     <div class="wrap">
       <div class="invitation">
         <h1>Я Сергей Мизин</h1>
-        <p>Я основал Lazysoft и уже 9 лет разрабатываю приложения для бизнеса. В студии пока я один. С первой встречи до запуска вы общаетесь со мной напрямую.</p>
-        <p>Вместе обсуждаем идею и продумываем детали. Я показываю рабочие версии, быстро вношу правки и лично отвечаю за качество.</p>
+        <p>Я основал Lazysoft — студию одного разработчика. Уже 9 лет делаю сайты и приложения для бизнеса.</p>
+        <p>От первого сообщения до запуска вы общаетесь со мной напрямую. Вместе обсуждаем идею и продумываем детали. За качество отвечаю лично.</p>
         <div class="actions">
-          <a class="btn" href="/projects/">Посмотреть кейсы <Icon name="right" /></a>
-          <a class="text-link" href="#contact">Написать мне</a>
+          <a class="btn" href="#work">Как я работаю <Icon name="right" /></a>
+          <a class="text-link" href="#contact">Почему Lazysoft?</a>
         </div>
       </div>
+    </div>
+  </section>
+  <section class="workshop-example" id="work" aria-labelledby="process-title">
+    <div class="wrap about-grid">
+      <div class="process-copy">
+        <h2 id="process-title">Что вы увидите до&nbsp;запуска</h2>
+        <p>Сначала вы показываете, как решаете задачу сейчас. Мы вместе выбираем, что упростить в первую очередь.</p>
+        <p>Я даю вам доступ к первой версии. Вы сами пробуете её в деле. Потом обсуждаем, что улучшить, и я быстро вношу правки.</p>
+        <p>Скажем, вы собираете отчёты филиалов. В сводке видно, кто их сдал. А утром вы первым делом ищете, <strong>кому пора напомнить</strong>. Сравните сводку до и после правки.</p>
+      </div>
+      <ReportRevision />
+    </div>
+  </section>
+  <section class="personal-work" aria-labelledby="proof-title">
+    <div class="wrap about-grid">
+      <div>
+        <h2 id="proof-title">Как я проверяю результат</h2>
+        <p>До запуска мы с вами разбираем, что может пойти не так. Вот два примера из проектов, которые я разработал целиком.</p>
+        <a class="text-link" href="/projects/">Все кейсы <Icon name="right" /></a>
+      </div>
+      <ul class="proof-list">
+        {examples.map(({title, icon, text, url}) => (
+          <li>
+            <a href={url}>
+              <Tool {icon} />
+              <div><h3>{title}</h3><p>{text}</p></div>
+              <Icon name="right" />
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
   <section class="wrap career">
     <div>
       <h2>Мой опыт</h2>
       <div class="actions">
-        <a class="text-link" href="/articles/">Статьи <Icon name="right" /></a>
-        <a class="text-link" href="https://github.com/SeeeRGo/" target="_blank" rel="noopener noreferrer">GitHub <Icon name="diagonal" /></a>
+        <a class="text-link" href="/articles/">Мои статьи <Icon name="right" /></a>
+        <a class="text-link" href={github} target="_blank" rel="noopener noreferrer">GitHub <Icon name="diagonal" /></a>
       </div>
     </div>
     <ol class="notes">
@@ -51,11 +103,12 @@ const structuredData = [{
       </li>)}
     </ol>
   </section>
-  <section class="decision" id="contact">
+  <section class="studio-shore" id="contact" aria-labelledby="why-title">
     <div class="wrap">
-      <h2>С чего начнём?</h2>
-      <div>
-        <p>Покажите, как решаете задачу сейчас. Подойдёт даже снимок экрана с вымышленными данными. Я задам несколько вопросов и предложу, что можно попробовать в первой версии.</p>
+      <div class="shore-copy">
+        <h2 id="why-title">Почему Lazysoft?</h2>
+        <p>Я за то, чтобы иногда можно было полениться без ущерба для дела. Всё, что делать не хочется, а пропустить нельзя, я стараюсь поручить программе.</p>
+        <p>Тогда можно спокойно закрыть ноутбук и отдохнуть. На один повод для беспокойства меньше.</p>
         <div class="actions">
           <a class="btn" href={telegram} target="_blank" rel="noopener noreferrer">Написать в Telegram <Icon name="diagonal" /></a>
           <a class="text-link" href={email}>hello@lazysoft.ru</a>

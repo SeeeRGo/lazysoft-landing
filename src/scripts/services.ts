@@ -20,7 +20,7 @@ window.addEventListener("keydown", (e) => {
 });
 
 // Fetch the lower-page illustrations only when the visitor approaches them.
-const artwork = document.querySelectorAll(".anchorage, .options");
+const artwork = document.querySelectorAll(".anchorage, .options, .studio-shore");
 if (artwork.length && "IntersectionObserver" in window) {
   const approach = new IntersectionObserver(entries => {
     for (const entry of entries) {

@@ -10,14 +10,12 @@
 }
 .career,.reading { padding-block:clamp(55px,7vw,125px); }
 .career { display:grid; grid-template-columns:.73fr 1.27fr; gap:7%; }
-.career .actions,.decision .actions,.journal .actions { margin-top:1.75em; }
-.decision .actions .text-link { margin:0; }
+.career .actions,.journal .actions { margin-top:1.75em; }
 .notes { list-style:none; font-size:clamp(1.05rem,1.35vw,1.35rem); }
 .notes span { font-size:.87em; color:#07605a; font-weight:650; }
 .notes p { color:#34544f; margin-top:.56em; text-wrap:pretty; }
 .notes li + li { border-top:1px solid var(--rule); }
 .notes h3 { margin-top:.36em; }
-.career li + li { margin-top:1.55em; padding-top:1.55em; }
 .journal .btn .coast-icon { transform:rotate(90deg); }
 .reading .notes { max-width:1200px; margin:auto; }
 .reading h2 { font-size:clamp(1.42rem,2.1vw,2.1rem); line-height:1.14; letter-spacing:-.037em; }
@@ -34,6 +32,5 @@
   .about-scene h1 { font-size:clamp(2.2rem,9vw,3.8rem); }
 }
 @media (max-width:470px) {
-  .journal .actions,.about-scene .actions,.decision .actions { gap:16px; font-size:clamp(.85rem,3.52vw,1rem); }
-  .decision .actions .btn { font-size:inherit; }
+  .journal .actions,.about-scene .actions { gap:16px; font-size:clamp(.85rem,3.52vw,1rem); }
 }
