@@ -2,10 +2,8 @@
 import { beachSizes, beachSrcset } from "../../data/beach";
 import Icon from "./Icon.astro";
 import MobileMenu from "../MobileMenu.astro";
-const links = [
-  ["/services/", "Услуги"], ["/solutions/", "Решения"], ["#cases", "Кейсы"],
-  ["#about", "О студии"], ["/articles/", "Статьи"],
-];
+import { navLinks } from "../../data/catalog";
+const links = navLinks.map(({href, label}) => [href, label]);
 ---
 
 <div class="travel">
@@ -17,7 +15,7 @@ const links = [
           data-src={`/coast/${kind}-palm.webp`}
           data-srcset={beachSrcset(kind)}
           sizes={beachSizes}
-          width="1672" height="941" fetchpriority="high" alt=""
+          width="1672" height="941" fetchpriority="high" decoding="async" alt=""
         />
       ))}
       <script is:inline>

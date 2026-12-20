@@ -10,10 +10,11 @@ const pages = new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) 
   assert.equal(new URL(url).origin, base);
   return new URL(url).pathname;
 }));
-for (const path of ["/", "/articles/", "/about/", "/contact/", "/services/", "/apps/script-factory/"]) {
+for (const path of ["/", "/articles/", "/about/", "/contact/", "/services/", "/projects/"]) {
   assert(pages.has(path), path);
 }
 assert(!pages.has("/apps/"));
+assert(!pages.has("/apps/script-factory/"));
 const directions = [
   "/services/websites/", "/services/web-apps/", "/mobile-app-development/",
   "/services/business-automation/", "/crm-automation/", "/services/ai/",
@@ -23,6 +24,28 @@ const directory = await load("services/index.html");
 const solutions = ["ecommerce", "construction", "logistics", "small-business", "startups", "experts"];
 const map = await load("solutions/index.html");
 const contact = await load("contact/index.html");
+const projectIndex = await load("projects/index.html");
+for (const mode of ["pixel", "real"]) {
+  for (const width of [512, 896]) {
+    const url = "/responsive/" + mode + "-sub-" + width + ".webp";
+    assert(projectIndex.includes(url), url);
+    assert((await stat("dist" + url)).size < (width === 512 ? 55 : 115) * 1024, url);
+  }
+}
+const cases = [["script-factory", "business-automation"], ["ai-consultant", "ai"]];
+for (const [slug, service] of cases) {
+  const path = "/projects/" + slug + "/";
+  const page = await load(path + "index.html");
+  assert(pages.has(path), path);
+  for (const html of [projectIndex, await load("index.html"), await load("services/" + service + "/index.html")]) {
+    assert(html.includes('href="' + path + '"'), path);
+  }
+  assert.equal(page.match(/<h1\b/g)?.length, 1, path);
+  assert(page.includes('href="/contact/?project=' + slug + '"'), path);
+  assert(page.includes('href="/services/' + service + '/"'), path);
+  assert(contact.includes('value="project=' + slug + '"'), path);
+  assert(!page.includes(".containers.yandexcloud.net"), path);
+}
 assert(pages.has("/solutions/"));
 assert(directory.includes('href="/solutions/"'));
 for (const slug of solutions) {
@@ -53,14 +76,17 @@ assert.doesNotMatch(await load("404.html"), metrika, "404.html");
 for (const path of pages) {
   const page = await load(path + "index.html");
   assert.doesNotMatch(page, metrika, path);
+  for (const link of ["/services/", "/solutions/", "/projects/", "/about/", "/articles/"]) {
+    assert(page.includes('href="' + link + '"'), path + " → " + link);
+  }
+  assert(page.includes('aria-label="Стиль сайта"'), path);
+  assert.equal(page.match(/<h1\b/g)?.length, 1, path);
+  assert(!page.includes('href="/apps/script-factory/'), path);
   assert(page.includes('rel="canonical" href="' + base + path + '"'), path);
   assert.doesNotMatch(page, /(?:href|src|action)="\/(?:request(?:-admin)?|sayt-po-idee|mvp-za-3-dnya|api)(?:\/|[?#"])/);
   assert.doesNotMatch(page, /<form(?![^>]*method="dialog")/i);
-  if (["/", "/contact/", "/services/", ...directions].includes(path) || path.startsWith("/solutions/")) {
-    assert(page.includes('href="https://t.me/SeeeRGo88"') && page.includes('href="mailto:hello@lazysoft.ru"'),path);
-  }
+  assert(page.includes('href="https://t.me/SeeeRGo88"') && page.includes('href="mailto:hello@lazysoft.ru"'),path);
   if (directions.includes(path)) {
-    assert.equal(page.match(/<h1\b/g)?.length, 1, path);
     for (const id of ["example", "result", "faq", "contact"]) {
       assert(page.includes('id="' + id + '"'), path + "#" + id);
     }
@@ -68,6 +94,9 @@ for (const path of pages) {
     assert(data.some(item => item["@type"] === "Service" && item.url === base + path), path);
   }
   assert(!page.includes("fonts.googleapis.com") && !page.includes("fonts.gstatic.com"), path);
+  for (const font of ["onest-basic", "onest-cyrillic-wght-normal"]) {
+    assert(page.includes('rel="preload" href="/coast/' + font + '.woff2" as="font"'), path);
+  }
   for (const [, asset] of page.matchAll(/(?:href="|src="|url\(["']?)(\/(?:fonts|responsive|coast|sail|harbor)\/[\w.-]+)/g)) {
     await access(join("dist", asset));
   }
@@ -101,9 +130,9 @@ assert((await stat("dist/responsive/mark.webp")).size < 4 * 1024);
 for (const font of ["onest-basic", "onest-cyrillic-wght-normal"]) {
   const data = await readFile("dist/coast/" + font + ".woff2");
   assert(data.length < 24 * 1024);
-  assert(home.includes(data.toString("base64")), font);
+  assert(!home.includes(data.toString("base64")), font);
 }
-assert(!home.includes('as="font"'));
+assert.equal(home.match(/as="font"/g)?.length, 2);
 assert((await stat("dist/responsive/logo.webp")).size < 12 * 1024);
 assert(!home.match(/<img[^>]*\ssrc="\/coast\/(?:real-palm|pixel-sub|break|repaired)\.webp"/));
 console.log("Checked homepage assets, navigation, canonical URLs and", pages.size, "public pages");

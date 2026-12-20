@@ -9,16 +9,14 @@ function advance() {
 }
 all(".next,.prev").forEach((b) => (b.onclick = advance));
 if (new URLSearchParams(location.search).get("case") === "ai") advance();
-function openCase(article) {
-  q("#info").replaceChildren(article.querySelector("template").content.cloneNode(true));
+q("#show-rag").onclick = () => {
+  q("#info").replaceChildren(q("#rag-case template").content.cloneNode(true));
   dlg.showModal();
   dlg.scrollTop = 0;
-}
-all("#casesList article").forEach(
-  (article) => (article.querySelector(".more").onclick = () => openCase(article)),
-);
-q("#show-rag").onclick = () => openCase(q("#rag-case"));
-dlg.querySelector("a").addEventListener("click", () => dlg.close());
+};
+dlg.addEventListener("click", event => {
+  if (event.target.closest("a")) dlg.close();
+});
 q(".close").onclick = () => dlg.close();
 
 addEventListener("keydown", (e) => {

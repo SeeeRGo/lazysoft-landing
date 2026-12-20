@@ -300,8 +300,7 @@ function pixelSurface(t, p) {
 const ocean = q("#ocean"),
   line = q("#surface"),
   life = q("#life"),
-  sky = q(".sky"),
-  travel = q(".travel");
+  sky = q(".sky");
 const ink = ocean.getContext("2d"),
   g = line.getContext("2d"),
   water = life.getContext("2d");
@@ -322,9 +321,8 @@ let w,
   initialWidth,
   rest,
   clock = 0,
-  frame,
   glide = 0;
-// A font swap and ResizeObserver can report the same dimensions in one frame.
+// Measure before resizing the canvases so the browser only needs one layout.
 let geometry;
 function size() {
   W = beach.clientWidth;
@@ -339,6 +337,7 @@ function size() {
   h = round((w * H) / W);
   D = round((w * casesHeight) / W);
   S = round((max(145, min(240, W * 0.16)) * w) / W);
+  y0 = cases.getBoundingClientRect().top + scrollY;
   for (let [can, ht] of [
     [ocean, h],
     [line, S],
@@ -349,8 +348,8 @@ function size() {
   }
   cases.style.setProperty("--surf", (S * W) / w + "px");
   rest = max(0, H - viewport);
-  y0 = cases.getBoundingClientRect().top + scrollY;
-  paint(clock, true);
+  if (scrollY || reduce.matches || y0 < innerHeight) paint(clock, true);
+  requestTick();
 }
 function setStyle(el, alpha, dy) {
   el.style.opacity = alpha;
@@ -441,17 +440,24 @@ function paint(t, force) {
   if (dy < innerHeight && dy > -cases.offsetHeight) current(t, p);
 }
 let last = 0,
-  dirty = false;
-function tick(ms) {
-  if (!document.hidden) {
-    const anim = scrollY > rest + 0.38 * H && scrollY < y0 + cases.offsetHeight && !reduce.matches;
-    if (dirty || (anim && ms - last >= 49)) {
-      last = ms;
-      paint(ms * 0.001, false);
-      dirty = false;
-    }
-  }
+  dirty = false,
+  pendingFrame = false;
+// Keep the animation loop running only while the dive or reef is visible.
+function requestTick() {
+  if (pendingFrame || document.hidden) return;
+  pendingFrame = true;
   requestAnimationFrame(tick);
+}
+function tick(ms) {
+  pendingFrame = false;
+  if (document.hidden || !geometry) return;
+  const anim = !reduce.matches && scrollY > rest + 0.38 * H && scrollY < y0 + cases.offsetHeight;
+  if (dirty || (anim && ms - last >= 49)) {
+    last = ms;
+    paint(ms * 0.001, false);
+    dirty = false;
+  }
+  if (anim) requestTick();
 }
 function glideTo(y, duration) {
   const start = scrollY,
@@ -490,15 +496,19 @@ all('a[href^="#"]').forEach(
       }
     }),
 );
-q("#down").onclick = () => glideTo(y0, 2550);
-addEventListener("scroll", () => (dirty = true), { passive: true });
+q("#down").onclick = () => {
+  size();
+  glideTo(y0, 2550);
+};
+addEventListener("scroll", () => {
+  dirty = true;
+  requestTick();
+}, { passive: true });
+document.addEventListener("visibilitychange", requestTick);
 addEventListener("resize", size);
 reduce.addEventListener("change", size);
 new ResizeObserver(size).observe(cases);
 spectrum();
-document.fonts.ready.then(size);
-size();
-requestAnimationFrame(tick);
 
 // Reveal the shore from the top down, reversing the earlier dive.
 (() => {
@@ -607,5 +617,5 @@ requestAnimationFrame(tick);
   addEventListener("resize", paintSoon);
   reduce.addEventListener("change", paintSoon);
   addEventListener("pageshow", paintSoon);
-  render();
+  paintSoon();
 })();

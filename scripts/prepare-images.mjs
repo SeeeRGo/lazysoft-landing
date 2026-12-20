@@ -15,6 +15,15 @@ await sharp("public/coast/mark.webp")
   .webp({ quality: 87, effort: 5 })
   .toFile(out + "/mark.webp");
 
+for (const scene of ["pixel-sub", "real-sub"]) {
+  for (const width of [512, 896]) {
+    await sharp("public/coast/" + scene + ".webp")
+      .resize({ width })
+      .webp({ quality: 81, effort: 5, smartSubsample: true })
+      .toFile(out + "/" + scene + "-" + width + ".webp");
+  }
+}
+
 for (const scene of ["reef", "hybridreef", "pixel-beacon", "real-beacon", "pixel-room", "real-studio"]) {
   await sharp("public/coast/" + scene + ".webp")
     .resize({ width: 960 })

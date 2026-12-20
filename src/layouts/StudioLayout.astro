@@ -4,6 +4,8 @@ import Document from "./Document.astro";
 import Icon from "../components/coast/Icon.astro";
 import type { Service } from "../data/services";
 import type { Solution } from "../data/solutions";
+import type { Project } from "../data/projects";
+import { navLinks } from "../data/catalog";
 import { email, telegram, contactLinks } from "../data/contact";
 import "../styles/services.css";
 
@@ -13,25 +15,31 @@ interface Props {
   structuredData: Record<string, unknown>[];
   service?: Service;
   solution?: Solution;
+  project?: Project;
+  noindex?: boolean;
 }
-const { title, description, structuredData, service, solution } = Astro.props;
+const { title, description, structuredData, service, solution, project, noindex } = Astro.props;
 const path = Astro.url.pathname;
 const isContact = path === "/contact/";
+const isAbout = path === "/about/";
+const isArticles = path === "/articles/";
 const isMap = path.startsWith("/solutions/");
-const contact = solution ? "/contact/?solution=" + solution.slug : "#contact";
-const links = [
-  ["/services/", "Услуги"],
-  ["/solutions/", "Решения"],
-  ["/#cases", "Кейсы"],
-  ["/#about", "О студии"],
-  ["/articles/", "Статьи"],
-];
-const linksToSergey = contactLinks(solution?.topic ?? service?.title);
-const preview = isMap ? ["/harbor/pixel-pier-1440.webp", "Черепаха Lazysoft изучает карту на причале"]
-  : isContact ? ["/coast/pixel-room.webp", "Рабочий стол у иллюминатора Lazysoft"]
+const isProject = path.startsWith("/projects/");
+const showInvitation = !isContact && !isAbout && !noindex;
+const contact = project ? "/contact/?project=" + project.slug
+  : solution ? "/contact/?solution=" + solution.slug
+  : noindex ? "/contact/" : "#contact";
+const links = navLinks.map(({href, label}) => [href, label]);
+const linksToSergey = contactLinks(project?.topic ?? solution?.topic ?? service?.title);
+const preview = isProject || noindex ? ["/coast/pixel-sub.webp", "Черепаха Lazysoft исследует морское дно на подлодке"]
+  : isMap ? ["/harbor/pixel-pier-1440.webp", "Черепаха Lazysoft изучает карту на причале"]
+  : isAbout ? ["/coast/pixel-beacon.webp", "Маяк и подлодка на берегу у студии Lazysoft"]
+  : isContact || isArticles ? ["/coast/pixel-room.webp", "Рабочий стол у иллюминатора Lazysoft"]
   : ["/sail/pixel-boat-1440.webp", "Черепаха Lazysoft выбирает курс на маяк"];
+const darkHeader = path !== "/services/" && path !== "/solutions/";
 ---
-<Document servicePage {title} {description} {structuredData} canonicalPath={path}
+<Document {title} {description} {structuredData} {noindex} canonicalPath={path}
+  pageType={project ? "article" : "website"}
   image={preview[0]} imageAlt={preview[1]}>
   <Fragment slot="head">
     <script is:inline>
@@ -43,11 +51,9 @@ const preview = isMap ? ["/harbor/pixel-pier-1440.webp", "Черепаха Lazys
         document.documentElement.dataset.landscape = mode;
       })();
     </script>
-    <link rel="preload" href="/coast/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/coast/onest-basic.woff2" as="font" type="font/woff2" crossorigin />
   </Fragment>
   <a class="skip" href="#content">Перейти к содержанию</a>
-  <header id="top" class:list={["mast", { submerged: !!service || !!solution || isContact }]}>
+  <header id="top" class:list={["mast", { submerged: darkHeader }]}>
     <div class="wrap bar">
       <a href="/" class="wordmark" aria-label="Lazysoft, на главную">lazys<img src="/responsive/mark.webp" width="64" height="64" alt="o" />ft</a>
       <div class="switch" role="group" aria-label="Стиль сайта">
@@ -55,7 +61,7 @@ const preview = isMap ? ["/harbor/pixel-pier-1440.webp", "Черепаха Lazys
         <button type="button" data-mode="hybrid" aria-pressed="false" aria-keyshortcuts="2">3D</button>
       </div>
       <nav class="full-nav" aria-label="Основная навигация">
-        {links.map(([href, label]) => <a {href} aria-current={href === path ? "page" : undefined}>{label}</a>)}
+        {links.map(([href, label]) => <a {href} aria-current={href === path ? "page" : path.startsWith(href) ? "location" : undefined}>{label}</a>)}
       </nav>
       <a class="write btn" href={contact}>Написать <Icon name="diagonal" /></a>
       <MobileMenu {links} {contact} />
@@ -63,11 +69,11 @@ const preview = isMap ? ["/harbor/pixel-pier-1440.webp", "Черепаха Lazys
   </header>
   <main id="content">
     <slot />
-    {!isContact && <section class="anchorage" id="contact" aria-labelledby="discussion">
+    {showInvitation && <section class="anchorage" id="contact" aria-labelledby="discussion">
       <div class="wrap">
         <div class="invitation">
           <h2 id="discussion">Обсудим задачу?</h2>
-          <p>{solution?.prompt ?? service?.prompt ?? "Что вы хотите запустить или упростить?"} Напишите пару слов. Отвечу лично и предложу, с чего начать.</p>
+          <p>{project?.prompt ?? solution?.prompt ?? service?.prompt ?? "Что вы хотите запустить или упростить?"} Напишите пару слов. Отвечу лично и предложу, с чего начать.</p>
           <div class="actions">
             <a class="btn" href={linksToSergey.telegram} target="_blank" rel="noopener noreferrer">Написать в Telegram <Icon name="diagonal" /></a>
             <a class="text-link" href={linksToSergey.email}>Написать на почту</a>
@@ -81,7 +87,7 @@ const preview = isMap ? ["/harbor/pixel-pier-1440.webp", "Черепаха Lazys
       <a class="wordmark" href="/" aria-label="Lazysoft, на главную">lazys<img src="/responsive/mark.webp" alt="o" width="64" height="64" />ft</a>
       <a href={email}>hello@lazysoft.ru</a>
       <a href={telegram} target="_blank" rel="noopener noreferrer">Telegram</a>
-      <a class="cases" href="/#cases">Кейсы</a>
+      <a class="cases" href="/projects/">Кейсы</a>
       <a href="/services/">Все услуги</a>
       <a href="/solutions/">Решения</a>
       <a class="back" href="#top">Наверх <Icon name="chevron" /></a>

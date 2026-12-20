@@ -1,21 +1,28 @@
 ---
-import SiteLayout from "../layouts/SiteLayout.astro";
+import StudioLayout from "../layouts/StudioLayout.astro";
+import Icon from "../components/coast/Icon.astro";
+import "../styles/projects.css";
 ---
-
-<SiteLayout
-  title="Страница не найдена — Lazysoft"
-  description="Такой страницы на сайте Lazysoft нет."
-  canonicalPath="/404/"
-  noindex={true}
-  mainClass="not-found-main"
->
-  <section class="not-found">
-    <p class="kicker">Ошибка 404</p>
-    <h1>Эта страница уже<br /><em>ничего не делает.</em></h1>
-    <p>Возможно, адрес изменился или ссылка устарела. Вернитесь к кейсам или услугам.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="/">На главную →</a>
-      <a class="btn btn-ghost" href="/#cases">Кейсы</a>
+<StudioLayout title="Страница не найдена — Lazysoft" description="Такой страницы на сайте Lazysoft нет."
+  structuredData={[]} noindex>
+  <section class="logbook">
+    <div class="dive-art" aria-hidden="true"></div>
+    <div class="wrap">
+      <h1>Ошибка 404</h1>
+      <p class="book-lead">Страница не нашлась. Возможно, она переехала или в ссылке опечатка.</p>
+      <div class="actions">
+        <a class="btn" href="/">На главную <Icon name="right" /></a>
+        <a class="text-link" href="/projects/">Кейсы</a>
+      </div>
     </div>
   </section>
-</SiteLayout>
+</StudioLayout>
+<style>
+  .actions { margin-top:2em; }
+  .btn { border-color:#ffab8b; }
+  @media(max-width:700px) {
+    .logbook { min-height:max(56svh,100svh - 225px); align-items:start; }
+    .logbook h1 { font-size:min(7vw,2.8rem); }
+    .actions { margin-top:max(48px,24vw - 45px); }
+  }
+</style>

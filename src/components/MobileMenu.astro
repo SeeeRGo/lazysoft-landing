@@ -10,7 +10,7 @@ const { links, contact } = Astro.props;
 <details class="menu">
   <summary aria-label="Меню"><span></span></summary>
   <nav aria-label="Мобильная навигация">
-    {links.map(([href, label]) => <a {href} aria-current={href === Astro.url.pathname ? "page" : undefined}>{label}</a>)}
+    {links.map(([href, label]) => <a {href} aria-current={href === Astro.url.pathname ? "page" : Astro.url.pathname.startsWith(href) ? "location" : undefined}>{label}</a>)}
     <a href={contact}>Обсудить задачу <Icon name="right" /></a>
   </nav>
 </details>

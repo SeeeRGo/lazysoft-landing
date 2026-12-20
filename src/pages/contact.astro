@@ -3,6 +3,7 @@ import StudioLayout from "../layouts/StudioLayout.astro";
 import Icon from "../components/coast/Icon.astro";
 import { solutions } from "../data/solutions";
 import { services } from "../data/services";
+import { projects } from "../data/projects";
 import { telegram, email } from "../data/contact";
 import "../styles/contact.css";
 const structuredData = [{
@@ -24,6 +25,9 @@ const structuredData = [{
             <label for="topic">Тема разговора</label>
             <select id="topic" aria-describedby="hint">
               <option value="">Своя задача</option>
+              <optgroup label="Задачи из кейсов">
+                {projects.map(p => <option value={"project=" + p.slug} data-prompt={p.prompt}>{p.topic}</option>)}
+              </optgroup>
               <optgroup label="Решения для бизнеса">
                 {solutions.map(s => <option value={"solution=" + s.slug} data-prompt={s.prompt}>{s.topic}</option>)}
               </optgroup>
@@ -47,7 +51,7 @@ const structuredData = [{
       <div>
         <p>Уточню детали и предложу, что стоит проверить первым. Если у вас есть пример отчёта, снимок экрана или набросок идеи, можно начать с него. Личные данные лучше скрыть.</p>
         <p>До начала разработки обсудим состав первой версии, срок и стоимость. В процессе покажу, что уже работает, и быстро внесу правки.</p>
-        <a class="text-link" href="/#cases">Посмотреть кейсы <Icon name="right" /></a>
+        <a class="text-link" href="/projects/">Посмотреть кейсы <Icon name="right" /></a>
       </div>
     </div>
   </section>
@@ -67,7 +71,7 @@ const structuredData = [{
   }
   function restoreTopic() {
     const params = new URLSearchParams(location.search);
-    const key = params.has("solution") ? "solution" : "service";
+    const key = params.has("project") ? "project" : params.has("solution") ? "solution" : "service";
     topic.value = key + "=" + params.get(key);
     if (topic.selectedIndex < 0) topic.selectedIndex = 0;
     showTopic();
@@ -77,6 +81,7 @@ const structuredData = [{
     const url = new URL(location.href);
     url.searchParams.delete("service");
     url.searchParams.delete("solution");
+    url.searchParams.delete("project");
     if (topic.value) {
       const [key, slug] = topic.value.split("=");
       url.searchParams.set(key, slug);

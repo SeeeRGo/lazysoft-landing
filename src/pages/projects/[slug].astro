@@ -1,0 +1,92 @@
+---
+import type { GetStaticPaths } from "astro";
+import StudioLayout from "../../layouts/StudioLayout.astro";
+import Icon from "../../components/coast/Icon.astro";
+import Tool from "../../components/services/Tool.astro";
+import JobDemo from "../../components/projects/JobDemo.astro";
+import AnswerDemo from "../../components/projects/AnswerDemo.astro";
+import { type Project, projects, projectPath } from "../../data/projects";
+import { services, servicePath } from "../../data/services";
+import "../../styles/projects.css";
+import "../../styles/project-demo.css";
+
+export const getStaticPaths = (() => projects.map((project, index) => ({
+  params: {slug: project.slug},
+  props: {project, next: projects[(index + 1) % projects.length]},
+}))) satisfies GetStaticPaths;
+
+interface Props { project: Project; next: Project }
+const { project, next } = Astro.props;
+const { title, slug, decisions, checks } = project;
+const service = services.find(item => item.slug === project.service)!;
+const other = services.find(item => item.slug === next.service)!;
+const url = "https://lazysoft.ru" + projectPath(slug);
+const structuredData = [
+  {
+    "@context": "https://schema.org", "@type": "Article",
+    headline: title, description: project.summary, url, inLanguage: "ru-RU",
+    author: {"@type": "Person", name: "Сергей Мизин", url: "https://lazysoft.ru/about/"},
+    image: "https://lazysoft.ru/coast/pixel-sub.webp",
+    mainEntityOfPage: url,
+  },
+  {
+    "@context":"https://schema.org", "@type":"BreadcrumbList",
+    itemListElement: [["Lazysoft","https://lazysoft.ru/"],["Кейсы","https://lazysoft.ru/projects/"],[title,url]]
+      .map(([name,item],i) => ({"@type":"ListItem",position:i+1,name,item})),
+  },
+];
+---
+<StudioLayout title={project.seoTitle} description={project.lead} {structuredData} {project}>
+  <article>
+    <header class="case-hero">
+      <div class="wrap">
+        <div class="case-intro">
+          <a class="to-book" href="/projects/"><Icon name="left" /> Все кейсы</a>
+          <h1>{title}</h1>
+          <p>{project.lead}</p>
+          <div class="actions">
+            <a class="btn" href="#story">Как я это сделал <Icon name="right" /></a>
+            <a class="text-link" href={"/contact/?project=" + slug}>Обсудить задачу</a>
+          </div>
+        </div>
+        {slug === "script-factory" ? <JobDemo /> : <AnswerDemo />}
+      </div>
+    </header>
+    <section class="story-lead" id="story">
+      <div class="wrap case-grid">
+        <h2>{project.question}</h2>
+        <p>{project.problem}</p>
+      </div>
+    </section>
+    <section class="wrap case-grid case-method">
+      <div>
+        <h2>Как устроено решение</h2>
+        <a class="text-link" href={servicePath(service.slug)}>{service.title} <Icon name="diagonal" /></a>
+      </div>
+      <ol>
+        {decisions.map(([heading, copy], i) => <li>
+          <span aria-hidden="true">0{i+1}</span>
+          <div><h3>{heading}</h3><p>{copy}</p></div>
+        </li>)}
+      </ol>
+    </section>
+    <section class="case-checks">
+      <div class="wrap case-grid">
+        <h2>Что я проверил</h2>
+        <ul>
+          {checks.map(([heading, copy]) => <li>
+            <span><Icon name="check" /></span>
+            <div><h3>{heading}</h3><p>{copy}</p></div>
+          </li>)}
+        </ul>
+      </div>
+    </section>
+  </article>
+  <aside class="wrap next-case">
+    <a href={projectPath(next.slug)}>
+      <Tool icon={other.icon} />
+      <div><span>Следующий кейс</span><strong>{next.title}</strong></div>
+      <Icon name="right" />
+    </a>
+  </aside>
+</StudioLayout>

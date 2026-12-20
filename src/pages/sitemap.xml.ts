@@ -1,6 +1,7 @@
 import { services, servicePath } from "../data/services";
 import { solutions, solutionPath } from "../data/solutions";
 import { apps } from "../data/catalog";
+import { projects, projectPath } from "../data/projects";
 
 const site = "https://lazysoft.ru";
 const staticPaths = ["/", "/services/", "/about/", "/articles/", "/contact/"];
@@ -11,6 +12,8 @@ export const GET = () => {
     ...services.map((service) => servicePath(service.slug)),
     "/solutions/",
     ...solutions.map((solution) => solutionPath(solution.slug)),
+    "/projects/",
+    ...projects.map(project => projectPath(project.slug)),
     ...apps.map((app) => `/apps/${app.slug}/`),
   ];
 
