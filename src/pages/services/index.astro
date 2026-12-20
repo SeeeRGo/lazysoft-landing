@@ -9,7 +9,7 @@ const description =
   "Разработка веб-приложений, внутренних систем, браузерных расширений и MVP. Автоматизация повторяющихся бизнес-процессов.";
 ---
 
-<SiteLayout title={title} description={description} canonicalPath="/services/">
+<SiteLayout title={title} description={description} canonicalPath="/services/" mainClass="services-catalog">
   <section class="page-hero page-hero-catalog">
     <div>
       <Breadcrumbs items={[{ label: "Услуги" }]} />
@@ -70,3 +70,12 @@ const description =
 
   <ContactBand title="Есть процесс, который давно просится в приложение?" />
 </SiteLayout>
+
+<style>
+  /* The display and monospace webfonts only cover Latin. Use a single
+     system face per style for the catalogue's mixed Cyrillic and Latin. */
+  :global(.services-catalog) {
+    --font-display: serif;
+    --font-mono: monospace;
+  }
+</style>
