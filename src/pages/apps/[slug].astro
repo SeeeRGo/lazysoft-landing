@@ -3,7 +3,8 @@ import type { GetStaticPaths } from "astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import ContactBand from "../../components/ContactBand.astro";
-import { apps, services, type App } from "../../data/catalog";
+import { services, servicePath } from "../../data/services";
+import { apps, type App } from "../../data/catalog";
 
 export const getStaticPaths = (() =>
   apps.map((app) => ({ params: { slug: app.slug }, props: { app } }))) satisfies GetStaticPaths;
@@ -92,8 +93,8 @@ const structuredData = [
       <div class="section-head"><p class="kicker">Для похожей задачи</p><h2>Связанные услуги</h2></div>
       <div class="related-grid">
         {relatedServices.map((service) => (
-          <a class="related-card" href={`/services/${service.slug}/`}>
-            <span>{service.eyebrow}</span>
+          <a class="related-card" href={servicePath(service.slug)}>
+            <span>{service.summary}</span>
             <h3>{service.title}</h3>
             <p>{service.description}</p>
             <strong>Подробнее →</strong>

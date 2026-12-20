@@ -1,0 +1,109 @@
+---
+import ServicesLayout from "../../layouts/ServicesLayout.astro";
+import { getService, servicePath, type Service } from "../../data/services";
+import Icon from "../coast/Icon.astro";
+import Tool from "./Tool.astro";
+import Demo from "./Demo.astro";
+import "../../styles/direction.css";
+
+interface Props { service: Service }
+const { service } = Astro.props;
+const { title, lead, offer, faq, project, estimate, workflow } = service;
+const related = getService(service.related);
+const url = "https://lazysoft.ru" + servicePath(service.slug);
+const structuredData = [
+  {
+    "@context": "https://schema.org", "@type": "Service",
+    name: title, serviceType: title, url, description: service.description,
+    provider: { "@type": "Organization", name: "Lazysoft", url: "https://lazysoft.ru/" },
+    offers: offer && {
+      "@type": "Offer", url,
+      priceSpecification: { "@type": "PriceSpecification", minPrice: offer.price, priceCurrency: "RUB" },
+    },
+  },
+  {
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: [["Lazysoft", "https://lazysoft.ru/"], ["Услуги", "https://lazysoft.ru/services/"], [title, url]]
+      .map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
+  },
+  {
+    "@context": "https://schema.org", "@type": "FAQPage",
+    mainEntity: faq.map(([name, text]) => ({
+      "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text },
+    })),
+  },
+];
+---
+<ServicesLayout {service} title={service.seoTitle} description={service.description} {structuredData}>
+  <section class="deep">
+    <div class="wrap">
+      <div class="introduction">
+        <a class="return" href="/services/#services"><Icon name="left" /> Все услуги</a>
+        <h1>{title}</h1>
+        <p id="capabilities">{lead}</p>
+        {offer && <p class="terms">от {offer.price.toLocaleString("ru-RU")}&nbsp;₽ <span>·</span> {offer.duration}</p>}
+        <div class="actions">
+          <a class="btn" href="#contact">Обсудить задачу <Icon name="right" /></a>
+          <a class="text-link" href="#result">Как работаем <Icon name="right" /></a>
+        </div>
+      </div>
+      <Demo {service} />
+    </div>
+  </section>
+  <section class="wrap split steps" id="result">
+    <div>
+      <h2>От задачи до&nbsp;первой версии</h2>
+      <p>Я Сергей Мизин. Вместе с вами продумываем детали. Показываю рабочие версии, быстро вношу правки и лично отвечаю за качество.</p>
+    </div>
+    <ol id="process">
+      {workflow.map(([heading, text], i) => (
+        <li>
+          <span aria-hidden="true">0{i + 1}</span>
+          <div><h3>{heading}</h3><p>{text}</p></div>
+        </li>
+      ))}
+    </ol>
+  </section>
+  {project &&
+    <section class="project">
+      <div class="wrap split">
+        <div>
+          <span>Проект для заказчика</span>
+          <h2>{project.title}</h2>
+        </div>
+        <div>
+          <p>{project.text}</p>
+          <a class="text-link" href={service.slug === "ai" ? "/?case=ai#cases" : "/#cases"}>Смотреть кейс <Icon name="right" /></a>
+        </div>
+      </div>
+    </section>
+  }
+  <section class="decision">
+    <div class="wrap">
+      <h2>Цена и сроки</h2>
+      <div>
+        {offer && <p><strong>{service.slug === "crm-automation" ? "Небольшая доработка" : "Небольшая первая версия"} — от {offer.price.toLocaleString("ru-RU")}&nbsp;₽, {offer.duration}.</strong></p>}
+        <p>{estimate}</p>
+        <a class="text-link" href="#contact">Узнать стоимость <Icon name="right" /></a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap split questions" id="faq">
+    <h2>Частые вопросы</h2>
+    <div>
+      {faq.map(([question, answer]) => (
+        <details>
+          <summary>{question} <Icon name="chevron" /></summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+  <aside class="wrap related" aria-label="Смежная услуга">
+    <a href={servicePath(related.slug)}>
+      <Tool icon={related.icon} />
+      <div><b>{related.title}</b><p>{related.summary}</p></div>
+      <Icon name="right" />
+    </a>
+  </aside>
+</ServicesLayout>

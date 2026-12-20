@@ -8,6 +8,7 @@ function advance() {
   q(".counter").textContent = "0" + (ix + 1) + " / 02";
 }
 all(".next,.prev").forEach((b) => (b.onclick = advance));
+if (new URLSearchParams(location.search).get("case") === "ai") advance();
 function openCase(article) {
   q("#info").replaceChildren(article.querySelector("template").content.cloneNode(true));
   dlg.showModal();

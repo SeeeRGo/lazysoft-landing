@@ -4,6 +4,8 @@ import { beachSizes, beachSrcset } from "../data/beach";
 
 export interface Props {
   coast?: boolean;
+  servicePage?: boolean;
+  imageAlt?: string;
   title: string;
   description: string;
   canonicalPath?: string;
@@ -22,6 +24,8 @@ const {
   structuredData,
   noindex = false,
   coast = false,
+  servicePage = false,
+  imageAlt = "Черепаха Lazysoft отдыхает с ноутбуком",
 } = Astro.props;
 
 const siteUrl = "https://lazysoft.ru";
@@ -90,13 +94,13 @@ const jsonLd = [...baseStructuredData, ...extraStructuredData];
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={socialImage} />
-    <meta property="og:image:alt" content="Черепаха Lazysoft отдыхает с ноутбуком" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
     <link rel="icon" type="image/webp" href="/responsive/mark.webp" />
-    {coast ? <CoastFonts /> : (
+    {servicePage ? <slot name="head" /> : coast ? <CoastFonts /> : (
       <>
         <link rel="preload" href="/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
         <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />

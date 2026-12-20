@@ -1,12 +1,13 @@
-import { apps, services } from "../data/catalog";
+import { services, servicePath } from "../data/services";
+import { apps } from "../data/catalog";
 
 const site = "https://lazysoft.ru";
-const staticPaths = ["/", "/services/", "/about/", "/articles/", "/contact/", "/crm-automation/", "/mobile-app-development/"];
+const staticPaths = ["/", "/services/", "/about/", "/articles/", "/contact/"];
 
 export const GET = () => {
   const urls = [
     ...staticPaths,
-    ...services.map((service) => `/services/${service.slug}/`),
+    ...services.map((service) => servicePath(service.slug)),
     ...apps.map((app) => `/apps/${app.slug}/`),
   ];
 

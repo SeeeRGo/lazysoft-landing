@@ -1,0 +1,91 @@
+---
+import Document from "./Document.astro";
+import Icon from "../components/coast/Icon.astro";
+import { servicePath, type Service } from "../data/services";
+import "../styles/services.css";
+
+interface Props {
+  title: string;
+  description: string;
+  structuredData: Record<string, unknown>[];
+  service?: Service;
+}
+const { title, description, structuredData, service } = Astro.props;
+const path = service ? servicePath(service.slug) : "/services/";
+const links = [
+  ["/services/", "Услуги"],
+  ["/#tasks", "Решения"],
+  ["/#cases", "Кейсы"],
+  ["/#about", "О студии"],
+  ["/articles/", "Статьи"],
+];
+const subject = service ? encodeURIComponent("Lazysoft — " + service.title) : "";
+const message = service ? encodeURIComponent(`Сергей, здравствуйте! Меня интересует направление «${service.title}». `) : "";
+const telegram = "https://t.me/SeeeRGo88";
+const email = "mailto:hello@lazysoft.ru";
+---
+<Document servicePage {title} {description} {structuredData} canonicalPath={path}
+  image="/sail/pixel-boat-1440.webp" imageAlt="Черепаха Lazysoft выбирает курс на маяк">
+  <Fragment slot="head">
+    <script is:inline>
+      (() => {
+        let mode = "pixel";
+        try {
+          if (["hybrid", "real", "model"].includes(localStorage.getItem("lazysoft.landscape"))) mode = "hybrid";
+        } catch {}
+        document.documentElement.dataset.landscape = mode;
+      })();
+    </script>
+    <link rel="preload" href="/coast/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/coast/onest-basic.woff2" as="font" type="font/woff2" crossorigin />
+  </Fragment>
+  <a class="skip" href="#content">Перейти к содержанию</a>
+  <header id="top" class:list={["mast", { submerged: !!service }]}>
+    <div class="wrap bar">
+      <a href="/" class="wordmark" aria-label="Lazysoft, на главную">lazys<img src="/responsive/mark.webp" width="64" height="64" alt="o" />ft</a>
+      <div class="switch" role="group" aria-label="Стиль сайта">
+        <button type="button" data-mode="pixel" aria-pressed="true" aria-keyshortcuts="1">8 бит</button>
+        <button type="button" data-mode="hybrid" aria-pressed="false" aria-keyshortcuts="2">3D</button>
+      </div>
+      <nav class="full-nav" aria-label="Основная навигация">
+        {links.map(([href, label]) => <a {href} aria-current={href === path ? "page" : undefined}>{label}</a>)}
+      </nav>
+      <a class="write btn" href="#contact">Написать <Icon name="diagonal" /></a>
+      <details class="menu">
+        <summary aria-label="Меню"><span></span></summary>
+        <nav aria-label="Мобильная навигация">
+          {links.map(([href, label]) => <a {href} aria-current={href === path ? "page" : undefined}>{label}</a>)}
+          <a href="#contact">Обсудить задачу <Icon name="right" /></a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main id="content">
+    <slot />
+    <section class="anchorage" id="contact" aria-labelledby="discussion">
+      <div class="wrap">
+        <div class="invitation">
+          <h2 id="discussion">Обсудим задачу?</h2>
+          <p>{service?.prompt ?? "Что вы хотите запустить или упростить?"} Напишите пару слов. Отвечу лично и предложу, с чего начать.</p>
+          <div class="actions">
+            <a class="btn" href={message ? telegram + "?text=" + message : telegram} target="_blank" rel="noopener noreferrer">Написать в Telegram <Icon name="diagonal" /></a>
+            <a class="text-link" href={message ? email + "?subject=" + subject + "&body=" + message : email}>Написать на почту</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <a class="wordmark" href="/" aria-label="Lazysoft, на главную">lazys<img src="/responsive/mark.webp" alt="o" width="64" height="64" />ft</a>
+      <a href={email}>hello@lazysoft.ru</a>
+      <a href={telegram} target="_blank" rel="noopener noreferrer">Telegram</a>
+      <a href="/#cases">Кейсы</a>
+      <a href="/services/">Все услуги</a>
+      <a class="back" href="#top">Наверх <Icon name="chevron" /></a>
+    </div>
+  </footer>
+  <script>
+    import "../scripts/services";
+  </script>
+</Document>

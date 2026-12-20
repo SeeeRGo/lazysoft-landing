@@ -14,6 +14,16 @@ for (const path of ["/", "/articles/", "/about/", "/contact/", "/services/", "/a
   assert(pages.has(path), path);
 }
 assert(!pages.has("/apps/"));
+const directions = [
+  "/services/websites/", "/services/web-apps/", "/mobile-app-development/",
+  "/services/business-automation/", "/crm-automation/", "/services/ai/",
+  "/services/mvp/", "/services/browser-extensions/",
+];
+const directory = await load("services/index.html");
+for (const path of directions) {
+  assert(pages.has(path), path);
+  assert(directory.includes('href="' + path + '"'), path);
+}
 for (const path of ["/request/", "/request-admin/", "/sayt-po-idee/", "/mvp-za-3-dnya/"]) {
   assert(!pages.has(path));
   await assert.rejects(access(join("dist", path, "index.html")), {code:"ENOENT"});
@@ -23,11 +33,19 @@ for (const path of pages) {
   assert(page.includes('rel="canonical" href="' + base + path + '"'), path);
   assert.doesNotMatch(page, /(?:href|src|action)="\/(?:request(?:-admin)?|sayt-po-idee|mvp-za-3-dnya|api)(?:\/|[?#"])/);
   assert.doesNotMatch(page, /<form(?![^>]*method="dialog")/i);
-  if (["/", "/contact/", "/crm-automation/", "/mobile-app-development/"].includes(path)) {
+  if (["/", "/contact/", "/services/", ...directions].includes(path)) {
     assert(page.includes('href="https://t.me/SeeeRGo88"') && page.includes('href="mailto:hello@lazysoft.ru"'),path);
   }
+  if (directions.includes(path)) {
+    assert.equal(page.match(/<h1\b/g)?.length, 1, path);
+    for (const id of ["example", "result", "faq", "contact"]) {
+      assert(page.includes('id="' + id + '"'), path + "#" + id);
+    }
+    const data = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    assert(data.some(item => item["@type"] === "Service" && item.url === base + path), path);
+  }
   assert(!page.includes("fonts.googleapis.com") && !page.includes("fonts.gstatic.com"), path);
-  for (const [, asset] of page.matchAll(/(?:href="|src="|url\(["']?)(\/(?:fonts|responsive|coast)\/[\w.-]+)/g)) {
+  for (const [, asset] of page.matchAll(/(?:href="|src="|url\(["']?)(\/(?:fonts|responsive|coast|sail)\/[\w.-]+)/g)) {
     await access(join("dist", asset));
   }
   assert.match(page, /<title>[^<]+<\/title>/);
