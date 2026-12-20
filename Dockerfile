@@ -10,9 +10,6 @@ COPY public ./public
 COPY src ./src
 COPY scripts/check-site.mjs scripts/prepare-images.mjs ./scripts/
 
-ARG PUBLIC_YANDEX_METRIKA_ID
-ENV PUBLIC_YANDEX_METRIKA_ID=$PUBLIC_YANDEX_METRIKA_ID
-
 ARG PUBLIC_BUILD_SHA
 RUN PUBLIC_BUILD_SHA="$PUBLIC_BUILD_SHA" npm run build && node scripts/check-site.mjs
 

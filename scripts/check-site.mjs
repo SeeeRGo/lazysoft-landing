@@ -18,8 +18,11 @@ for (const path of ["/request/", "/request-admin/", "/sayt-po-idee/", "/mvp-za-3
   assert(!pages.has(path));
   await assert.rejects(access(join("dist", path, "index.html")), {code:"ENOENT"});
 }
+const metrika = /mc\.yandex\.(?:ru|com)|__YANDEX_METRIKA_ID__|metrika\/tag\.js/i;
+assert.doesNotMatch(await load("404.html"), metrika, "404.html");
 for (const path of pages) {
   const page = await load(path + "index.html");
+  assert.doesNotMatch(page, metrika, path);
   assert(page.includes('rel="canonical" href="' + base + path + '"'), path);
   assert.doesNotMatch(page, /(?:href|src|action)="\/(?:request(?:-admin)?|sayt-po-idee|mvp-za-3-dnya|api)(?:\/|[?#"])/);
   assert.doesNotMatch(page, /<form(?![^>]*method="dialog")/i);
