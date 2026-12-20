@@ -15,12 +15,13 @@ function selectMode(look: string) {
 choose(root.dataset.landscape || "pixel");
 for (const button of modes) button.onclick = () => selectMode(button.dataset.mode!);
 window.addEventListener("keydown", (e) => {
-  if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.target instanceof HTMLSelectElement) return;
+  if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.defaultPrevented) return;
+  if (e.target instanceof HTMLElement && (e.target.isContentEditable || e.target.matches("input, select, textarea"))) return;
   if (e.key === "1" || e.key === "2") selectMode(e.key === "1" ? "pixel" : "hybrid");
 });
 
 // Fetch the lower-page illustrations only when the visitor approaches them.
-const artwork = document.querySelectorAll(".anchorage, .options, .studio-shore");
+const artwork = document.querySelectorAll(".anchorage, .options, .studio-shore, .next-guide");
 if (artwork.length && "IntersectionObserver" in window) {
   const approach = new IntersectionObserver(entries => {
     for (const entry of entries) {

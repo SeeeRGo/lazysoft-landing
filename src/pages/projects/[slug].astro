@@ -7,6 +7,7 @@ import JobDemo from "../../components/projects/JobDemo.astro";
 import AnswerDemo from "../../components/projects/AnswerDemo.astro";
 import { type Project, projects, projectPath } from "../../data/projects";
 import { services, servicePath } from "../../data/services";
+import { guideFor, guidePath } from "../../data/journal";
 import "../../styles/projects.css";
 import "../../styles/project-demo.css";
 
@@ -19,6 +20,7 @@ interface Props { project: Project; next: Project }
 const { project, next } = Astro.props;
 const { title, slug, decisions, checks } = project;
 const service = services.find(item => item.slug === project.service)!;
+const guide = guideFor(service.slug);
 const other = services.find(item => item.slug === next.service)!;
 const url = "https://lazysoft.ru" + projectPath(slug);
 const structuredData = [
@@ -72,7 +74,10 @@ const structuredData = [
     </section>
     <section class="case-checks">
       <div class="wrap case-grid">
-        <h2>Что я проверил</h2>
+        <div>
+          <h2>Что я проверил</h2>
+          {guide && <a class="text-link" href={guidePath(guide.slug)}>{guide.title} <Icon name="right" /></a>}
+        </div>
         <ul>
           {checks.map(([heading, copy]) => <li>
             <span><Icon name="check" /></span>

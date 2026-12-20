@@ -24,6 +24,45 @@ const directory = await load("services/index.html");
 const solutions = ["ecommerce", "construction", "logistics", "small-business", "startups", "experts"];
 const map = await load("solutions/index.html");
 const contact = await load("contact/index.html");
+const journal = await load("articles/index.html");
+for (const mode of ["pixel", "real"]) {
+  for (const width of [720, 960]) {
+    const url = "/responsive/" + mode + "-journal-" + width + ".webp";
+    assert((await stat("dist" + url)).size < (width === 720 ? 55 : 80) * 1024, url);
+  }
+}
+const jsonLd = html => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+const collection = jsonLd(journal).find(item => item["@type"] === "CollectionPage");
+const guides = collection.mainEntity.itemListElement.map(item => new URL(item.url).pathname);
+assert.deepEqual(new Set(guides), new Set([...pages].filter(path => /^\/articles\/.+\/$/.test(path))));
+const archive = jsonLd(journal).find(item => item["@type"] === "ItemList");
+const publications = new Set(archive.itemListElement.map(item => item.url));
+assert(publications.size >= 6);
+for (const url of publications) {
+  assert.match(url, /^https:\/\/habr\.com\/ru\/articles\/\d+\/$/);
+  assert(journal.includes('href="' + url + '"'), url);
+}
+for (const [slug, service, example] of [
+  ["first-automation", "business-automation", "time-calc"],
+  ["first-version", "mvp", "scope"],
+  ["ai-checks", "ai", "answer-check"],
+]) {
+  const path = "/articles/" + slug + "/";
+  const article = await load(path + "index.html");
+  assert(guides.includes(path) && journal.includes('href="' + path + '"'), path);
+  assert(article.includes('class="worksheet ' + example + '"'), path);
+  assert(article.includes('property="og:type" content="article"'), path);
+  const data = jsonLd(article).find(item => item["@type"] === "Article");
+  assert.equal(data.url, base + path);
+  assert.equal(data.author.name, "Сергей Мизин");
+  const direction = "/services/" + service + "/";
+  assert((await load(direction + "index.html")).includes('href="' + path + '"'), direction);
+  assert(article.includes('href="' + direction + '"'), path);
+  assert(article.includes('href="/contact/?service=' + service + '"'), path);
+  for (const [, id] of article.matchAll(/href="#([^"]+)"/g)) {
+    assert(article.includes('id="' + id + '"'), path + "#" + id);
+  }
+}
 const about = await load("about/index.html");
 for (const part of ["work", "contact"]) {
   assert(about.includes('href="#' + part + '"') && about.includes('id="' + part + '"'), "/about/#" + part);
@@ -31,7 +70,7 @@ for (const part of ["work", "contact"]) {
 for (const revision of ["initial-report", "revised-report"]) {
   assert(about.includes('id="' + revision + '"') && about.includes('for="' + revision + '"'), revision);
 }
-const aboutData = JSON.parse(about.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+const aboutData = jsonLd(about);
 assert.equal(aboutData.find(value => value["@type"] === "AboutPage")?.mainEntity?.name, "Сергей Мизин");
 const projectIndex = await load("projects/index.html");
 for (const mode of ["pixel", "real"]) {
@@ -99,7 +138,7 @@ for (const path of pages) {
     for (const id of ["example", "result", "faq", "contact"]) {
       assert(page.includes('id="' + id + '"'), path + "#" + id);
     }
-    const data = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const data = jsonLd(page);
     assert(data.some(item => item["@type"] === "Service" && item.url === base + path), path);
   }
   assert(!page.includes("fonts.googleapis.com") && !page.includes("fonts.gstatic.com"), path);

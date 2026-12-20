@@ -1,0 +1,73 @@
+---
+import type { GetStaticPaths } from "astro";
+import StudioLayout from "../../layouts/StudioLayout.astro";
+import Tool from "../../components/services/Tool.astro";
+import Icon from "../../components/coast/Icon.astro";
+import Automation from "../../components/journal/Automation.astro";
+import FirstVersion from "../../components/journal/FirstVersion.astro";
+import Consultant from "../../components/journal/Consultant.astro";
+import { guides, guidePath } from "../../data/journal";
+import { getService, servicePath } from "../../data/services";
+import "../../styles/journal.css";
+import "../../styles/reading.css";
+
+export const getStaticPaths = (() => guides.map((guide, index) => ({
+  params: {slug: guide.slug},
+  props: {guide, next: guides[(index + 1) % guides.length]},
+}))) satisfies GetStaticPaths;
+
+type Guide = typeof guides[number];
+interface Props { guide: Guide; next: Guide }
+const { guide, next } = Astro.props;
+const { title, slug, summary } = guide;
+const Story = {
+  "first-automation": Automation,
+  "first-version": FirstVersion,
+  "ai-checks": Consultant,
+}[slug];
+const service = getService(guide.service);
+const url = "https://lazysoft.ru" + guidePath(slug);
+const structuredData = [{
+  "@context": "https://schema.org", "@type": "Article",
+  headline: title, description: summary, url, mainEntityOfPage: url, inLanguage: "ru-RU",
+  author: {"@type": "Person", name: "Сергей Мизин", url: "https://lazysoft.ru/about/"},
+  image: "https://lazysoft.ru/coast/pixel-journal.webp",
+}, {
+  "@context": "https://schema.org", "@type": "BreadcrumbList",
+  itemListElement: [["Lazysoft", "https://lazysoft.ru/"], ["Статьи", "https://lazysoft.ru/articles/"], [title, url]]
+    .map(([name, item], i) => ({"@type":"ListItem", position: i + 1, name, item})),
+}];
+---
+<StudioLayout title={title + " — Бортовой журнал Lazysoft"} description={summary} {structuredData} {service}>
+  <article>
+    <header class="journal-cover story-cover">
+      <div class="wrap">
+        <a class="to-journal" href="/articles/#guides"><Icon name="left" /> Бортовой журнал</a>
+        <h1>{title}</h1>
+        <div class="byline">
+          <a href="/about/">Сергей Мизин</a> <span>{guide.minutes} мин чтения</span>
+        </div>
+      </div>
+    </header>
+    <div class="wrap reading-page">
+      <nav class="contents" aria-label="Содержание статьи">
+        <strong>В статье</strong>
+        {guide.chapters.map(([id, label]) => <a href={"#" + id}>{label}</a>)}
+      </nav>
+      <div class="prose">
+        <Story />
+        <a href={servicePath(guide.service)} class="text-link">{service.title} <Icon name="right" /></a>
+      </div>
+    </div>
+  </article>
+  <aside class="continue" aria-label="Ещё из бортового журнала">
+    <div class="wrap">
+      <a class="next-guide" href={guidePath(next.slug)}>
+        <Tool icon={getService(next.service).icon} />
+        <div>Следующая статья<strong>{next.title}</strong></div>
+        <Icon name="right" />
+      </a>
+      <a class="text-link" href="/articles/">Все статьи <Icon name="right" /></a>
+    </div>
+  </aside>
+</StudioLayout>

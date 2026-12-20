@@ -69,6 +69,7 @@ html:not([data-landscape]) :is(.demo-action,.slots) { display:none; }
 }
 .steps h2 { margin-bottom:.55em; }
 .steps > div p { text-wrap:pretty; max-width:24em; }
+.steps .text-link { margin-top:1.2em; font-size:.92em; }
 .steps ol { list-style:none; }
 .steps li { display:flex; gap:1.15em; }
 .steps li + li { margin-top:1.3em; padding-top:1.3em; border-top:1px solid var(--rule); }

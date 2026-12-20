@@ -3,6 +3,7 @@ import StudioLayout from "../../layouts/StudioLayout.astro";
 import { getService, servicePath, type Service } from "../../data/services";
 import { solutions, solutionPath } from "../../data/solutions";
 import { projects, projectPath } from "../../data/projects";
+import { guideFor, guidePath } from "../../data/journal";
 import Questions from "../Questions.astro";
 import Icon from "../coast/Icon.astro";
 import Tool from "./Tool.astro";
@@ -13,6 +14,7 @@ interface Props { service: Service }
 const { service } = Astro.props;
 const { title, lead, offer, faq, estimate, workflow } = service;
 const project = projects.find(item => item.service === service.slug);
+const guide = guideFor(service.slug);
 const related = getService(service.related);
 const uses = solutions.filter(entry => entry.services.includes(service.slug));
 const url = "https://lazysoft.ru" + servicePath(service.slug);
@@ -59,6 +61,7 @@ const structuredData = [
     <div>
       <h2>От задачи до&nbsp;первой версии</h2>
       <p>Я Сергей Мизин. Вместе с вами продумываем детали. Показываю рабочие версии, быстро вношу правки и лично отвечаю за качество.</p>
+      {guide && <a class="text-link" href={guidePath(guide.slug)}>{guide.title} <Icon name="right" /></a>}
     </div>
     <ol id="process">
       {workflow.map(([heading, text], i) => (

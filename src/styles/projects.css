@@ -93,7 +93,7 @@
 .story-lead { background:#bcf5e5; }
 .story-lead .wrap { align-items:center; }
 .story-lead p { font-size:clamp(1.15rem,1.66vw,1.65rem); line-height:1.48; text-wrap:pretty; }
-.case-method .text-link { margin-top:1.35em; font-size:clamp(1rem,1.27vw,1.3rem); }
+.case-grid .text-link { margin-top:1.35em; font-size:clamp(1rem,1.27vw,1.3rem); }
 .case-checks { background:#f4efdd; }
 .case-grid li { list-style:none; display:grid; grid-template-columns:2.4em 1fr; gap:clamp(12px,1.15vw,20px); }
 .case-grid li+li { border-top:1px solid var(--rule); padding-top:clamp(27px,2.5vw,45px); margin-top:clamp(27px,2.5vw,45px); }
@@ -162,7 +162,7 @@
   .case-grid li { grid-template-columns:1.95em 1fr; gap:.5em; }
   .case-grid { padding-block:48px; gap:26px; }
   .case-grid h2 { font-size:clamp(1.88rem,6.65vw,2.4rem); }
-  .case-method .text-link { margin-top:.75em; }
+  .case-grid .text-link { margin-top:.75em; }
   .case-grid li p,.story-lead p { font-size:1.04rem; }
   .next-case strong { font-size:1.35rem; }
   .next-case .tool { width:48px; }

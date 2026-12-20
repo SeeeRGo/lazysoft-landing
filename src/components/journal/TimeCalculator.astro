@@ -1,0 +1,57 @@
+---
+const fields = [
+  ["times", "Раз в неделю", 20],
+  ["before", "Минут сейчас", 12],
+  ["after", "Минут после", 3],
+] as const;
+---
+<div class="worksheet time-calc">
+  <h3>Посчитайте на своей задаче</h3>
+  <p>Укажите частоту и время на одно повторение.</p>
+  <div class="numbers">
+    {fields.map(([id, label, value]) => <label>{label}
+      <input {id} type="number" inputmode="numeric" min="0" step="1" value={value} required />
+    </label>)}
+  </div>
+  <output for="times before after" aria-live="polite">
+    <strong>Освободится 3 ч в неделю</strong>
+    <span>Сейчас 4 ч · После автоматизации 1 ч</span>
+  </output>
+  <button type="button">Вернуть пример</button>
+</div>
+<noscript><p>Чтобы повторить расчёт, вычтите время на проверку из времени на ручную работу и умножьте разницу на число повторений в неделю.</p></noscript>
+<script>
+  const calculator = document.querySelector<HTMLElement>(".time-calc")!;
+  const fields = [...calculator.querySelectorAll("input")];
+  const result = calculator.querySelector("output")!;
+  const total = result.querySelector("strong")!;
+  const detail = result.querySelector("span")!;
+
+  function time(minutes: number) {
+    const hours = Math.floor(minutes / 60);
+    const rest = minutes % 60;
+    if (!hours) return rest + " мин";
+    return hours + " ч" + (rest ? " " + rest + " мин" : "");
+  }
+
+  function calculate() {
+    const [times, before, after] = fields.map(field => field.valueAsNumber);
+    if (!fields.every(field => field.validity.valid && Number.isSafeInteger(field.valueAsNumber))
+      || !Number.isSafeInteger(times * Math.max(before, after))) {
+      total.textContent = "Проверьте значения";
+      detail.textContent = "Используйте целые числа от нуля. Проверьте, нет ли лишних цифр.";
+      return;
+    }
+    const change = times * (before - after);
+    total.textContent = change === 0 ? "Затраты времени не изменятся"
+      : (change > 0 ? "Освободится " : "Потребуется дополнительно ") + time(Math.abs(change)) + " в неделю";
+    detail.textContent = "Сейчас " + time(times * before) + " · После автоматизации " + time(times * after);
+  }
+  calculator.addEventListener("input", calculate);
+  calculator.querySelector("button")!.addEventListener("click", () => {
+    fields.forEach(field => { field.value = field.defaultValue; });
+    calculate();
+  });
+  window.addEventListener("pageshow", calculate);
+  calculate();
+</script>

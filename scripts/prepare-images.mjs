@@ -31,6 +31,16 @@ for (const scene of ["reef", "hybridreef", "pixel-beacon", "real-beacon", "pixel
     .toFile(out + "/" + scene + "-960.webp");
 }
 
+// Article headers use the same scene as the larger journal index.
+for (const mode of ["pixel", "real"]) {
+  for (const width of [720, 960]) {
+    await sharp("public/coast/" + mode + "-journal.webp")
+      .resize({ width })
+      .webp({ quality: 80, effort: 5, smartSubsample: true })
+      .toFile(out + "/" + mode + "-journal-" + width + ".webp");
+  }
+}
+
 // The directory shows the whole 3 × 2 sheet. A scenario needs only one island.
 for (const mode of ["pixel", "hybrid"]) {
   const sheet = sharp("public/harbor/" + mode + "-isles-840.webp");
