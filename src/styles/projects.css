@@ -30,7 +30,7 @@
 .book-lead {
   font-size:clamp(1.09rem,1.52vw,1.54rem);
   margin:1.04em 0 1.65em;
-  max-width:min(43%, 37ch);
+  max-width:43%;
   line-height:1.43;
   text-wrap:pretty;
 }
