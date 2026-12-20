@@ -31,8 +31,6 @@ const {
 const siteUrl = "https://lazysoft.ru";
 const canonical = new URL(canonicalPath, siteUrl).toString();
 const socialImage = new URL(image, siteUrl).toString();
-const metrikaValue = String(import.meta.env.PUBLIC_YANDEX_METRIKA_ID || "").trim();
-const metrikaId = /^\d+$/.test(metrikaValue) ? Number(metrikaValue) : null;
 const baseStructuredData = [
   {
     "@context": "https://schema.org",
@@ -108,53 +106,8 @@ const jsonLd = [...baseStructuredData, ...extraStructuredData];
       </>
     )}
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
-    {metrikaId && (
-      <script is:inline define:vars={{ metrikaId }}>
-        window.__YANDEX_METRIKA_ID__ = metrikaId;
-        window.ym ||= function () { (window.ym.a ||= []).push(arguments); };
-        window.ym.l = Date.now();
-        ym(metrikaId, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: false });
-        // Keep the first render free of third-party work. Start tracking on intent
-        // or after the page settles, even when the visitor is only reading.
-        const triggers = new AbortController();
-        const options = { passive: true, signal: triggers.signal };
-        let timer;
-        const loadAnalytics = () => {
-          if (triggers.signal.aborted) return;
-          triggers.abort();
-          clearTimeout(timer);
-          const tag = document.createElement("script");
-          tag.async = true;
-          tag.fetchPriority = "low";
-          tag.src = "https://mc.yandex.ru/metrika/tag.js";
-          document.head.append(tag);
-        };
-        for (const event of ["pointermove", "pointerdown", "keydown", "scroll", "focusin"]) {
-          window.addEventListener(event, loadAnalytics, options);
-        }
-        window.addEventListener("load", () => {
-          timer = setTimeout(() => {
-            if ("requestIdleCallback" in window) requestIdleCallback(loadAnalytics, { timeout: 1000 });
-            else loadAnalytics();
-          }, 2000);
-        }, options);
-        // A very short visit may end before the JS counter starts. Use the same
-        // basic page-view pixel as the no-script fallback, without a second hit.
-        window.addEventListener("pagehide", (event) => {
-          if (event.persisted) return;
-          triggers.abort();
-          clearTimeout(timer);
-          fetch("https://mc.yandex.ru/watch/" + metrikaId, {
-            mode: "no-cors", credentials: "include", keepalive: true, cache: "no-store",
-          }).catch(() => {});
-        }, options);
-      </script>
-    )}
   </head>
   <body data-theme={coast ? "sea" : undefined} data-look={coast ? "pixel" : undefined}>
-    {metrikaId && (
-      <noscript><div><img src={`https://mc.yandex.ru/watch/${metrikaId}`} style="position:absolute;left:-9999px" alt="" /></div></noscript>
-    )}
     <slot />
   </body>
 </html>
