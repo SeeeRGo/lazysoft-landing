@@ -3,21 +3,24 @@ import Icon from "../coast/Icon.astro";
 import Tool from "../services/Tool.astro";
 ---
 <section class="trial answer-trial" aria-label="Пример ответа и проверки ИИ-консультанта">
-  <div class="trial-cap"><i aria-hidden="true"></i>Демо ИИ-консультанта</div>
+  <div class="trial-cap"><i aria-hidden="true"></i>Учебный пример</div>
   <div class="trial-body">
     <div class="conversation" aria-live="polite" aria-atomic="true">
       <p class="user-question">Что такое персональные данные?</p>
       <div class="bot-answer">
         <Tool icon={5} />
-        <p>Это информация о человеке, которого можно определить напрямую или по совокупности косвенных признаков.</p>
+        <p><strong hidden>Неполный ответ. </strong><span>Это любые сведения о человеке, которого можно определить прямо или косвенно.</span></p>
       </div>
     </div>
     <details class="evidence">
-      <summary>Источник ответа <Icon name="chevron" /></summary>
-      <p>Для сверки важны слова «прямо или косвенно».</p>
+      <summary>Сверить с текстом закона <Icon name="chevron" /></summary>
+      <p>«…любая информация, относящаяся к <strong>прямо или косвенно</strong> определенному или определяемому физическому лицу…»</p>
       <a href="https://www.consultant.ru/document/cons_doc_LAW_61801/4f41fe599ce341751e4e34dc50a4b676674c1416/" target="_blank" rel="noopener noreferrer">Пункт 1 статьи 3 закона № 152-ФЗ <Icon name="diagonal" /></a>
     </details>
-    <p class="reference"><strong>Что сверяем с эталоном</strong> В ответе должны сохраниться оба способа определения человека.</p>
+    <p class="reference" aria-live="polite" aria-atomic="true">
+      <strong>Что я хочу проверить</strong>
+      <span>Сохранится ли «прямо или косвенно», если задать вопрос другими словами?</span>
+    </p>
     <button class="trial-action" type="button"><span>Спросить другими словами</span> <Icon name="right" /></button>
   </div>
 </section>
@@ -25,21 +28,29 @@ import Tool from "../services/Tool.astro";
   const example = document.querySelector<HTMLElement>(".answer-trial");
   if (example) {
     const question = example.querySelector<HTMLElement>(".user-question")!;
-    const reply = example.querySelector<HTMLElement>(".bot-answer p")!;
+    const reply = example.querySelector<HTMLElement>(".bot-answer p > span")!;
+    const warning = example.querySelector<HTMLElement>(".bot-answer strong")!;
+    const check = example.querySelector<HTMLElement>(".reference strong")!;
+    const note = example.querySelector<HTMLElement>(".reference span")!;
     const button = example.querySelector<HTMLButtonElement>("button")!;
     const label = button.querySelector("span")!;
-    const original = [question.innerText, reply.innerText, label.textContent!];
+    const original = [question.textContent!, reply.textContent!, check.textContent!, note.textContent!, label.textContent!];
     const variation = [
-      "Какие данные считают персональными?",
-      "Любые сведения, которые относятся к конкретному человеку или позволяют определить его прямо или косвенно.",
+      "Какие сведения считаются персональными?",
+      "Это сведения о человеке, которого можно определить прямо.",
+      "Пропало «или косвенно»",
+      "Я специально убрал эти два слова. В ответе остался только один способ определить человека.",
       "Вернуть первый вопрос",
     ];
     let second = false;
     button.addEventListener("click", () => {
       second = !second;
-      const [prompt, answer, title] = second ? variation : original;
+      const [prompt, answer, heading, detail, title] = second ? variation : original;
       question.textContent = prompt;
       reply.textContent = answer;
+      warning.hidden = !second;
+      check.textContent = heading;
+      note.textContent = detail;
       label.textContent = title;
     });
   }

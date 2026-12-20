@@ -21,9 +21,8 @@ interface Props {
   noindex?: boolean;
 }
 const { title, description, structuredData, service, solution, project, noindex } = Astro.props;
-const prompt = project?.prompt ?? "Что вы хотите запустить или упростить?";
-const invitation = Astro.props.invitation ?? service?.prompt ?? solution?.prompt
-  ?? `${prompt} Напишите пару слов. Отвечу лично и предложу, с чего начать.`;
+const invitation = Astro.props.invitation ?? service?.prompt ?? solution?.prompt ?? project?.prompt
+  ?? "Что вы хотите запустить или упростить? Напишите пару слов. Отвечу лично и предложу, с чего начать.";
 const path = Astro.url.pathname;
 const isContact = path === "/contact/";
 const isAbout = path === "/about/";
