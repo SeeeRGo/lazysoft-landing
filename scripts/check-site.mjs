@@ -6,6 +6,9 @@ import { join } from "node:path";
 const load = (path) => readFile(join("dist", path), "utf8");
 const sitemap = await load("sitemap.xml");
 const base = "https://lazysoft.ru";
+const robots = await load("robots.txt");
+assert.match(robots, /^User-agent: \*\s+Allow: \/\s*$/m);
+assert(robots.includes("Sitemap: " + base + "/sitemap.xml"));
 const pages = new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => {
   assert.equal(new URL(url).origin, base);
   return new URL(url).pathname;

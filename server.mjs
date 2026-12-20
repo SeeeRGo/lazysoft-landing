@@ -147,7 +147,8 @@ export const server = createServer(async (request, response) => {
       response.writeHead(301, { Location: `/projects${oldProjects[1] ?? ""}/${url.search}` });
       return response.end();
     }
-    if (forwardedHost.toLowerCase().startsWith("www.lazysoft.ru")) {
+    // Let crawlers fetch the same rules directly on either host.
+    if (forwardedHost.toLowerCase().startsWith("www.lazysoft.ru") && url.pathname !== "/robots.txt") {
       response.writeHead(301, { Location: `https://lazysoft.ru${url.pathname}${url.search}` });
       return response.end();
     }
