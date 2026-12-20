@@ -16,13 +16,8 @@ export const getStaticPaths = (() => solutions.map(solution => ({
 }))) satisfies GetStaticPaths;
 
 const { solution } = Astro.props;
-const { task, sector, slug, situation, faq, cost } = solution;
+const { task, sector, slug, situation, faq, cost, check, plan } = solution;
 const contact = "/contact/?solution=" + slug;
-const scope = [
-  ["Первая версия", solution.scope],
-  ["Что можно сохранить", solution.keep],
-  ["Что понадобится", solution.input],
-];
 const structuredData = [
   {
     "@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -47,7 +42,7 @@ const structuredData = [
         <p>{situation}</p>
         <div class="actions">
           <a class="btn" href={contact}>Обсудить задачу <Icon name="right" /></a>
-          <a class="text-link" href="#plan">План работы <Icon name="right" /></a>
+          <a class="text-link" href="#plan">С чего начнём <Icon name="right" /></a>
         </div>
       </div>
       <Scenarios {solution} />
@@ -55,11 +50,12 @@ const structuredData = [
   </section>
   <section class="wrap split steps" id="plan">
     <div>
-      <h2>С чего начнём</h2>
-      <p>{solution.prompt} Разберём ваш пример и выберем один процесс, который стоит проверить первым.</p>
+      <a class="author" href="/about/">Сергей Мизин</a>
+      <h2>{check[0]}</h2>
+      <p>{check[1]}</p>
     </div>
     <ol>
-      {scope.map(([heading, text], i) => (
+      {plan.map(([heading, text], i) => (
         <li>
           <span aria-hidden="true">0{i + 1}</span>
           <div><h3>{heading}</h3><p>{text}</p></div>
@@ -80,15 +76,18 @@ const structuredData = [
   <section class="wrap options" id="services">
     <h2>Подходящие услуги</h2>
     <ul class="directory-list">
-      {solution.services.map(getService).map(service => (
-        <li>
-          <a href={servicePath(service.slug)}>
-            <Tool icon={service.icon} />
-            <div><h3>{service.title}</h3><p>{service.summary}</p></div>
-            <Icon name="diagonal" />
-          </a>
-        </li>
-      ))}
+      {solution.services.map(([id, summary]) => {
+        const service = getService(id);
+        return (
+          <li>
+            <a href={servicePath(id)}>
+              <Tool icon={service.icon} />
+              <div><h3>{service.title}</h3><p>{summary}</p></div>
+              <Icon name="diagonal" />
+            </a>
+          </li>
+        );
+      })}
     </ul>
   </section>
 </StudioLayout>

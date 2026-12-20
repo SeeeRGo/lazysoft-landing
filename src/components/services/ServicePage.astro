@@ -16,7 +16,7 @@ const { title, lead, offer, faq, estimate, workflow, check } = service;
 const project = projects.find(item => item.service === service.slug);
 const guide = guideFor(service.slug);
 const related = getService(service.related);
-const uses = solutions.filter(entry => entry.services.includes(service.slug));
+const uses = solutions.filter(entry => entry.services.some(([id]) => id === service.slug));
 const url = "https://lazysoft.ru" + servicePath(service.slug);
 const structuredData = [
   {
