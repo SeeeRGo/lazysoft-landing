@@ -17,9 +17,13 @@ interface Props {
   service?: Service;
   solution?: Solution;
   project?: Project;
+  invitation?: string;
   noindex?: boolean;
 }
 const { title, description, structuredData, service, solution, project, noindex } = Astro.props;
+const prompt = project?.prompt ?? solution?.prompt ?? "Что вы хотите запустить или упростить?";
+const invitation = Astro.props.invitation ?? service?.prompt
+  ?? `${prompt} Напишите пару слов. Отвечу лично и предложу, с чего начать.`;
 const path = Astro.url.pathname;
 const isContact = path === "/contact/";
 const isAbout = path === "/about/";
@@ -78,7 +82,7 @@ const darkHeader = path !== "/services/" && path !== "/solutions/";
       <div class="wrap">
         <div class="invitation">
           <h2 id="discussion">Обсудим задачу?</h2>
-          <p>{project?.prompt ?? solution?.prompt ?? service?.prompt ?? "Что вы хотите запустить или упростить?"} Напишите пару слов. Отвечу лично и предложу, с чего начать.</p>
+          <p>{invitation}</p>
           <div class="actions">
             <a class="btn" href={linksToSergey.telegram} target="_blank" rel="noopener noreferrer">Написать в Telegram <Icon name="diagonal" /></a>
             <a class="text-link" href={linksToSergey.email}>Написать на почту</a>

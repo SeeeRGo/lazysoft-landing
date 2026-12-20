@@ -6,13 +6,13 @@ import Tool from "./Tool.astro";
 interface Props { service: Service }
 const { service: { slug, icon } } = Astro.props;
 const examples = {
-  websites: ["Запись на урок", "Забронировать", "Выбрать другое время"],
+  websites: ["Запись на урок", "Записаться", "Выбрать другое время"],
   "web-apps": ["Заказ № 204", "Вид менеджера", "Вид клиента"],
   "mobile-app-development": ["Выезд мастера", "Вернуть связь", "Отключить сеть"],
   "business-automation": ["Отчёт для 1С", "Повторить отправку", "Начать заново"],
-  "crm-automation": ["Звонки за сегодня", "Только пропущенные", "Все звонки"],
+  "crm-automation": ["Звонки за сегодня", "Кому перезвонить?", "Все звонки"],
   ai: ["Поиск по инструкции", "Показать источник", "Скрыть источник"],
-  mvp: ["Заказ мастера", "Подтвердить выезд", "Повторить пример"],
+  mvp: ["Вызов мастера", "Подтвердить вызов", "Повторить пример"],
   "browser-extensions": ["Заказ на площадке", "Перенести в CRM", "Повторить пример"],
 } satisfies Record<ServiceId, [string, string, string]>;
 const [title, next, back] = examples[slug];
@@ -28,54 +28,54 @@ const [title, next, back] = examples[slug];
           <div class="slots" role="group" aria-label="Время занятия">
             {["10:00", "14:00", "17:00"].map((time, i) => <button type="button" aria-pressed={i === 0}>{time}</button>)}
           </div>
-          <p>На завтра есть три свободных места.</p>
+          <p>Выберите время на завтра.</p>
         </div>
         <div data-after hidden>
-          <p class="success">Занятие в <span data-time></span> добавлено в календарь.</p>
-          <p>Другим ученикам доступны ещё два места.</p>
+          <p class="success">Занятие начнётся завтра в <span data-time></span>.</p>
+          <p>Урок уже в календаре преподавателя.</p>
         </div>
       </>}
       {slug === "web-apps" && <>
         <div class="sample-row"><span>Статус</span><strong>В пути</strong></div>
         <div class="sample-row"><span>Доставка</span><b>Сегодня до 18:00</b></div>
-        <p data-before>Клиент видит срок доставки и статус заказа.</p>
-        <p class="success" data-after hidden>Заметка для менеджера — уточнить номер подъезда у курьера.</p>
+        <p data-before>Так заказ выглядит в кабинете клиента.</p>
+        <p class="success" data-after hidden>Только для менеджера. Уточнить у клиента номер подъезда.</p>
       </>}
       {slug === "mobile-app-development" && <>
         <div class="sample-row"><b>Объект № 17</b><span data-before>Нет сети</span><strong data-after hidden>В сети</strong></div>
         <div class="sample-row"><span>Отчёт о выезде</span><b>3 фото</b></div>
-        <p class="alert" data-before>Отчёт сохранён на телефоне. Ждём сеть.</p>
+        <p class="alert" data-before>Отчёт пока только на телефоне. Отправим, когда появится связь.</p>
         <p class="success" data-after hidden>Сеть появилась. Руководитель получил отчёт и все три фото.</p>
       </>}
       {slug === "business-automation" && <>
         <div class="sample-row"><span>Скачать файл</span><strong>Готово <Icon name="check" /></strong></div>
         <div class="sample-row"><span>Сверить суммы</span><strong>Готово <Icon name="check" /></strong></div>
         <div class="sample-row"><span>Передать в 1С</span><b class="alert" data-before>Сбой связи</b><strong data-after hidden>Готово <Icon name="check" /></strong></div>
-        <p data-before>Файл уже проверен. Осталось отправить.</p>
-        <p class="success" data-after hidden>Отчёт принят. Повторился только последний шаг.</p>
+        <p data-before>Связь вернулась. Файл уже проверен.</p>
+        <p class="success" data-after hidden>1С приняла отчёт. Повторили только отправку.</p>
       </>}
       {slug === "crm-automation" && <>
-        <div class="sample-row"><span>09:15 · Анна</span><b class="alert">Пропущен</b></div>
-        <div class="sample-row" data-before><span>09:42 · Олег</span><strong>Отвечен</strong></div>
+        <div class="sample-row" data-before><span>09:15 · Анна</span><b class="alert">Пропущен</b></div>
+        <div class="sample-row" data-before><span>09:42 · Анна</span><strong>Дозвонились</strong></div>
         <div class="sample-row"><span>11:20 · Илья</span><b class="alert">Пропущен</b></div>
-        <p class="success" data-after hidden>Перезвонить нужно двум клиентам.</p>
+        <p class="success" data-after hidden>Анне уже перезвонили. Остался Илья.</p>
       </>}
       {slug === "ai" && <>
-        <p class="bubble">Как перенести встречу?</p>
-        <p>Откройте «Мои встречи», выберите «Перенести» и укажите новое время.</p>
-        <p class="source" data-after hidden><b>Инструкция по записи, п. 4</b> В разделе «Мои встречи» кнопка «Перенести» открывает список свободных часов.</p>
+        <p class="bubble">Сегодня пятница. Только что пришла СМС. Завтра забрать можно?</p>
+        <p>В субботу мы закрыты. Заберите заказ в понедельник до 18:00.</p>
+        <p class="source" data-after hidden><b>Правила выдачи заказов</b> Храним заказ до 18:00 следующего рабочего дня после уведомления. Работаем с понедельника по пятницу.</p>
       </>}
       {slug === "mvp" && <>
         <div class="sample-row"><span>Услуга</span><b>Ремонт крана</b></div>
         <div class="sample-row"><span>Выезд</span><b>Завтра, 12:00</b></div>
-        <p data-before>Клиент выбрал время. Дойдёт ли он до заказа?</p>
-        <p class="success" data-after hidden>Заказ подтверждён. Событие записано, диспетчер назначит мастера вручную.</p>
+        <p data-before>Время выбрано. Осталось подтвердить вызов.</p>
+        <p class="success" data-after hidden>Заказ принят. Диспетчер назначит мастера вручную.</p>
       </>}
       {slug === "browser-extensions" && <>
         <div class="sample-row"><span>Заказ</span><b>№ 302</b></div>
         <div class="sample-row"><span>Товар</span><b>Стол «Риф»</b></div>
-        <p data-before>Расширение нашло два поля на странице.</p>
-        <p class="success" data-after hidden>Заказ № 302 уже есть в CRM. Название товара обновлено без дубля.</p>
+        <p data-before>Расширение нашло номер заказа и название товара.</p>
+        <p class="success" data-after hidden>Заказ № 302 уже был в CRM. Обновили только название товара.</p>
       </>}
     </div>
     <button class="demo-action" type="button" data-next={next} data-back={back}>

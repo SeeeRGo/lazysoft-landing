@@ -40,6 +40,7 @@ export const guidePath = (slug: string) => "/articles/" + slug + "/";
 export const guideFor = (service: ServiceId) => guides.find(guide => guide.service === service);
 
 export const profile = "https://habr.com/ru/users/SeeeRgo/articles/";
+export const calendarStory = "https://habr.com/ru/articles/1020956/";
 
 // The three Shape Up posts form a series. Keep them in reading order.
 export const archive = [
@@ -47,7 +48,7 @@ export const archive = [
     heading: "Из практики",
     posts: [
       {
-        href: "https://habr.com/ru/articles/1020956/",
+        href: calendarStory,
         date: "2026-04-17", minutes: 3,
         title: "Необратимые изменения в мозгу вайбкодера",
         description: "Что изменилось за год работы с ИИ и при чём тут лишние клики в Google Календаре.",

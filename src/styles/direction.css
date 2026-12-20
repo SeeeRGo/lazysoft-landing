@@ -15,6 +15,7 @@
 .introduction h1 { font-size:clamp(2.8rem,5vw,5.15rem); line-height:1.025; margin:.42em 0 .35em; }
 .introduction p { max-width:27em; font-size:clamp(1.09rem,1.5vw,1.52rem); text-wrap:pretty; line-height:1.45; }
 .introduction .terms { color:var(--mint); margin-top:.86em; font-weight:700; }
+.introduction .terms-note { margin-top:.3em; font-size:clamp(.94rem,1.15vw,1.18rem); }
 .terms span { margin-inline:.3em; }
 .introduction .actions { margin-top:1.65em; }
 .introduction .btn { border-color:#ffb798; box-shadow:4px 4px #041e39; }
@@ -67,7 +68,9 @@ html:not([data-landscape]) :is(.demo-action,.slots) { display:none; }
   display:grid; grid-template-columns:.87fr 1.13fr; gap:8%;
   padding-block:clamp(58px,6.6vw,106px); font-size:clamp(1.08rem,1.4vw,1.4rem);
 }
+.steps .author { color:#087265; font-weight:650; font-size:.9em; text-underline-offset:.2em; }
 .steps h2 { margin-bottom:.55em; }
+.steps .author + h2 { margin-top:.3em; }
 .steps > div p { text-wrap:pretty; max-width:24em; }
 .steps .text-link { margin-top:1.2em; font-size:.92em; }
 .steps ol { list-style:none; }
