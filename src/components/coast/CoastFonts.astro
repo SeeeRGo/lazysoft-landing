@@ -16,7 +16,9 @@ const subsets = [
   // declarations still cover disabled scripting and older browsers.
   if (window.FontFace && document.fonts) {
     for (const { data, unicodeRange } of subsets) {
-      const bytes = Uint8Array.from(atob(data), char => char.charCodeAt(0));
+      const bytes = typeof Uint8Array.fromBase64 === "function"
+        ? Uint8Array.fromBase64(data)
+        : Uint8Array.from(atob(data), char => char.charCodeAt(0));
       document.fonts.add(new FontFace("Onest Embedded", bytes, { weight: "100 900", unicodeRange }));
     }
   }
