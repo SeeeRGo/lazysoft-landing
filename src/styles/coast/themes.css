@@ -12,11 +12,19 @@
 [data-look="hybrid"] .sky .hybridview {
   opacity: 1;
 }
+/* Stop at the end of the journey, before the footer links. */
+.style-rail {
+  --clearance: max(80px, 8vw);
+  position: sticky;
+  top: var(--clearance);
+  z-index: 30;
+  height: 0;
+}
 #stylebar {
-  position: fixed;
+  position: absolute;
+  margin-top: calc(-1 * var(--clearance));
   right: 3.3vw;
   top: clamp(16px, 2.1vw, 48px);
-  z-index: 30;
   background: #fffef4f5;
   display: flex;
   align-items: center;

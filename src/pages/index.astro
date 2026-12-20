@@ -5,7 +5,8 @@ import Cases from "../components/coast/Cases.astro";
 import Tasks from "../components/coast/Tasks.astro";
 import Quality from "../components/coast/Quality.astro";
 import Studio from "../components/coast/Studio.astro";
-import Footer from "../components/coast/Footer.astro";
+import Dialogs from "../components/coast/Dialogs.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 import "../styles/coast/index.css";
 ---
 
@@ -22,18 +23,21 @@ import "../styles/coast/index.css";
     jobTitle: "Разработчик и основатель Lazysoft",
   }}
 >
-  <div id="stylebar" role="group" aria-label="Стиль сайта">
-    <button data-look="pixel" aria-pressed="true" aria-keyshortcuts="1">8 бит</button>
-    <button data-look="hybrid" aria-pressed="false" aria-keyshortcuts="2">3D</button>
-  </div>
   <main id="route">
+    <div class="style-rail">
+      <div id="stylebar" role="group" aria-label="Стиль сайта">
+        <button data-look="pixel" aria-pressed="true" aria-keyshortcuts="1">8 бит</button>
+        <button data-look="hybrid" aria-pressed="false" aria-keyshortcuts="2">3D</button>
+      </div>
+    </div>
     <Beach />
     <Cases />
     <Tasks />
     <Quality />
     <Studio />
   </main>
-  <Footer />
+  <SiteFooter />
+  <Dialogs />
   <script>
     import "../scripts/coast/home.js";
   </script>

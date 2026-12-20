@@ -142,9 +142,32 @@ for (const path of ["/request/", "/request-admin/", "/sayt-po-idee/", "/mvp-za-3
   await assert.rejects(access(join("dist", path, "index.html")), {code:"ENOENT"});
 }
 const metrika = /mc\.yandex\.(?:ru|com)|__YANDEX_METRIKA_ID__|metrika\/tag\.js/i;
-assert.doesNotMatch(await load("404.html"), metrika, "404.html");
+const checkFooter = (page, path) => {
+  const footer = page.match(/<footer class="night-footer"[^>]*>([\s\S]*?)<\/footer>/)?.[1];
+  assert(footer?.includes('class="night-scene"'), path);
+  for (const target of ["/services/", "/solutions/", "/projects/", "/about/", "/articles/",
+    "https://github.com/SeeeRGo/", "https://habr.com/ru/users/SeeeRgo/articles/",
+    "mailto:hello@lazysoft.ru", "https://t.me/SeeeRGo88", path === "/" ? "#beach" : "#top"]) {
+    assert(footer.includes('href="' + target + '"'), path + " footer → " + target);
+  }
+  const contactTarget = page.match(/class="write(?: btn)?" href="([^"]+)"/)?.[1];
+  assert(contactTarget && footer.includes('href="' + contactTarget + '">Контакты</a>'), path + " contact");
+  assert.match(footer, /ИП Мизин Сергей Юрьевич.*ИНН \d{12}.*ОГРНИП \d{15}/s, path);
+  assert(!footer.includes('href="/apps/'), path);
+};
+for (const mode of ["pixel", "real"]) {
+  for (const width of [720, 1088]) {
+    const url = "/responsive/" + mode + "-hammock-" + width + ".webp";
+    assert(contact.includes(url), url);
+    assert((await stat("dist" + url)).size < (width === 720 ? 65 : 115) * 1024, url);
+  }
+}
+const notFound = await load("404.html");
+assert.doesNotMatch(notFound, metrika, "404.html");
+checkFooter(notFound, "404.html");
 for (const path of pages) {
   const page = await load(path + "index.html");
+  checkFooter(page, path);
   assert.doesNotMatch(page, metrika, path);
   for (const link of ["/services/", "/solutions/", "/projects/", "/about/", "/articles/"]) {
     assert(page.includes('href="' + link + '"'), path + " → " + link);

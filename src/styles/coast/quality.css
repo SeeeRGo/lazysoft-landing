@@ -298,20 +298,6 @@
 #tasks footer {
   flex-wrap: wrap;
 }
-.shore-links {
-  padding: clamp(28px, 3vw, 72px) 8.7vw;
-  background: #000f29;
-  color: #a7f6da;
-  margin: 0;
-  font-size: clamp(15px, 1.3vw, 23px);
-}
-.shore-links .primary {
-  padding: 0.86em 1.35em;
-  gap: 0.8em;
-}
-.shore-links .under {
-  border: 0;
-}
 @media (min-width: 801px) and (max-width: 1080px) and (min-aspect-ratio: 1/1) {
   .inspection .step p {
     font-size: 1.44vw;
@@ -332,14 +318,6 @@
 @media (max-width: 480px) {
   #tasks footer {
     gap: 1.2em;
-  }
-  .shore-links {
-    font-size: clamp(13px, 3.8vw, 16px);
-    padding: 24px 6vw 44px;
-  }
-  .shore-links .primary {
-    padding: 0.86em 0.8em;
-    gap: 0.48em;
   }
 }
 @media (max-width: 800px), (max-aspect-ratio: 1/1) {

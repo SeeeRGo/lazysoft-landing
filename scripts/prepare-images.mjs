@@ -31,13 +31,15 @@ for (const scene of ["reef", "hybridreef", "pixel-beacon", "real-beacon", "pixel
     .toFile(out + "/" + scene + "-960.webp");
 }
 
-// Article headers use the same scene as the larger journal index.
+// The journal and footer each use a smaller version of the same art on narrow screens.
 for (const mode of ["pixel", "real"]) {
-  for (const width of [720, 960]) {
-    await sharp("public/coast/" + mode + "-journal.webp")
-      .resize({ width })
-      .webp({ quality: 80, effort: 5, smartSubsample: true })
-      .toFile(out + "/" + mode + "-journal-" + width + ".webp");
+  for (const [scene, widths] of [["journal", [720, 960]], ["hammock", [720, 1088]]]) {
+    for (const width of widths) {
+      await sharp(`public/coast/${mode}-${scene}.webp`)
+        .resize({ width })
+        .webp({ quality: 80, effort: 5, smartSubsample: true })
+        .toFile(`${out}/${mode}-${scene}-${width}.webp`);
+    }
   }
 }
 

@@ -1,0 +1,169 @@
+.night-footer {
+  --night: #02062a;
+  --moon: #ffda95;
+  --foam: #a4f5dc;
+  --scene: url(/responsive/pixel-hammock-1088.webp);
+  display: block;
+  margin: 0;
+  background: var(--night);
+  color: #fffcf2;
+  font: 550 clamp(16px, 1.26vw, 22px)/1.4 Onest, Arial, sans-serif;
+  letter-spacing: -.018em;
+  overflow: clip;
+}
+[data-landscape="hybrid"] .night-footer {
+  --night: #010a24;
+  --scene: url(/responsive/real-hammock-1088.webp);
+}
+.night-shore {
+  max-width: 1920px;
+  margin: auto;
+  display: grid;
+  align-items: center;
+}
+.night-copy, .night-scene { grid-area: 1 / 1; }
+.night-scene {
+  position: relative;
+  place-self: end;
+  width: 68%;
+  aspect-ratio: 1672 / 941;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent 4%, black 28%);
+}
+.night-scene.near, html:not([data-landscape]) .night-scene {
+  background: linear-gradient(var(--night), transparent 5%), var(--scene) center / cover no-repeat;
+}
+/* The lantern room is in the same position in both illustrations. */
+.night-scene::after {
+  content: "";
+  position: absolute;
+  left: 31.6%;
+  top: 49.5%;
+  transform: translate(-50%, -50%);
+  width: 15%;
+  aspect-ratio: 1;
+  background: radial-gradient(#fff6c1 1%, #ffb12994 11%, #ff92262e 42%, transparent 70%);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .night-scene.near::after { transition: opacity .65s; }
+  .night-copy:has(a:is(:hover, :focus-visible)) + .night-scene.near::after { opacity: .94; }
+}
+
+.night-copy, .night-signature {
+  width: min(88.6%, 1390px);
+  margin-inline: auto;
+}
+.night-copy { position: relative; z-index: 1; padding-block: 2.5em; }
+.night-motto {
+  font-size: min(3.92vw, 70px);
+  line-height: 1.04;
+  font-weight: 750;
+  letter-spacing: -.055em;
+}
+.night-links {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(3, auto);
+  grid-template-columns: repeat(3, max-content);
+  gap: 0 clamp(22px, 3.65vw, 68px);
+  margin-top: clamp(24px, 2.85vw, 50px);
+  font-size: inherit;
+  font-weight: inherit;
+}
+.night-links a, .night-back {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  min-height: max(42px, 2.5em);
+  gap: .28em;
+}
+.night-profiles { display: flex; gap: 1.26em; }
+.night-links svg { color: var(--foam); }
+.night-links a:is(:hover, :focus-visible), .night-back:is(:hover, :focus-visible) {
+  color: var(--moon);
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+.night-footer a:focus-visible { outline: 2px dashed var(--moon); outline-offset: 3px; }
+
+.night-base { background: #01071d; border-top: 1px solid #effcff25; }
+.night-signature {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.55em;
+  padding-block: 1.32em;
+}
+.night-logo {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: clamp(32px, 2.65vw, 46px);
+  font-weight: 850;
+  letter-spacing: -.05em;
+  line-height: 1;
+}
+.night-logo img {
+  width: .68em;
+  height: .68em;
+  clip-path: circle(43%);
+  transform: translate(.031em, .09em) scale(1.07);
+  margin-inline: -.01em;
+}
+.night-owner {
+  display: flex;
+  gap: .5em clamp(18px, 2.35vw, 42px);
+  color: #c4d1e8;
+  font-size: clamp(14px, 1vw, 17px);
+  font-weight: 470;
+  letter-spacing: -.01em;
+}
+.night-owner span { white-space: nowrap; }
+.night-back { color: var(--foam); gap: .52em; font-weight: 650; white-space: nowrap; }
+.night-back svg { width: 1.16em; height: 1.16em; }
+
+@media (min-width: 1601px), (min-width: 1100px) and (min-resolution: 1.6dppx) {
+  .night-footer { --scene: url(/coast/pixel-hammock.webp); }
+  [data-landscape="hybrid"] .night-footer { --scene: url(/coast/real-hammock.webp); }
+}
+@media (min-width: 1921px) {
+  .night-scene { mask-image: linear-gradient(90deg, transparent 4%, black 28% 98%, transparent); }
+}
+@media (max-width: 1030px) {
+  .night-copy, .night-signature { width: 91%; }
+  .night-links { column-gap: 3.2vw; }
+  .night-profiles { gap: .85em; }
+  .night-owner { font-size: 13px; }
+}
+@media (max-width: 930px) {
+  .night-signature { flex-wrap: wrap; row-gap: 1em; }
+  .night-owner { order: 1; width: 100%; gap: .55em 1.75em; flex-wrap: wrap; }
+  .night-links { column-gap: 2.5vw; font-size: 15px; }
+  .night-scene { width: 65%; }
+}
+@media (max-width: 760px) {
+  .night-shore { display: flex; flex-direction: column; }
+  .night-copy, .night-signature { width: 88.6%; }
+  .night-copy { padding: clamp(42px, 8.6vw, 56px) 0 1.35em; }
+  .night-motto { font-size: min(8.35vw, 48px); }
+  .night-links { font-size: clamp(15px, 3.95vw, 18px); column-gap: 7vw; }
+  .night-scene {
+    width: 118%;
+    align-self: flex-end;
+    mask-image: linear-gradient(transparent, black 7%);
+  }
+}
+@media (max-width: 550px) {
+  .night-links { grid-template-columns: 44% 56%; grid-template-rows: repeat(5, auto); column-gap: 0; }
+  .night-profiles { display: contents; }
+  .night-signature { padding-block: 1em 1.6em; }
+  .night-owner { gap: .48em 1.1em; }
+  .night-owner span:first-child { width: 100%; }
+}
+@media (max-width: 390px) {
+  .night-owner { flex-direction: column; row-gap: .3em; }
+}
+@media (max-width: 1080px) and (max-resolution: 1.5dppx), (max-width: 480px) {
+  .night-footer { --scene: url(/responsive/pixel-hammock-720.webp); }
+  [data-landscape="hybrid"] .night-footer { --scene: url(/responsive/real-hammock-720.webp); }
+}

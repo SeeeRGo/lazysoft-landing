@@ -7,7 +7,7 @@ const choices = all("#stylebar button"),
   valid = choices.map((b) => b.dataset.look);
 const key = "lazysoft.landscape";
 let look = document.body.dataset.look;
-const scenes = all("#cases, #tasks, #quality, .voyage, #contact");
+const scenes = all("#cases, #tasks, #quality, .voyage, #contact, .night-scene");
 
 function loadScene(section) {
   section.classList.add("near");
@@ -33,6 +33,7 @@ if ("IntersectionObserver" in window) {
 
 function applyStyle(style) {
   look = style;
+  document.documentElement.dataset.landscape = style;
   document.body.dataset.look = style;
   loadScene(beach);
   scenes.filter((section) => section.classList.contains("near")).forEach(loadScene);
@@ -475,7 +476,6 @@ function glideTo(y, duration) {
   }
   requestAnimationFrame(step);
 }
-q("#back-to-beach").onclick = topOfPage;
 function topOfPage() {
   glideTo(0, 1050);
 }

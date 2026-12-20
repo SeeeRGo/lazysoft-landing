@@ -164,28 +164,6 @@ body.near-tower #stylebar {
   border-color: #ffb49a;
   box-shadow: 0.26em 0.26em #000411;
 }
-.shore-links {
-  color: #f4fffe;
-  padding: 2.4vw 8.7%;
-  background: #00091e;
-  margin: 0;
-}
-.shore-links .brand {
-  font-size: clamp(29px, 2.7vw, 56px);
-}
-.foot-nav {
-  display: flex;
-  align-items: center;
-  gap: 2em;
-  font-size: 0.92em;
-}
-.foot-nav a:hover,
-.shore-links button:hover {
-  color: #ffae90;
-}
-.shore-links button {
-  color: #95eddc;
-}
 @media (min-width: 801px) and (max-width: 1150px) {
   .bio {
     font-size: 1.64vw;
@@ -274,19 +252,6 @@ body.near-tower #stylebar {
   }
   .direct .primary {
     padding: 0.9em 1.1em;
-  }
-  .shore-links {
-    flex-wrap: wrap;
-    padding: 6vw 7% 8vw;
-    font-size: clamp(15px, 3.6vw, 22px);
-    row-gap: 1.4em;
-  }
-  .foot-nav {
-    order: 3;
-    flex-wrap:wrap;
-    gap:.9em;
-    justify-content: space-between;
-    width: 100%;
   }
 }
 @media (prefers-reduced-motion: reduce) {

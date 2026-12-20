@@ -1,12 +1,13 @@
 ---
 import MobileMenu from "../components/MobileMenu.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 import Document from "./Document.astro";
 import Icon from "../components/coast/Icon.astro";
 import type { Service } from "../data/services";
 import type { Solution } from "../data/solutions";
 import type { Project } from "../data/projects";
 import { navLinks } from "../data/catalog";
-import { email, telegram, contactLinks } from "../data/contact";
+import { contactLinks } from "../data/contact";
 import "../styles/services.css";
 
 interface Props {
@@ -86,17 +87,7 @@ const darkHeader = path !== "/services/" && path !== "/solutions/";
       </div>
     </section>}
   </main>
-  <footer>
-    <div class="wrap foot">
-      <a class="wordmark" href="/" aria-label="Lazysoft, на главную">lazys<img src="/responsive/mark.webp" alt="o" width="64" height="64" />ft</a>
-      <a href={email}>hello@lazysoft.ru</a>
-      <a href={telegram} target="_blank" rel="noopener noreferrer">Telegram</a>
-      <a class="cases" href="/projects/">Кейсы</a>
-      <a href="/services/">Все услуги</a>
-      <a href="/solutions/">Решения</a>
-      <a class="back" href="#top">Наверх <Icon name="chevron" /></a>
-    </div>
-  </footer>
+  <SiteFooter {contact} />
   <script>
     import "../scripts/services";
   </script>

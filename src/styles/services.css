@@ -45,7 +45,7 @@ h1 { font-size: clamp(3.3rem, 5.45vw, 5.6rem); line-height: 1; }
 h2 { font-size: clamp(2.45rem, 4vw, 4rem); }
 h3 { font-size: clamp(1.35rem, 1.9vw, 1.95rem); letter-spacing: -.038em; line-height: 1.16; }
 .coast-icon { flex: none; vertical-align: -.16em; }
-.btn, .text-link, .actions, .bar, .foot, .full-nav, .switch,.filters, .dir-head {
+.btn, .text-link, .actions, .bar, .full-nav, .switch,.filters, .dir-head {
   display:flex; align-items:center;
 }
 .btn,.text-link { width: fit-content; font-weight: 675; line-height: 1.22; gap: .55em; }
@@ -178,15 +178,10 @@ h3 { font-size: clamp(1.35rem, 1.9vw, 1.95rem); letter-spacing: -.038em; line-he
 }
 .anchorage .btn { border-color:#ffab8b; }
 .anchorage .text-link { color:#fff5cb; }
-footer { background:#031b32; color:#fffcf2; font-weight:560; }
-.foot { padding: 38px 0; gap:clamp(20px,3vw,60px); }
-.foot .wordmark { font-size:2rem; margin-right:auto; }
-.foot .back { margin-left:auto; }
-.foot .back svg { margin-left:.35em; }
 @media (hover:hover) {
   .btn:hover { transform: translateY(-3px); background:#ff8d70; }
   .write:hover { background:white; }
-  .full-nav a:hover,.text-link:hover, .foot > a:not(.wordmark):hover { text-decoration:underline; text-underline-offset:.3em; }
+  .full-nav a:hover,.text-link:hover { text-decoration:underline; text-underline-offset:.3em; }
   .text-link:hover,.full-nav [aria-current]:hover { text-decoration:none; opacity:.78; }
   .filters button:hover { border-color:var(--ink); }
   .switch button[aria-pressed=false]:hover { background:#cbede3; }
@@ -211,7 +206,6 @@ footer { background:#031b32; color:#fffcf2; font-weight:560; }
   .anchorage::before { background-position: left bottom; background-size:100% auto; mask-image:linear-gradient(transparent, black 28%); }
   .invitation .actions { gap:16px; }
   .invitation .btn { padding:.95em 1em; }
-  .foot { font-size:.91rem; gap:1.1em; flex-wrap:wrap; }
 }
 @media (max-width: 820px) {
   .harbour { padding-top:calc(var(--bar) + 18px); padding-bottom:22vw; }
@@ -222,8 +216,6 @@ footer { background:#031b32; color:#fffcf2; font-weight:560; }
   .directory-list a { gap:1.15em; padding:22px 4px; }
   .directory-list p { max-width:unset; font-size:1rem; }
   .directory-list h3 { font-size:1.45rem; }
-  .foot { flex-wrap:wrap; }
-  .foot .wordmark { flex-basis:100%; }
   .invitation { margin:0; width:92%; }
   .anchorage { padding-bottom:55vw; }
   .anchorage::before { mask-image:linear-gradient(transparent calc(100% - 56vw),black calc(100% - 51vw)); }
@@ -257,10 +249,6 @@ footer { background:#031b32; color:#fffcf2; font-weight:560; }
   .invitation p { font-size:1rem; }
   .invitation .actions { gap:18px; font-size:clamp(.86rem,3.32vw,1rem); }
   .invitation .btn { font-size:inherit; }
-  .foot { display:grid; grid-template-columns: auto auto; font-size:.98rem; }
-  .foot .wordmark { grid-column:1; }
-  .foot .back { grid-area:1/2; margin-left:0; }
-  .foot .cases { grid-row:4; grid-column:1; }
 }
 @media (max-width: 700px) and (max-resolution:1.5dppx), (max-width:480px) {
   .boat { background-image:url(/sail/pixel-boat-960.webp); }
@@ -277,7 +265,6 @@ footer { background:#031b32; color:#fffcf2; font-weight:560; }
   .bar { gap:9px; }
   .harbour .actions { gap:13px; font-size:.77rem; }
   .filters button { padding:.64em .53em; font-size:.94em; }
-  .foot { font-size:.88rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior:auto; }
