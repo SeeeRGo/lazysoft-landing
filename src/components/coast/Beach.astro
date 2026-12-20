@@ -1,6 +1,11 @@
 ---
 import { beachSizes, beachSrcset } from "../../data/beach";
 import Icon from "./Icon.astro";
+import MobileMenu from "../MobileMenu.astro";
+const links = [
+  ["/services/", "Услуги"], ["/solutions/", "Решения"], ["#cases", "Кейсы"],
+  ["#about", "О студии"], ["/articles/", "Статьи"],
+];
 ---
 
 <div class="travel">
@@ -31,11 +36,10 @@ import Icon from "./Icon.astro";
     <header>
       <a href="#beach" class="brand" aria-label="Lazysoft">lazys<img src="/responsive/mark.webp" width="64" height="64" alt="o" />ft</a>
       <nav aria-label="Основная навигация">
-        <a href="/services/">Услуги</a><a href="#tasks">Решения</a><a href="#cases">Кейсы</a><a href="#about"
-          >О студии</a
-        ><a href="/articles/">Статьи</a>
+        {links.map(([href, title]) => <a {href}>{title}</a>)}
       </nav>
       <a class="write" href="#contact">Написать <i><Icon name="diagonal" /></i></a>
+      <MobileMenu {links} contact="#contact" />
     </header>
     <div class="intro">
       <h1>Пусть работает софт.<br /> А вы — чуть меньше.</h1>

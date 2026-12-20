@@ -1,0 +1,31 @@
+---
+import Icon from "./coast/Icon.astro";
+import "../styles/menu.css";
+interface Props {
+  links: string[][];
+  contact: string;
+}
+const { links, contact } = Astro.props;
+---
+<details class="menu">
+  <summary aria-label="Меню"><span></span></summary>
+  <nav aria-label="Мобильная навигация">
+    {links.map(([href, label]) => <a {href} aria-current={href === Astro.url.pathname ? "page" : undefined}>{label}</a>)}
+    <a href={contact}>Обсудить задачу <Icon name="right" /></a>
+  </nav>
+</details>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>(".menu")!;
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.open) {
+      menu.open = false;
+      menu.querySelector("summary")?.focus();
+    }
+  });
+  document.addEventListener("click", (e) => {
+    if (e.target instanceof Element && !e.target.closest(".menu summary")) menu.open = false;
+  });
+  document.addEventListener("focusin", (e) => {
+    if (e.target instanceof Node && !menu.contains(e.target)) menu.open = false;
+  });
+</script>

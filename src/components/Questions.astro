@@ -1,0 +1,16 @@
+---
+import Icon from "./coast/Icon.astro";
+interface Props { items: [string, string][] }
+const {items} = Astro.props;
+---
+<section class="wrap split questions" id="faq">
+  <h2>Частые вопросы</h2>
+  <div>
+    {items.map(([question, answer]) => (
+      <details>
+        <summary>{question} <Icon name="chevron" /></summary>
+        <p>{answer}</p>
+      </details>
+    ))}
+  </div>
+</section>

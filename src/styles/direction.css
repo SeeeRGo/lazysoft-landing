@@ -1,6 +1,3 @@
-.submerged { color:var(--paper); }
-.submerged .switch, .submerged .write { box-shadow: 4px 4px #041e39; }
-[data-landscape=hybrid] .submerged :is(.switch,.write) { box-shadow:var(--shadow); }
 .deep {
   --reef: url(/coast/reef.webp);
   color:var(--paper);
@@ -81,6 +78,15 @@ html:not([data-landscape]) :is(.demo-action,.slots) { display:none; }
 .project span { color:var(--mint); font-weight:620; font-size:.87em; }
 .project h2 { margin-top:.3em; }
 .project .text-link { margin-top:1.1em; }
+.examples { padding-bottom:0; }
+.examples a {
+  display:flex; align-items:center; justify-content:space-between; gap:1.5em;
+  padding:1em 0; border-top:1px solid var(--rule);
+}
+.examples a:last-child { border-bottom:1px solid var(--rule); }
+.examples span { font-size:.8em; color:#34544f; }
+.examples b { display:block; font-weight:650; line-height:1.32; margin-top:.16em; }
+.examples a:hover { color:#087265; }
 .questions details { border-bottom:1px solid var(--rule); }
 .questions details:first-child { border-top:1px solid var(--rule); }
 .questions summary {
@@ -136,6 +142,7 @@ html:not([data-landscape]) :is(.demo-action,.slots) { display:none; }
   .demo-title .tool { width:3.5em; }
   .sample { min-height:0; }
   .split { grid-template-columns:1fr; gap:1.8rem; padding-block:48px; }
+  .examples { padding-bottom:0; }
   .steps > div p { max-width:unset; }
   .steps li { gap:.8em; }
   .steps li > span { font-size:1.16rem; }

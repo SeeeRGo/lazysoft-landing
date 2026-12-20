@@ -193,6 +193,7 @@ export const apps: App[] = [
 
 export const navLinks = [
   { href: "/services/", label: "Услуги" },
+  { href: "/solutions/", label: "Решения" },
   { href: "/#cases", label: "Кейсы" },
   { href: "/about/", label: "О студии" },
   { href: "/articles/", label: "Статьи" },

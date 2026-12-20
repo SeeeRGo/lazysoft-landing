@@ -15,11 +15,24 @@ await sharp("public/coast/mark.webp")
   .webp({ quality: 87, effort: 5 })
   .toFile(out + "/mark.webp");
 
-for (const scene of ["reef", "hybridreef", "pixel-beacon", "real-beacon"]) {
+for (const scene of ["reef", "hybridreef", "pixel-beacon", "real-beacon", "pixel-room", "real-studio"]) {
   await sharp("public/coast/" + scene + ".webp")
     .resize({ width: 960 })
     .webp({ quality: 80, effort: 5, smartSubsample: true })
     .toFile(out + "/" + scene + "-960.webp");
+}
+
+// The directory shows the whole 3 × 2 sheet. A scenario needs only one island.
+for (const mode of ["pixel", "hybrid"]) {
+  const sheet = sharp("public/harbor/" + mode + "-isles-840.webp");
+  const cell = 280;
+  for (let i = 0; i < 6; i++) {
+    await sheet.clone()
+      .extract({ left: i % 3 * cell, top: Math.floor(i / 3) * cell, width: cell, height: cell })
+      .resize(168, 168)
+      .webp({ quality: 79, effort: 5 })
+      .toFile(out + "/" + mode + "-island-" + i + ".webp");
+  }
 }
 
 for (const scene of ["pixel-palm", "real-palm"]) {

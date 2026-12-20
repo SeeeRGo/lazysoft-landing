@@ -1,4 +1,5 @@
 import { services, servicePath } from "../data/services";
+import { solutions, solutionPath } from "../data/solutions";
 import { apps } from "../data/catalog";
 
 const site = "https://lazysoft.ru";
@@ -8,6 +9,8 @@ export const GET = () => {
   const urls = [
     ...staticPaths,
     ...services.map((service) => servicePath(service.slug)),
+    "/solutions/",
+    ...solutions.map((solution) => solutionPath(solution.slug)),
     ...apps.map((app) => `/apps/${app.slug}/`),
   ];
 

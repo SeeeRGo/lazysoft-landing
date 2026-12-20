@@ -20,6 +20,26 @@ const directions = [
   "/services/mvp/", "/services/browser-extensions/",
 ];
 const directory = await load("services/index.html");
+const solutions = ["ecommerce", "construction", "logistics", "small-business", "startups", "experts"];
+const map = await load("solutions/index.html");
+const contact = await load("contact/index.html");
+assert(pages.has("/solutions/"));
+assert(directory.includes('href="/solutions/"'));
+for (const slug of solutions) {
+  const path = "/solutions/" + slug + "/";
+  const page = await load(path + "index.html");
+  assert(pages.has(path) && map.includes('href="' + path + '"'), path);
+  assert(page.includes('href="/contact/?solution=' + slug + '"'), path);
+  assert(contact.includes('value="solution=' + slug + '"'), slug);
+  assert.equal(page.match(/<h1\b/g)?.length, 1, path);
+  assert(page.includes('id="branch-0"') && page.includes('id="branch-1"'), path);
+  const related = directions.filter(url => page.includes('href="' + url + '"'));
+  assert(related.length > 0, path);
+  for (const url of related) {
+    const service = await load(url + "index.html");
+    assert(service.includes('href="' + path + '"'), url + " → " + path);
+  }
+}
 for (const path of directions) {
   assert(pages.has(path), path);
   assert(directory.includes('href="' + path + '"'), path);
@@ -33,7 +53,7 @@ for (const path of pages) {
   assert(page.includes('rel="canonical" href="' + base + path + '"'), path);
   assert.doesNotMatch(page, /(?:href|src|action)="\/(?:request(?:-admin)?|sayt-po-idee|mvp-za-3-dnya|api)(?:\/|[?#"])/);
   assert.doesNotMatch(page, /<form(?![^>]*method="dialog")/i);
-  if (["/", "/contact/", "/services/", ...directions].includes(path)) {
+  if (["/", "/contact/", "/services/", ...directions].includes(path) || path.startsWith("/solutions/")) {
     assert(page.includes('href="https://t.me/SeeeRGo88"') && page.includes('href="mailto:hello@lazysoft.ru"'),path);
   }
   if (directions.includes(path)) {
@@ -45,13 +65,14 @@ for (const path of pages) {
     assert(data.some(item => item["@type"] === "Service" && item.url === base + path), path);
   }
   assert(!page.includes("fonts.googleapis.com") && !page.includes("fonts.gstatic.com"), path);
-  for (const [, asset] of page.matchAll(/(?:href="|src="|url\(["']?)(\/(?:fonts|responsive|coast|sail)\/[\w.-]+)/g)) {
+  for (const [, asset] of page.matchAll(/(?:href="|src="|url\(["']?)(\/(?:fonts|responsive|coast|sail|harbor)\/[\w.-]+)/g)) {
     await access(join("dist", asset));
   }
   assert.match(page, /<title>[^<]+<\/title>/);
   assert(!page.includes('name="robots" content="noindex'), path);
 }
 const home = await load("index.html");
+assert(home.includes('href="/solutions/"'));
 for (const id of ["beach", "cases", "tasks", "quality", "about", "contact"]) {
   assert(home.includes('id="' + id + '"'), id);
 }

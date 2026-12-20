@@ -1,0 +1,19 @@
+.island {
+  display:block;
+  flex:none;
+  aspect-ratio:1;
+  background:var(--pixel) no-repeat;
+  background-size:100% 100%;
+}
+[data-landscape="hybrid"] .island { background-image:var(--hybrid); }
+.islands .island {
+  --pixel:url(/harbor/pixel-isles-420.webp);
+  --hybrid:url(/harbor/hybrid-isles-420.webp);
+  background-size:300% 200%;
+}
+@media (min-width:701px) {
+  .islands .island {
+    --pixel:url(/harbor/pixel-isles-840.webp);
+    --hybrid:url(/harbor/hybrid-isles-840.webp);
+  }
+}

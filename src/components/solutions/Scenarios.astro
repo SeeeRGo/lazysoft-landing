@@ -1,0 +1,39 @@
+---
+import type { Solution } from "../../data/solutions";
+import Island from "./Island.astro";
+
+interface Props { solution: Solution }
+const { demo, island } = Astro.props.solution;
+const options = [demo.normal, demo.exception];
+---
+<section id="example" class="scenario" aria-label="Учебный пример">
+  <div class="sample-heading">
+    <div><span>Учебный пример</span><h2>{demo.title}</h2></div>
+    <Island index={island} single />
+  </div>
+  <div class="scenario-choice" role="group" aria-label="Что произошло">
+    {options.map((option, i) => <button type="button" aria-pressed={i === 0} aria-controls={"branch-" + i}>{option.label}</button>)}
+  </div>
+  <div class="outcomes" aria-live="polite">
+    {options.map((option, i) => (
+      <div id={"branch-" + i} class="branch">
+        <h3>{option.label}</h3>
+        <ol>
+          {[demo.start, ...option.steps].map(([title, text]) => (
+            <li><b>{title}</b><p>{text}</p></li>
+          ))}
+        </ol>
+      </div>
+    ))}
+  </div>
+</section>
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>(".scenario-choice button");
+  const branches = document.querySelectorAll<HTMLElement>(".branch");
+  for (const [index, button] of tabs.entries()) {
+    button.addEventListener("click", () => {
+      tabs.forEach(tab => tab.setAttribute("aria-pressed", String(tab === button)));
+      branches.forEach((branch, n) => { branch.hidden = index !== n; });
+    });
+  }
+</script>

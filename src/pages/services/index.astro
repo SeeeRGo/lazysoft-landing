@@ -1,5 +1,5 @@
 ---
-import ServicesLayout from "../../layouts/ServicesLayout.astro";
+import StudioLayout from "../../layouts/StudioLayout.astro";
 import Icon from "../../components/coast/Icon.astro";
 import Tool from "../../components/services/Tool.astro";
 import { services, servicePath } from "../../data/services";
@@ -13,7 +13,7 @@ const structuredData = [{
   })),
 }];
 ---
-<ServicesLayout title="Услуги разработки на заказ и автоматизации бизнеса — Lazysoft"
+<StudioLayout title="Услуги разработки на заказ и автоматизации бизнеса — Lazysoft"
   description="Разработка сайтов, веб-сервисов и мобильных приложений, запуск MVP, автоматизация, доработка CRM и внедрение ИИ. Обсудите проект напрямую с Сергеем Мизиным."
   {structuredData}>
   <section class="harbour">
@@ -59,7 +59,7 @@ const structuredData = [{
       </div>
     </div>
   </section>
-</ServicesLayout>
+</StudioLayout>
 <script>
   const filters = document.querySelectorAll<HTMLButtonElement>("[data-goal]");
   const items = document.querySelectorAll<HTMLElement>("[data-group]");

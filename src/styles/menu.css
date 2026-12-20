@@ -1,0 +1,39 @@
+.menu { display:none; }
+@media (max-width:1030px) {
+  .menu { display:block; position:relative; }
+  .menu summary {
+    display:grid; place-items:center; width:44px; height:44px; list-style:none;
+    border-radius:var(--radius); border:2px solid currentColor;
+  }
+  .menu summary::-webkit-details-marker { display:none; }
+  .menu summary span { width:19px; height:2px; background:currentColor; box-shadow:0 -6px,0 6px; }
+  .menu[open] summary span { width:1.2em; transform:rotate(45deg); box-shadow:none; }
+  .menu[open] summary span::after { display:block; content:""; height:100%; background:currentColor; transform:rotate(90deg); }
+  .menu nav {
+    display:grid; gap:2px; position:absolute; width:min(270px,89vw); right:0; top:calc(100% + 13px);
+    background:var(--paper); color:var(--ink); border:2px solid var(--ink);
+    box-shadow:var(--shadow); padding:14px; border-radius:calc(var(--radius) * .55);
+  }
+  .menu a { padding: .67em .5em; font-weight:650; font-size:1.05rem; }
+  .menu a:focus-visible { outline-offset:0; }
+  .menu a:is(:hover,[aria-current]) { background:#cff6eb; }
+}
+@media (max-width:700px) {
+  .menu summary { width:39px; height:39px; }
+}
+@media (min-width:761px) {
+  #beach .menu { display:none; }
+}
+@media (max-width:760px) {
+  #beach header { z-index:4; }
+  #beach .menu {
+    --paper:#fffcf2; --radius:0px; --shadow:4px 4px var(--ink);
+    --switch-width:calc(clamp(12px,3.35vw,15px) * 8.7 + 22px);
+    font-size:clamp(12px,3.35vw,15px); margin-right:var(--switch-width); border:0;
+  }
+  [data-look=hybrid] #beach .menu { --radius:2rem; --shadow:0 6px 20px #0b304426; }
+  #beach .menu nav { right:calc(-1 * var(--switch-width)); }
+  #beach .menu a { font-size:16px; }
+  #beach .menu summary { padding:0; justify-content:center; font-size:16px; }
+  #beach .menu summary::after { display:none; }
+}

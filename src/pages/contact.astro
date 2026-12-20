@@ -1,47 +1,88 @@
 ---
-import DirectContact from "../components/DirectContact.astro";
-import SiteLayout from "../layouts/SiteLayout.astro";
-import Breadcrumbs from "../components/Breadcrumbs.astro";
-
-const title = "Обсудить разработку веб-приложения — Lazysoft";
-const description =
-  "Опишите задачу на разработку веб-приложения, автоматизацию процесса, браузерное расширение или MVP.";
+import StudioLayout from "../layouts/StudioLayout.astro";
+import Icon from "../components/coast/Icon.astro";
+import { solutions } from "../data/solutions";
+import { services } from "../data/services";
+import { telegram, email } from "../data/contact";
+import "../styles/contact.css";
+const structuredData = [{
+  "@context": "https://schema.org", "@type": "ContactPage",
+  name: "Обсудить задачу с Сергеем Мизиным", url: "https://lazysoft.ru/contact/",
+  mainEntity: { "@type": "Person", name: "Сергей Мизин", email: "hello@lazysoft.ru", url: telegram },
+}];
 ---
-
-<SiteLayout title={title} description={description} canonicalPath="/contact/">
-  <section class="page-hero contact-page-hero">
-    <div>
-      <Breadcrumbs items={[{ label: "Контакт" }]} />
-      <p class="eyebrow"><span class="dot"></span> Начать с контекста</p>
-      <h1>Расскажите,<br /><em>что повторяется.</em></h1>
-      <p class="page-hero-lede">
-        Необязательно готовить большое техническое задание. Для первого разговора достаточно
-        описать пользователя, текущий процесс и результат, который хочется получить.
-      </p>
-    </div>
-    <DirectContact title="Напишите мне напрямую">
-      Для начала хватит пары предложений. Я уточню детали и предложу следующий шаг.
-    </DirectContact>
-  </section>
-
-  <section class="section brief-section">
-    <div class="section-head"><p class="kicker">Короткий бриф</p><h2>Что поможет быстрее понять задачу</h2></div>
-    <ol class="brief-grid">
-      <li><span>01</span><h3>Кто пользователь?</h3><p>Сотрудник, клиент, партнёр или небольшая продуктовая команда.</p></li>
-      <li><span>02</span><h3>Что происходит сейчас?</h3><p>Какие шаги выполняются вручную и какие инструменты уже используются.</p></li>
-      <li><span>03</span><h3>Что должно измениться?</h3><p>Как будет выглядеть хороший результат для пользователя и бизнеса.</p></li>
-      <li><span>04</span><h3>Есть ли ограничения?</h3><p>Срок, существующий стек, обязательные интеграции или требования безопасности.</p></li>
-    </ol>
-  </section>
-
-  <section class="section contact-alternatives">
-    <div class="proof-card">
-      <div><p class="kicker">До разговора</p><h2>Посмотрите работу в открытую</h2></div>
-      <p>Исходный код проектов опубликован на GitHub, а разборы разработки и процессов — в статьях на Хабре.</p>
-      <div class="proof-links">
-        <a class="btn btn-ghost" href="https://github.com/SeeeRGo/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a class="btn btn-ghost" href="https://habr.com/ru/users/SeeeRgo/articles/" target="_blank" rel="noopener noreferrer">Хабр ↗</a>
+<StudioLayout title="Обсудить задачу с Сергеем Мизиным — Lazysoft"
+  description="Напишите Сергею Мизину в Telegram или на почту, чтобы обсудить разработку или автоматизацию. Для начала хватит примера из вашей работы."
+  {structuredData}>
+  <section class="cabin">
+    <div class="wrap">
+      <div class="letter">
+        <h1>Обсудим задачу?</h1>
+        <p>Я Сергей Мизин. Напишите мне напрямую. Вместе разберём ваш пример и решим, с чего начать.</p>
+        <div id="contact">
+          <div class="subject">
+            <label for="topic">Тема разговора</label>
+            <select id="topic" aria-describedby="hint">
+              <option value="">Своя задача</option>
+              <optgroup label="Решения для бизнеса">
+                {solutions.map(s => <option value={"solution=" + s.slug} data-prompt={s.prompt}>{s.topic}</option>)}
+              </optgroup>
+              <optgroup label="Услуги">
+                {services.map(s => <option value={"service=" + s.slug} data-prompt={s.prompt}>{s.title}</option>)}
+              </optgroup>
+            </select>
+          </div>
+          <p id="hint" aria-live="polite">Что вы делаете сейчас и что хотели бы упростить? Достаточно пары предложений.</p>
+          <div class="actions">
+            <a class="btn" id="chat" href={telegram} target="_blank" rel="noopener noreferrer">Написать в Telegram <Icon name="diagonal" /></a>
+            <a class="text-link" id="email" href={email}>hello@lazysoft.ru</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
-</SiteLayout>
+  <section class="decision">
+    <div class="wrap">
+      <h2>Что будет дальше</h2>
+      <div>
+        <p>Уточню детали и предложу, что стоит проверить первым. Если у вас есть пример отчёта, снимок экрана или набросок идеи, можно начать с него. Личные данные лучше скрыть.</p>
+        <p>До начала разработки обсудим состав первой версии, срок и стоимость. В процессе покажу, что уже работает, и быстро внесу правки.</p>
+        <a class="text-link" href="/#cases">Посмотреть кейсы <Icon name="right" /></a>
+      </div>
+    </div>
+  </section>
+</StudioLayout>
+
+<script>
+  import { contactLinks } from "../data/contact";
+  const topic = document.querySelector<HTMLSelectElement>("#topic")!;
+  const hint = document.querySelector<HTMLElement>("#hint")!;
+  const generic = hint.textContent;
+  function showTopic() {
+    const option = topic.selectedOptions[0];
+    const links = contactLinks(option.value ? option.text : undefined);
+    document.querySelector<HTMLAnchorElement>("#chat")!.href = links.telegram;
+    document.querySelector<HTMLAnchorElement>("#email")!.href = links.email;
+    hint.textContent = option.dataset.prompt || generic;
+  }
+  function restoreTopic() {
+    const params = new URLSearchParams(location.search);
+    const key = params.has("solution") ? "solution" : "service";
+    topic.value = key + "=" + params.get(key);
+    if (topic.selectedIndex < 0) topic.selectedIndex = 0;
+    showTopic();
+  }
+  topic.addEventListener("change", () => {
+    showTopic();
+    const url = new URL(location.href);
+    url.searchParams.delete("service");
+    url.searchParams.delete("solution");
+    if (topic.value) {
+      const [key, slug] = topic.value.split("=");
+      url.searchParams.set(key, slug);
+    }
+    try { history.replaceState(history.state, "", url); } catch {}
+  });
+  restoreTopic();
+  window.addEventListener("pageshow", restoreTopic);
+</script>

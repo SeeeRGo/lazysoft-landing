@@ -228,16 +228,14 @@ a { color: inherit; text-decoration: none; }
 .page-hero-note,
 .outcome-card,
 .app-fact-card,
-.experience-card,
-.contact-direct-card {
+.experience-card {
   position: relative; padding: clamp(1.5rem, 3vw, 2rem);
   border: 2.5px solid var(--ink); border-radius: var(--radius);
   background: var(--paper); box-shadow: 8px 9px 0 rgba(22,58,58,.14);
 }
 .page-hero-note { transform: rotate(1deg); background: linear-gradient(145deg, rgba(35,127,120,.15), rgba(207,229,223,.58)); }
 .page-hero-note > span,
-.outcome-card > span,
-.contact-direct-card > span {
+.outcome-card > span {
   display: block; margin-bottom: .65rem; font-family: var(--font-mono);
   color: var(--teal-deep); font-size: .73rem; font-weight: 700;
   text-transform: uppercase; letter-spacing: .1em;
@@ -267,21 +265,16 @@ a { color: inherit; text-decoration: none; }
 .catalog-link { margin-top: auto; padding-top: 1.5rem; font-weight: 800; color: var(--coral-deep); }
 
 .process-section { padding-top: 2rem; }
-.process-grid,
-.brief-grid {
+.process-grid {
   list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
 }
-.process-grid li,
-.brief-grid li {
+.process-grid li {
   padding: 1.35rem; border-top: 3px solid var(--ink);
   background: rgba(251,250,245,.62);
 }
-.process-grid span,
-.brief-grid span { font-family: var(--font-mono); font-size: .75rem; color: var(--coral-deep); font-weight: 700; }
-.process-grid h3,
-.brief-grid h3 { margin: .8rem 0 .35rem; font-family: var(--font-display); font-size: 1.35rem; line-height: 1.05; }
-.process-grid p,
-.brief-grid p { color: var(--ink-soft); font-size: .9rem; }
+.process-grid span { font-family: var(--font-mono); font-size: .75rem; color: var(--coral-deep); font-weight: 700; }
+.process-grid h3 { margin: .8rem 0 .35rem; font-family: var(--font-display); font-size: 1.35rem; line-height: 1.05; }
+.process-grid p { color: var(--ink-soft); font-size: .9rem; }
 
 .detail-hero h1,
 .app-detail-hero h1 { max-width: 14ch; }
@@ -366,12 +359,6 @@ a { color: inherit; text-decoration: none; }
 .proof-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .8rem; }
 .articles-page-section { padding-top: 2rem; }
 .articles-page-section .article h2 { font-family: var(--font-display); font-size: 1.45rem; letter-spacing: -.02em; margin: .5rem 0 .4rem; }
-.contact-direct-card { display: flex; flex-direction: column; align-items: flex-start; background: var(--ink); color: var(--paper); }
-.contact-direct-card > span { color: var(--gold-soft); }
-.contact-direct-card > a:not(.btn) { font-family: var(--font-display); font-size: 1.55rem; color: var(--sea); font-weight: 700; overflow-wrap: anywhere; }
-.contact-direct-card p { margin: .8rem 0 1.4rem; color: #cde0dc; }
-.brief-section { padding-top: 2rem; }
-.contact-alternatives { padding-top: 1rem; }
 .page-contact-band { padding-top: 2rem; }
 .not-found-main { min-height: calc(100vh - 100px); display: flex; flex-direction: column; }
 .not-found { width: 100%; max-width: var(--maxw); margin: auto; padding: clamp(4rem, 10vw, 8rem) clamp(1rem, 4vw, 2.5rem); }
@@ -435,12 +422,14 @@ a { color: inherit; text-decoration: none; }
   .page-hero-note,
   .outcome-card,
   .app-fact-card,
-  .experience-card,
-  .contact-direct-card { max-width: 620px; transform: none; }
+  .experience-card { max-width: 620px; transform: none; }
   .process-grid,
-  .brief-grid,
   .workflow-list { grid-template-columns: repeat(2, 1fr); }
   .deliverable-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width:721px) and (max-width:920px) {
+  .nav-links { gap:.15rem; }
+  .nav-links a { font-size:.84rem; padding:.45rem .4rem; }
 }
 @media (max-width: 720px) {
   .nav-links a:not(.nav-cta) { display: none; }
@@ -461,11 +450,9 @@ a { color: inherit; text-decoration: none; }
   .page-hero { padding-top: 2.2rem; }
   .page-hero h1 { font-size: clamp(2.5rem, 12vw, 3.2rem); }
   .process-grid,
-  .brief-grid,
   .workflow-list,
   .deliverable-grid,
   .about-values { grid-template-columns: 1fr; }
   .workflow-list li { min-height: 150px; }
   .workflow-list p { margin-top: 1.4rem; }
-  .contact-direct-card > a:not(.btn) { font-size: 1.25rem; }
 }
