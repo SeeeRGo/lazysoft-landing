@@ -22,7 +22,7 @@ interface Props {
 }
 const { title, description, structuredData, service, solution, project, noindex } = Astro.props;
 const invitation = Astro.props.invitation ?? service?.prompt ?? solution?.prompt ?? project?.prompt
-  ?? "Что вы хотите запустить или упростить? Напишите пару слов. Отвечу лично и предложу, с чего начать.";
+  ?? "Что хотите запустить или упростить? Напишите пару слов, отвечу лично.";
 const path = Astro.url.pathname;
 const isContact = path === "/contact/";
 const isAbout = path === "/about/";
@@ -37,7 +37,7 @@ const contact = isContact ? "#contact"
   : service ? "/contact/?service=" + service.slug
   : "/contact/";
 const links = navLinks.map(({href, label}) => [href, label]);
-const linksToSergey = contactLinks(project?.topic ?? solution?.topic ?? service?.title);
+const linksToSergey = contactLinks(project?.topic ?? solution?.topic ?? service?.title, (project ?? solution ?? service)?.slug);
 const preview = isProject || noindex ? ["/coast/pixel-sub.webp", "Черепаха Lazysoft исследует морское дно на подлодке"]
   : isMap ? ["/harbor/pixel-pier-1440.webp", "Черепаха Lazysoft изучает карту на причале"]
   : isAbout ? ["/coast/pixel-beacon.webp", "Маяк и подлодка на берегу у студии Lazysoft"]

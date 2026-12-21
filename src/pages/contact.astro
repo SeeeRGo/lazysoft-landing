@@ -23,8 +23,8 @@ const structuredData = [{
   <section class="radio-room" aria-labelledby="radio-title">
     <div class="wrap">
       <div class="radio-message">
-        <h1 id="radio-title">Расскажите, что хотите упростить</h1>
-        <p class="radio-intro">Я Сергей Мизин, разработчик Lazysoft. Напишите мне пару слов о задаче. Отвечу лично.</p>
+        <h1 id="radio-title">Что хотите сделать или упростить?</h1>
+        <p class="radio-intro">Я Сергей Мизин. Для начала хватит пары предложений. Отвечу лично.</p>
         <div id="contact">
           <div class="subject">
             <label for="topic">Тема</label>
@@ -45,7 +45,7 @@ const structuredData = [{
               </select>
             </div>
           </div>
-          <p id="hint" aria-live="polite">Что отнимает больше всего времени? Что хочется поручить программе?</p>
+          <p id="hint" aria-live="polite">«Сергей, каждое утро свожу отчёты четырёх филиалов вручную. Можно это упростить?»</p>
           <div class="channels">
             <a class="btn" id="chat" href={telegram} target="_blank" rel="noopener noreferrer">
               <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
@@ -76,15 +76,15 @@ const structuredData = [{
     <ol>
       <li>
         <h3>Разберём вашу задачу</h3>
-        <p>Покажите, как вы работаете сейчас. Подойдёт снимок экрана или пример отчёта без личных данных. Я уточню детали и предложу, с чего начать.</p>
+        <p>Опишите задачу своими словами. Можно приложить скриншот или отчёт без личных данных. Я предложу, с чего начать.</p>
       </li>
       <li>
         <h3>Согласуем срок и стоимость</h3>
-        <p>Вместе решим, что войдёт в первую версию. До начала разработки я назову срок и стоимость, а вы решите, подходит ли вам такой вариант.</p>
+        <p>Выберем функции первой версии. До начала работы я назову цену и срок.</p>
       </li>
       <li>
         <h3>Дам доступ к первой версии</h3>
-        <p>Вы сами попробуете её на своей задаче. Затем обсудим, что стоит улучшить, и я оперативно внесу правки.</p>
+        <p>Вы попробуете её сами. Обсудим, что улучшить, и я быстро внесу правки.</p>
       </li>
     </ol>
   </section>
@@ -102,7 +102,7 @@ const structuredData = [{
 
   function showTopic() {
     const option = topic.selectedOptions[0];
-    const links = contactLinks(option.value ? option.text : undefined);
+    const links = contactLinks(option.value ? option.text : undefined, option.value.split("=")[1]);
     name.textContent = option.text;
     hint.textContent = option.dataset.prompt || generic;
     chat.href = links.telegram;

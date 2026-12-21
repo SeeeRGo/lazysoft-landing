@@ -38,14 +38,14 @@ const [title, next, back] = examples[slug];
       {slug === "web-apps" && <>
         <div class="sample-row"><span>Статус</span><strong>В пути</strong></div>
         <div class="sample-row"><span>Доставка</span><b>Сегодня до 18:00</b></div>
-        <p data-before>Так заказ выглядит в кабинете клиента.</p>
+        <p data-before>Так заказ видит клиент.</p>
         <p class="success" data-after hidden>Только для менеджера. Уточнить у клиента номер подъезда.</p>
       </>}
       {slug === "mobile-app-development" && <>
         <div class="sample-row"><b>Объект № 17</b><span data-before>Нет сети</span><strong data-after hidden>В сети</strong></div>
         <div class="sample-row"><span>Отчёт о выезде</span><b>3 фото</b></div>
-        <p class="alert" data-before>Отчёт пока только на телефоне. Отправим, когда появится связь.</p>
-        <p class="success" data-after hidden>Сеть появилась. Руководитель получил отчёт и все три фото.</p>
+        <p class="alert" data-before>Отчёт на телефоне. Отправим, когда появится сеть.</p>
+        <p class="success" data-after hidden>Руководитель получил отчёт и три фото.</p>
       </>}
       {slug === "business-automation" && <>
         <div class="sample-row"><span>Скачать файл</span><strong>Готово <Icon name="check" /></strong></div>
@@ -74,7 +74,7 @@ const [title, next, back] = examples[slug];
       {slug === "browser-extensions" && <>
         <div class="sample-row"><span>Заказ</span><b>№ 302</b></div>
         <div class="sample-row"><span>Товар</span><b>Стол «Риф»</b></div>
-        <p data-before>Расширение нашло номер заказа и название товара.</p>
+        <p data-before>Проверьте номер заказа и товар.</p>
         <p class="success" data-after hidden>Заказ № 302 уже был в CRM. Обновили только название товара.</p>
       </>}
     </div>

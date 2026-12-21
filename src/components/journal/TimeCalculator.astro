@@ -1,13 +1,13 @@
 ---
 const fields = [
-  ["times", "Раз в неделю", 20],
-  ["before", "Минут сейчас", 12],
-  ["after", "Минут после", 3],
+  ["times", "Файлов за неделю", 20],
+  ["before", "Минут на файл сейчас", 12],
+  ["after", "Минут на проверку", 3],
 ] as const;
 ---
 <div class="worksheet time-calc">
-  <h3>Посчитайте на своей задаче</h3>
-  <p>Укажите частоту и время на одно повторение.</p>
+  <h3>Сколько времени уходит на отчёты?</h3>
+  <p>В примере 20 файлов в неделю. Подставьте свои числа.</p>
   <div class="numbers">
     {fields.map(([id, label, value]) => <label>{label}
       <input {id} type="number" inputmode="numeric" min="0" step="1" value={value} required />
@@ -19,7 +19,7 @@ const fields = [
   </output>
   <button type="button">Вернуть пример</button>
 </div>
-<noscript><p>Чтобы повторить расчёт, вычтите время на проверку из времени на ручную работу и умножьте разницу на число повторений в неделю.</p></noscript>
+<noscript><p>Вычтите время проверки из времени на файл и умножьте разницу на число файлов за неделю.</p></noscript>
 <script>
   const calculator = document.querySelector<HTMLElement>(".time-calc")!;
   const fields = [...calculator.querySelectorAll("input")];
@@ -39,11 +39,11 @@ const fields = [
     if (!fields.every(field => field.validity.valid && Number.isSafeInteger(field.valueAsNumber))
       || !Number.isSafeInteger(times * Math.max(before, after))) {
       total.textContent = "Проверьте значения";
-      detail.textContent = "Используйте целые числа от нуля. Проверьте, нет ли лишних цифр.";
+      detail.textContent = "Введите целые числа от нуля.";
       return;
     }
     const change = times * (before - after);
-    total.textContent = change === 0 ? "Затраты времени не изменятся"
+    total.textContent = change === 0 ? "Времени уйдёт столько же"
       : (change > 0 ? "Освободится " : "Потребуется дополнительно ") + time(Math.abs(change)) + " в неделю";
     detail.textContent = "Сейчас " + time(times * before) + " · После автоматизации " + time(times * after);
   }
