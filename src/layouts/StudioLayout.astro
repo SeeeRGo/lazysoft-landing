@@ -7,6 +7,7 @@ import type { Service } from "../data/services";
 import type { Solution } from "../data/solutions";
 import type { Project } from "../data/projects";
 import { navLinks } from "../data/catalog";
+import { coastVariant, defaultLandscape, landscapeSwitchEnabled } from "../data/landscape";
 import { contactLinks } from "../data/contact";
 import "../styles/services.css";
 
@@ -38,36 +39,27 @@ const contact = isContact ? "#contact"
   : "/contact/";
 const links = navLinks.map(({href, label}) => [href, label]);
 const linksToSergey = contactLinks(project?.topic ?? solution?.topic ?? service?.title, (project ?? solution ?? service)?.slug);
-const preview = isProject || noindex ? ["/coast/pixel-sub.webp", "Черепаха Lazysoft исследует морское дно на подлодке"]
-  : isMap ? ["/harbor/pixel-pier-1440.webp", "Черепаха Lazysoft изучает карту на причале"]
-  : isAbout ? ["/coast/pixel-beacon.webp", "Маяк и подлодка на берегу у студии Lazysoft"]
-  : isArticles ? ["/coast/pixel-journal.webp", "Черепаха Lazysoft записывает в бортовой журнал заметки у иллюминатора"]
-  : isContact ? ["/coast/pixel-radio.webp", "Черепаха Lazysoft в наушниках у судовой рации"]
-  : ["/sail/pixel-boat-1440.webp", "Черепаха Lazysoft выбирает курс на маяк"];
+const preview = isProject || noindex ? [`/coast/${coastVariant}-sub.webp`, "Черепаха Lazysoft исследует морское дно на подлодке"]
+  : isMap ? [`/harbor/${defaultLandscape}-pier-1440.webp`, "Черепаха Lazysoft изучает карту на причале"]
+  : isAbout ? [`/coast/${coastVariant}-beacon.webp`, "Маяк и подлодка на берегу у студии Lazysoft"]
+  : isArticles ? [`/coast/${coastVariant}-journal.webp`, "Черепаха Lazysoft записывает в бортовой журнал заметки у иллюминатора"]
+  : isContact ? [`/coast/${coastVariant}-radio.webp`, "Черепаха Lazysoft в наушниках у судовой рации"]
+  : [`/sail/${defaultLandscape}-boat-1440.webp`, "Черепаха Lazysoft выбирает курс на маяк"];
 const darkHeader = path !== "/services/" && path !== "/solutions/";
 ---
 <Document {title} {description} {structuredData} {noindex} canonicalPath={path}
   pageType={project || isGuide ? "article" : "website"}
   image={preview[0]} imageAlt={preview[1]}>
-  <Fragment slot="head">
-    <script is:inline>
-      (() => {
-        let mode = "pixel";
-        try {
-          if (["hybrid", "real", "model"].includes(localStorage.getItem("lazysoft.landscape"))) mode = "hybrid";
-        } catch {}
-        document.documentElement.dataset.landscape = mode;
-      })();
-    </script>
-  </Fragment>
   <a class="skip" href="#content">Перейти к содержанию</a>
   <header id="top" class:list={["mast", { submerged: darkHeader }]}>
     <div class="wrap bar">
       <a href="/" class="wordmark" aria-label="Lazysoft, на главную">lazys<img src="/responsive/mark.webp" width="64" height="64" alt="o" />ft</a>
-      <div class="switch" role="group" aria-label="Стиль сайта">
-        <button type="button" data-mode="pixel" aria-pressed="true" aria-keyshortcuts="1">8 бит</button>
-        <button type="button" data-mode="hybrid" aria-pressed="false" aria-keyshortcuts="2">3D</button>
-      </div>
+      {landscapeSwitchEnabled && (
+        <div class="switch" role="group" aria-label="Стиль сайта">
+          <button type="button" data-mode="pixel" aria-pressed="true" aria-keyshortcuts="1">8 бит</button>
+          <button type="button" data-mode="hybrid" aria-pressed="false" aria-keyshortcuts="2">3D</button>
+        </div>
+      )}
       <nav class="full-nav" aria-label="Основная навигация">
         {links.map(([href, label]) => <a {href} aria-current={href === path ? "page" : path.startsWith(href) ? "location" : undefined}>{label}</a>)}
       </nav>

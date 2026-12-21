@@ -62,7 +62,7 @@
 }
 .demo-action.reverse svg { transform:rotate(180deg); }
 .demo-action:focus-visible { outline-offset:3px; }
-html:not([data-landscape]) :is(.demo-action,.slots) { display:none; }
+html:not([data-js]) :is(.demo-action,.slots) { display:none; }
 
 .split {
   display:grid; grid-template-columns:.87fr 1.13fr; gap:8%;

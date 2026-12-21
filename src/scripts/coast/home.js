@@ -62,11 +62,13 @@ function selectStyle(mode) {
     if (transition === changing) changing = null;
   });
 }
-choices.forEach((b) => (b.onclick = () => selectStyle(b.dataset.look)));
-addEventListener("keydown", (e) => {
-  if (!q("dialog[open]") && !e.ctrlKey && !e.metaKey && !e.altKey && /^[12]$/.test(e.key))
-    selectStyle(valid[+e.key - 1]);
-});
+if (choices.length) {
+  choices.forEach((b) => (b.onclick = () => selectStyle(b.dataset.look)));
+  addEventListener("keydown", (e) => {
+    if (!q("dialog[open]") && !e.ctrlKey && !e.metaKey && !e.altKey && /^[12]$/.test(e.key))
+      selectStyle(valid[+e.key - 1]);
+  });
+}
 const lut = new Uint8ClampedArray(256 * 3);
 function spectrum() {
   const colors = [

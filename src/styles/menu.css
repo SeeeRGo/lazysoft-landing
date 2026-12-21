@@ -28,9 +28,10 @@
   #beach header { z-index:4; }
   #beach .menu {
     --paper:#fffcf2; --radius:0px; --shadow:4px 4px var(--ink);
-    --switch-width:calc(clamp(12px,3.35vw,15px) * 8.7 + 22px);
+    --switch-width:0px;
     font-size:clamp(12px,3.35vw,15px); margin-right:var(--switch-width); border:0;
   }
+  .style-rail ~ .travel #beach .menu { --switch-width:calc(clamp(12px,3.35vw,15px) * 8.7 + 22px); }
   [data-look=hybrid] #beach .menu { --radius:2rem; --shadow:0 6px 20px #0b304426; }
   #beach .menu nav { right:calc(-1 * var(--switch-width)); }
   #beach .menu a { font-size:16px; }

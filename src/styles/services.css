@@ -33,7 +33,7 @@ a { color: inherit; text-decoration: none; }
 button, summary { cursor: pointer; }
 button { font: inherit; letter-spacing: inherit; color: inherit; border: 0; background: none; padding: 0; }
 :focus-visible { outline: 3px dashed currentColor; outline-offset: 5px; }
-[hidden], html:not([data-landscape]) :is(.switch,.filters) { display:none; }
+[hidden], html:not([data-js]) :is(.switch,.filters) { display:none; }
 .sr,.skip:not(:focus) {
   position: absolute; width: 1px; height: 1px; padding:0; border:0;
   clip-path: inset(50%); overflow: hidden; white-space: nowrap;
@@ -169,8 +169,9 @@ h3 { font-size: clamp(1.35rem, 1.9vw, 1.95rem); letter-spacing: -.038em; line-he
   content:""; position:absolute; inset:0; z-index:-1;
   background-position: left 30%; background-size:cover; background-repeat:no-repeat;
 }
-.anchorage.near::before, html:not([data-landscape]) .anchorage::before { background-image:url(/coast/pixel-beacon.webp); }
-[data-landscape=hybrid] .anchorage.near::before { background-image:url(/coast/real-beacon.webp); }
+.anchorage.near::before, html:not([data-js]) .anchorage::before { background-image:url(/coast/pixel-beacon.webp); }
+[data-landscape=hybrid] .anchorage.near::before,
+html[data-landscape=hybrid]:not([data-js]) .anchorage::before { background-image:url(/coast/real-beacon.webp); }
 .invitation { width:52%; margin-left:auto; }
 .invitation p {
   font-size:clamp(1.1rem,1.4vw,1.4rem); line-height:1.45; color:#f5fbff;
@@ -259,7 +260,7 @@ h3 { font-size: clamp(1.35rem, 1.9vw, 1.95rem); letter-spacing: -.038em; line-he
 @media (max-width: 535px) {
   .write { display:none; }
   .bar .switch { margin-left:auto; }
-  html:not([data-landscape]) .menu { margin-left:auto; }
+  .bar { justify-content:space-between; }
 }
 @media (max-width: 370px) {
   .bar { gap:9px; }

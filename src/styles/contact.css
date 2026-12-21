@@ -64,7 +64,7 @@
   color: var(--ink);
   background: var(--paper);
 }
-html:not([data-landscape]) .subject { display:none; }
+html:not([data-js]) .subject { display:none; }
 .radio-message #hint {
   color: #d3e2f5;
   margin: .88em 0 1.8em;

@@ -30,7 +30,7 @@
   pointer-events: none;
   mask-image: linear-gradient(90deg, transparent 4%, black 28%);
 }
-.night-scene.near, html:not([data-landscape]) .night-scene {
+.night-scene.near, html:not([data-js]) .night-scene {
   background: linear-gradient(var(--night), transparent 5%), var(--scene) center / cover no-repeat;
 }
 /* The lantern room is in the same position in both illustrations. */

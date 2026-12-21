@@ -38,12 +38,12 @@
 .branch b { letter-spacing:-.023em; display:block; line-height:1.35; }
 .branch p { font-size:.94em; line-height:1.38; color:#365550; margin-top:.22em; text-wrap:pretty; }
 .branch li:last-child b { color:#006451; }
-[data-landscape] .branch h3,
-[data-landscape] .scenario:has(button:first-child[aria-pressed=true]) #branch-1,
-html:not([data-landscape]) .scenario-choice { display:none; }
+[data-js] .branch h3,
+[data-js] .scenario:has(button:first-child[aria-pressed=true]) #branch-1,
+html:not([data-js]) .scenario-choice { display:none; }
 .branch h3 { margin:1em 0 .48em; }
 .options { padding-bottom:clamp(60px,6.6vw,106px); }
-[data-landscape] .options:not(.near) .tool { background-image:none; }
+[data-js] .options:not(.near) .tool { background-image:none; }
 .options h2 { margin-bottom:.68em; }
 @media (max-width:1079px) {
   .scenario { padding:1em 1.15em 1.35em; }

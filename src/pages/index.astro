@@ -1,5 +1,6 @@
 ---
 import Document from "../layouts/Document.astro";
+import { coastVariant, landscapeSwitchEnabled } from "../data/landscape";
 import Beach from "../components/coast/Beach.astro";
 import Cases from "../components/coast/Cases.astro";
 import Tasks from "../components/coast/Tasks.astro";
@@ -14,7 +15,7 @@ import "../styles/coast/index.css";
   coast
   title="Разработка сайтов и приложений на заказ, автоматизация бизнеса — Lazysoft"
   description="Сергей Мизин, основатель Lazysoft. Разрабатываю сайты и приложения на заказ, автоматизирую процессы и внедряю ИИ. Показываю рабочие версии и лично отвечаю за качество."
-  image="/coast/pixel-palm.webp"
+  image={`/coast/${coastVariant}-palm.webp`}
   structuredData={{
     "@context": "https://schema.org",
     "@type": "Person",
@@ -24,12 +25,14 @@ import "../styles/coast/index.css";
   }}
 >
   <main id="route">
-    <div class="style-rail">
-      <div id="stylebar" role="group" aria-label="Стиль сайта">
-        <button data-look="pixel" aria-pressed="true" aria-keyshortcuts="1">8 бит</button>
-        <button data-look="hybrid" aria-pressed="false" aria-keyshortcuts="2">3D</button>
+    {landscapeSwitchEnabled && (
+      <div class="style-rail">
+        <div id="stylebar" role="group" aria-label="Стиль сайта">
+          <button data-look="pixel" aria-pressed="true" aria-keyshortcuts="1">8 бит</button>
+          <button data-look="hybrid" aria-pressed="false" aria-keyshortcuts="2">3D</button>
+        </div>
       </div>
-    </div>
+    )}
     <Beach />
     <Cases />
     <Tasks />

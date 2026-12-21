@@ -68,7 +68,7 @@
   overflow: clip;
 }
 [data-landscape=hybrid] .studio-shore { --palm: url(/responsive/real-palm-1440.webp); }
-.studio-shore.near::before, html:not([data-landscape]) .studio-shore::before {
+.studio-shore.near::before, html:not([data-js]) .studio-shore::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -105,7 +105,7 @@
 }
 @media (max-width: 580px) {
   .studio-shore { padding-bottom: 82vw; }
-  .studio-shore.near::before, html:not([data-landscape]) .studio-shore::before { width: 148%; }
+  .studio-shore.near::before, html:not([data-js]) .studio-shore::before { width: 148%; }
   .shore-copy { font-size: 1.025rem; }
   .shore-copy .actions { font-size: clamp(.85rem, 3.65vw, 1rem); gap: 1.4em; }
   .shore-copy .btn { font-size: inherit; }

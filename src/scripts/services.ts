@@ -12,13 +12,15 @@ function selectMode(look: string) {
   choose(look);
   try { localStorage.setItem("lazysoft.landscape", look); } catch {}
 }
-choose(root.dataset.landscape || "pixel");
-for (const button of modes) button.onclick = () => selectMode(button.dataset.mode!);
-window.addEventListener("keydown", (e) => {
-  if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.defaultPrevented) return;
-  if (e.target instanceof HTMLElement && (e.target.isContentEditable || e.target.matches("input, select, textarea"))) return;
-  if (e.key === "1" || e.key === "2") selectMode(e.key === "1" ? "pixel" : "hybrid");
-});
+if (modes.length) {
+  choose(root.dataset.landscape || "pixel");
+  for (const button of modes) button.onclick = () => selectMode(button.dataset.mode!);
+  window.addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.defaultPrevented) return;
+    if (e.target instanceof HTMLElement && (e.target.isContentEditable || e.target.matches("input, select, textarea"))) return;
+    if (e.key === "1" || e.key === "2") selectMode(e.key === "1" ? "pixel" : "hybrid");
+  });
+}
 
 // Fetch the lower-page illustrations only when the visitor approaches them.
 const artwork = document.querySelectorAll(".anchorage, .options, .studio-shore, .next-guide, .night-scene");

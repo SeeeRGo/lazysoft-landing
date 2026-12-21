@@ -1,5 +1,6 @@
 ---
 import { beachSizes, beachSrcset } from "../data/beach";
+import { defaultLandscape, landscapeSwitchEnabled } from "../data/landscape";
 import CoastFonts from "../components/coast/CoastFonts.astro";
 
 export interface Props {
@@ -60,15 +61,27 @@ const jsonLd = [...baseStructuredData, ...extraStructuredData];
 ---
 
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-landscape={defaultLandscape}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    {coast && (
+    <script is:inline>document.documentElement.dataset.js = "";</script>
+    {landscapeSwitchEnabled && (
+      <script is:inline>
+        try {
+          if (["hybrid", "real", "model"].includes(localStorage.getItem("lazysoft.landscape"))) {
+            document.documentElement.dataset.landscape = "hybrid";
+          }
+        } catch {}
+      </script>
+    )}
+    {coast && !landscapeSwitchEnabled && (
+      <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+        imagesrcset={beachSrcset("real", "avif")} imagesizes={beachSizes} />
+    )}
+    {coast && landscapeSwitchEnabled && (
       <script is:inline define:vars={{ beachSizes, pixel: beachSrcset("pixel", "avif"), real: beachSrcset("real", "avif") }}>
-        let hybrid = false;
-        try { hybrid = ["hybrid", "real", "model"].includes(localStorage.getItem("lazysoft.landscape")); } catch {}
-        document.documentElement.dataset.landscape = hybrid ? "hybrid" : "pixel";
+        const hybrid = document.documentElement.dataset.landscape === "hybrid";
         const link = document.createElement("link");
         link.rel = "preload";
         link.as = "image";
@@ -106,7 +119,7 @@ const jsonLd = [...baseStructuredData, ...extraStructuredData];
     )}
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
   </head>
-  <body data-theme={coast ? "sea" : undefined} data-look={coast ? "pixel" : undefined}>
+  <body data-theme={coast ? "sea" : undefined} data-look={coast ? defaultLandscape : undefined}>
     <slot />
   </body>
 </html>

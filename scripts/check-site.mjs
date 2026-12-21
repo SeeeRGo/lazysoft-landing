@@ -2,6 +2,7 @@ import { strict as assert } from "node:assert";
 import { readFile, access, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
+import { defaultLandscape, landscapeSwitchEnabled } from "../src/data/landscape.ts";
 
 // Run against the static output inside the image. No external API or credentials needed.
 const load = (path) => readFile(join("dist", path), "utf8");
@@ -163,7 +164,21 @@ for (const mode of ["pixel", "real"]) {
     assert((await stat("dist" + url)).size < (width === 720 ? 65 : 115) * 1024, url);
   }
 }
+const checkLandscape = (page, path) => {
+  assert(page.includes('data-landscape="' + defaultLandscape + '"'), path);
+  assert.equal(page.includes('aria-label="Стиль сайта"'), landscapeSwitchEnabled, path);
+  if (!landscapeSwitchEnabled) {
+    assert.doesNotMatch(page, /aria-keyshortcuts="[12]"|id="stylebar"|data-mode="pixel"|>8 бит</, path);
+    assert.doesNotMatch(page, /<meta [^>]+content="[^"]*\/pixel-|localStorage\.getItem\("lazysoft\.landscape"\)/, path);
+    if (path === "/") {
+      assert.match(page, /<body [^>]*data-look="hybrid"/);
+      assert.match(page, /<link [^>]*imagesrcset="\/responsive\/real-palm-/);
+      assert.doesNotMatch(page, /pixel-palm-/);
+    }
+  }
+};
 const notFound = await load("404.html");
+checkLandscape(notFound, "404.html");
 assert.doesNotMatch(notFound, metrika, "404.html");
 checkFooter(notFound, "404.html");
 for (const path of pages) {
@@ -173,7 +188,7 @@ for (const path of pages) {
   for (const link of ["/services/", "/solutions/", "/projects/", "/about/", "/articles/"]) {
     assert(page.includes('href="' + link + '"'), path + " → " + link);
   }
-  assert(page.includes('aria-label="Стиль сайта"'), path);
+  checkLandscape(page, path);
   if (path !== "/contact/") {
     assert.match(page, /class="write(?: btn)?" href="\/contact\/(?:\?(?:project|service|solution)=[\w-]+)?"/, path);
   }
@@ -224,12 +239,14 @@ for (const kind of ["pixel", "real"]) {
   for (const [width, budget] of [[768, 48], [1088, 70], [1440, 100], [1672, 125]]) {
     const path = "/responsive/" + kind + "-palm-" + width + ".avif";
     const candidate = path + " " + width + "w";
-    assert(home.split(candidate).length >= 3, path + " preload and picture");
+    if (landscapeSwitchEnabled || kind === "real") {
+      assert(home.split(candidate).length >= 3, path + " preload and picture");
+    }
     assert((await stat(join("dist", path))).size < budget * 1024, path);
   }
   for (const width of [768, 1088, 1440]) {
     const path = "/responsive/" + kind + "-palm-" + width + ".webp";
-    assert(home.includes(path + " " + width + "w"), path);
+    if (landscapeSwitchEnabled || kind === "real") assert(home.includes(path + " " + width + "w"), path);
     assert((await stat(join("dist", path))).size < (width === 1440 ? 180 : 95) * 1024, path);
   }
 }

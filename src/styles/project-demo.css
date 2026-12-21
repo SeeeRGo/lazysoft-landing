@@ -39,7 +39,7 @@
   padding:.84em 1.08em; line-height:1.25; width:100%; text-align:left; gap:10px;
   border:2px solid var(--ink); border-radius:var(--radius); margin-top:1.16em;
 }
-html:not([data-landscape]) .trial-action { display:none; }
+html:not([data-js]) .trial-action { display:none; }
 .trial-action:hover { background:#76e9cd; }
 .trial-action:active { transform:translateY(2px); }
 .trial-action .coast-icon { font-size:1.3em; }

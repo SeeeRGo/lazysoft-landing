@@ -1,5 +1,6 @@
 ---
 import { beachSizes, beachSrcset } from "../../data/beach";
+import { landscapeSwitchEnabled } from "../../data/landscape";
 import Icon from "./Icon.astro";
 import MobileMenu from "../MobileMenu.astro";
 import { navLinks } from "../../data/catalog";
@@ -9,36 +10,47 @@ const links = navLinks.map(({href, label}) => [href, label]);
 <div class="travel">
   <section id="beach">
     <div class="sky" aria-hidden="true">
-      {(["pixel", "real"] as const).map((kind) => (
+      {landscapeSwitchEnabled ? (
+        <>
+          {(["pixel", "real"] as const).map((kind) => (
+            <picture>
+              <source type="image/avif" data-srcset={beachSrcset(kind, "avif")} sizes={beachSizes} />
+              <img
+                class={kind === "pixel" ? "pixelview" : "hybridview"}
+                data-src={`/coast/${kind}-palm.webp`}
+                data-srcset={beachSrcset(kind, "webp")}
+                sizes={beachSizes}
+                width="1672" height="941" fetchpriority="high" decoding="async" alt=""
+              />
+            </picture>
+          ))}
+          <script is:inline>
+            (() => {
+              const hybrid = document.documentElement.dataset.landscape === "hybrid";
+              document.body.dataset.look = hybrid ? "hybrid" : "pixel";
+              const hero = document.querySelector(hybrid ? ".sky .hybridview" : ".sky .pixelview");
+              const source = hero.previousElementSibling;
+              source.srcset = source.dataset.srcset;
+              hero.srcset = hero.dataset.srcset;
+              hero.src = hero.dataset.src;
+              hero.removeAttribute("data-src");
+            })();
+          </script>
+          <noscript>
+            <picture>
+              <source type="image/avif" srcset={beachSrcset("pixel", "avif")} sizes={beachSizes} />
+              <img class="pixelview" src="/coast/pixel-palm.webp" srcset={beachSrcset("pixel", "webp")} sizes={beachSizes} alt="" />
+            </picture>
+          </noscript>
+        </>
+      ) : (
         <picture>
-          <source type="image/avif" data-srcset={beachSrcset(kind, "avif")} sizes={beachSizes} />
-          <img
-            class={kind === "pixel" ? "pixelview" : "hybridview"}
-            data-src={`/coast/${kind}-palm.webp`}
-            data-srcset={beachSrcset(kind, "webp")}
-            sizes={beachSizes}
-            width="1672" height="941" fetchpriority="high" decoding="async" alt=""
-          />
+          <source type="image/avif" srcset={beachSrcset("real", "avif")} sizes={beachSizes} />
+          <img class="hybridview" src="/responsive/real-palm-1088.webp"
+            srcset={beachSrcset("real", "webp")} sizes={beachSizes}
+            width="1672" height="941" fetchpriority="high" decoding="async" alt="" />
         </picture>
-      ))}
-      <script is:inline>
-        (() => {
-          const hybrid = document.documentElement.dataset.landscape === "hybrid";
-          document.body.dataset.look = hybrid ? "hybrid" : "pixel";
-          const hero = document.querySelector(hybrid ? ".sky .hybridview" : ".sky .pixelview");
-          const source = hero.previousElementSibling;
-          source.srcset = source.dataset.srcset;
-          hero.srcset = hero.dataset.srcset;
-          hero.src = hero.dataset.src;
-          hero.removeAttribute("data-src");
-        })();
-      </script>
-      <noscript>
-        <picture>
-          <source type="image/avif" srcset={beachSrcset("pixel", "avif")} sizes={beachSizes} />
-          <img class="pixelview" src="/coast/pixel-palm.webp" srcset={beachSrcset("pixel", "webp")} sizes={beachSizes} alt="" />
-        </picture>
-      </noscript>
+      )}
     </div>
     <canvas id="ocean" aria-hidden="true"></canvas>
     <header>
