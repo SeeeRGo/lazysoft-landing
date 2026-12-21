@@ -1,0 +1,93 @@
+---
+import type { GetStaticPaths } from "astro";
+import StudioLayout from "../../layouts/StudioLayout.astro";
+import { solutions, solutionPath } from "../../data/solutions";
+import { getService, servicePath } from "../../data/services";
+import Scenarios from "../../components/solutions/Scenarios.astro";
+import Questions from "../../components/Questions.astro";
+import Tool from "../../components/services/Tool.astro";
+import Icon from "../../components/coast/Icon.astro";
+import "../../styles/direction.css";
+import "../../styles/islands.css";
+import "../../styles/scenario.css";
+
+export const getStaticPaths = (() => solutions.map(solution => ({
+  params: { slug: solution.slug }, props: { solution },
+}))) satisfies GetStaticPaths;
+
+const { solution } = Astro.props;
+const { task, sector, slug, situation, faq, cost, check, plan } = solution;
+const contact = "/contact/?solution=" + slug;
+const structuredData = [
+  {
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: [["Lazysoft", "/"], ["Решения", "/solutions/"], [sector, solutionPath(slug)]].map(
+      ([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: "https://lazysoft.ru" + path })
+    ),
+  },
+  {
+    "@context": "https://schema.org", "@type": "FAQPage",
+    mainEntity: faq.map(([name, text]) => ({
+      "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text },
+    })),
+  },
+];
+---
+<StudioLayout {solution} title={solution.seoTitle} description={solution.description} {structuredData}>
+  <section class="deep journey">
+    <div class="wrap">
+      <div class="introduction">
+        <a class="return" href="/solutions/"><Icon name="left" /> Все решения</a>
+        <h1>{task}</h1>
+        <p>{situation}</p>
+        <div class="actions">
+          <a class="btn" href={contact}>Обсудить задачу <Icon name="right" /></a>
+          <a class="text-link" href="#plan">С чего начнём <Icon name="right" /></a>
+        </div>
+      </div>
+      <Scenarios {solution} />
+    </div>
+  </section>
+  <section class="wrap split steps" id="plan">
+    <div>
+      <a class="author" href="/about/">Сергей Мизин</a>
+      <h2>{check[0]}</h2>
+      <p>{check[1]}</p>
+    </div>
+    <ol>
+      {plan.map(([heading, text], i) => (
+        <li>
+          <span aria-hidden="true">0{i + 1}</span>
+          <div><h3>{heading}</h3><p>{text}</p></div>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section class="decision">
+    <div class="wrap">
+      <h2>От чего зависят цена и сроки</h2>
+      <div>
+        <p>{cost}</p>
+        <a class="text-link" href={contact}>Узнать стоимость <Icon name="right" /></a>
+      </div>
+    </div>
+  </section>
+  <Questions items={faq} />
+  <section class="wrap options" id="services">
+    <h2>Подходящие услуги</h2>
+    <ul class="directory-list">
+      {solution.services.map(([id, summary]) => {
+        const service = getService(id);
+        return (
+          <li>
+            <a href={servicePath(id)}>
+              <Tool icon={service.icon} />
+              <div><h3>{service.title}</h3><p>{summary}</p></div>
+              <Icon name="diagonal" />
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+</StudioLayout>

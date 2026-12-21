@@ -1,0 +1,105 @@
+---
+import type { Service, ServiceId } from "../../data/services";
+import Icon from "../coast/Icon.astro";
+import Tool from "./Tool.astro";
+
+interface Props { service: Service }
+const { service: { slug, icon } } = Astro.props;
+const examples = {
+  websites: ["Запись на урок", "Записаться", "Выбрать другое время"],
+  "web-apps": ["Заказ № 204", "Вид менеджера", "Вид клиента"],
+  "mobile-app-development": ["Выезд мастера", "Вернуть связь", "Отключить сеть"],
+  "business-automation": ["Отчёт для 1С", "Повторить отправку", "Начать заново"],
+  "crm-automation": ["Звонки за сегодня", "Кому перезвонить?", "Все звонки"],
+  ai: ["Поиск по инструкции", "Показать источник", "Скрыть источник"],
+  mvp: ["Вызов мастера", "Подтвердить вызов", "Повторить пример"],
+  "browser-extensions": ["Заказ на площадке", "Перенести в CRM", "Повторить пример"],
+} satisfies Record<ServiceId, [string, string, string]>;
+const [title, next, back] = examples[slug];
+---
+<section id="example" class="demo" aria-label="Интерактивный пример">
+  <div class="demo-top"><span aria-hidden="true"></span>Пример работы</div>
+  <div class="demo-content">
+    <div class="demo-title"><h2>{title}</h2><Tool {icon} /></div>
+    <div class="sample" aria-live="polite" aria-atomic="true">
+      {slug === "websites" && <>
+        <p>Пробное занятие <b>·</b> 45 минут</p>
+        <div data-before>
+          <div class="slots" role="group" aria-label="Время занятия">
+            {["10:00", "14:00", "17:00"].map((time, i) => <button type="button" aria-pressed={i === 0}>{time}</button>)}
+          </div>
+          <p>Выберите время на завтра.</p>
+        </div>
+        <div data-after hidden>
+          <p class="success">Занятие начнётся завтра в <span data-time></span>.</p>
+          <p>Урок уже в календаре преподавателя.</p>
+        </div>
+      </>}
+      {slug === "web-apps" && <>
+        <div class="sample-row"><span>Статус</span><strong>В пути</strong></div>
+        <div class="sample-row"><span>Доставка</span><b>Сегодня до 18:00</b></div>
+        <p data-before>Так заказ видит клиент.</p>
+        <p class="success" data-after hidden>Только для менеджера. Уточнить у клиента номер подъезда.</p>
+      </>}
+      {slug === "mobile-app-development" && <>
+        <div class="sample-row"><b>Объект № 17</b><span data-before>Нет сети</span><strong data-after hidden>В сети</strong></div>
+        <div class="sample-row"><span>Отчёт о выезде</span><b>3 фото</b></div>
+        <p class="alert" data-before>Отчёт на телефоне. Отправим, когда появится сеть.</p>
+        <p class="success" data-after hidden>Руководитель получил отчёт и три фото.</p>
+      </>}
+      {slug === "business-automation" && <>
+        <div class="sample-row"><span>Скачать файл</span><strong>Готово <Icon name="check" /></strong></div>
+        <div class="sample-row"><span>Сверить суммы</span><strong>Готово <Icon name="check" /></strong></div>
+        <div class="sample-row"><span>Передать в 1С</span><b class="alert" data-before>Сбой связи</b><strong data-after hidden>Готово <Icon name="check" /></strong></div>
+        <p data-before>Связь вернулась. Файл уже проверен.</p>
+        <p class="success" data-after hidden>1С приняла отчёт. Повторили только отправку.</p>
+      </>}
+      {slug === "crm-automation" && <>
+        <div class="sample-row" data-before><span>09:15 · Анна</span><b class="alert">Пропущен</b></div>
+        <div class="sample-row" data-before><span>09:42 · Анна</span><strong>Дозвонились</strong></div>
+        <div class="sample-row"><span>11:20 · Илья</span><b class="alert">Пропущен</b></div>
+        <p class="success" data-after hidden>Анне уже перезвонили. Остался Илья.</p>
+      </>}
+      {slug === "ai" && <>
+        <p class="bubble">Сегодня пятница. Только что пришла СМС. Завтра забрать можно?</p>
+        <p>В субботу мы закрыты. Заберите заказ в понедельник до 18:00.</p>
+        <p class="source" data-after hidden><b>Правила выдачи заказов</b> Храним заказ до 18:00 следующего рабочего дня после уведомления. Работаем с понедельника по пятницу.</p>
+      </>}
+      {slug === "mvp" && <>
+        <div class="sample-row"><span>Услуга</span><b>Ремонт крана</b></div>
+        <div class="sample-row"><span>Выезд</span><b>Завтра, 12:00</b></div>
+        <p data-before>Время выбрано. Осталось подтвердить вызов.</p>
+        <p class="success" data-after hidden>Заказ принят. Диспетчер назначит мастера вручную.</p>
+      </>}
+      {slug === "browser-extensions" && <>
+        <div class="sample-row"><span>Заказ</span><b>№ 302</b></div>
+        <div class="sample-row"><span>Товар</span><b>Стол «Риф»</b></div>
+        <p data-before>Проверьте номер заказа и товар.</p>
+        <p class="success" data-after hidden>Заказ № 302 уже был в CRM. Обновили только название товара.</p>
+      </>}
+    </div>
+    <button class="demo-action" type="button" data-next={next} data-back={back}>
+      <span>{next}</span><Icon name="right" />
+    </button>
+  </div>
+</section>
+<script>
+  const demo = document.querySelector<HTMLElement>(".demo")!;
+  const action = demo.querySelector<HTMLButtonElement>(".demo-action")!;
+  const slots = demo.querySelectorAll<HTMLButtonElement>(".slots button");
+  for (const slot of slots) slot.onclick = () => {
+    for (const option of slots) option.setAttribute("aria-pressed", String(option === slot));
+  };
+
+  let complete = false;
+  action.onclick = () => {
+    complete = !complete;
+    const time = demo.querySelector("[data-time]");
+    if (time) time.textContent = demo.querySelector(".slots [aria-pressed=true]")!.textContent;
+    for (const row of demo.querySelectorAll<HTMLElement>("[data-before],[data-after]")) {
+      row.hidden = row.hasAttribute("data-before") === complete;
+    }
+    action.querySelector("span")!.textContent = complete ? action.dataset.back! : action.dataset.next!;
+    action.classList.toggle("reverse", complete);
+  };
+</script>

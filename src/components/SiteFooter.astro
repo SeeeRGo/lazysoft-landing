@@ -1,19 +1,44 @@
 ---
+import Icon from "./coast/Icon.astro";
 import { navLinks } from "../data/catalog";
+import { email, telegram } from "../data/contact";
+import "../styles/footer.css";
+
+interface Props {
+  contact?: string;
+}
+
+const { contact = "/contact/" } = Astro.props;
+const home = Astro.url.pathname === "/";
+const top = home ? "#beach" : "#top";
 ---
 
-<footer class="footer">
-  <div class="footer-inner">
-    <a class="footer-brand" href="/">
-      <img src="/responsive/logo.webp" alt="Логотип Lazysoft с черепахой" width="56" height="56" />
-      <p>lazy<em>soft</em><br /><small>Пусть работает софт. А вы — чуть меньше.</small></p>
-    </a>
-    <nav class="footer-nav" aria-label="Навигация в подвале">
-      {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
-      <a href="/contact/">Контакт</a>
-    </nav>
+<footer class="night-footer" id="footer">
+  <div class="night-shore">
+    <div class="night-copy">
+      <p class="night-motto">Всё работает.<br />Можно расслабиться.</p>
+      <nav class="night-links" aria-label="Разделы и контакты">
+        {navLinks.map(({ href, label }) => <a {href}>{label}</a>)}
+        <a href={contact}>Контакты</a>
+        <a href={email}>{email.slice("mailto:".length)}</a>
+        <a href={telegram} target="_blank" rel="noopener noreferrer">Telegram <Icon name="diagonal" /></a>
+        <span class="night-profiles">
+          <a href="https://github.com/SeeeRGo/" target="_blank" rel="noopener noreferrer">GitHub <Icon name="diagonal" /></a>
+          <a href="https://habr.com/ru/users/SeeeRgo/articles/" target="_blank" rel="noopener noreferrer">Хабр <Icon name="diagonal" /></a>
+        </span>
+      </nav>
+    </div>
+    <div class="night-scene" aria-hidden="true"></div>
   </div>
-  <p class="footer-fine">
-    © <span id="year"></span> Lazysoft · Меньше повторений. Больше времени на своё.
-  </p>
+  <div class="night-base">
+    <div class="night-signature">
+      <a class="night-logo" href={home ? top : "/"} aria-label="Lazysoft, на главную">lazys<img src="/responsive/mark.webp" width="64" height="64" alt="o" />ft</a>
+      <p class="night-owner">
+        <span>ИП Мизин Сергей Юрьевич</span>
+        <span>ИНН 632402954574</span>
+        <span>ОГРНИП 325632700169845</span>
+      </p>
+      <a class="night-back" href={top}>{home ? "На пляж" : "Наверх"} <Icon name="chevron" /></a>
+    </div>
+  </div>
 </footer>

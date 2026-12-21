@@ -1,0 +1,60 @@
+---
+import Icon from "../coast/Icon.astro";
+---
+<section class="trial job-trial" aria-label="Пример задания Script Factory">
+  <div class="trial-cap"><i aria-hidden="true"></i>Учебный пример</div>
+  <div class="trial-body">
+    <div class="file-result">
+      <svg viewBox="0 0 56 60" width="56" height="60" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+          <path fill="#ffc65b" d="M7 6h28l13 13v38H7z"/>
+          <path fill="#fffdf3" d="M3 2h28l13 13v38H3z"/>
+          <path fill="#83e9cc" d="M31 2v13h13M10 22h27v22H10z"/>
+          <path d="M10 29h27M10 36h27M20 22v22"/>
+          <circle fill="#ff826d" cx="43" cy="45" r="11"/>
+          <path d="m38 45 4 4 6-8" fill="none"/>
+        </g>
+      </svg>
+      <div><h2>Задание № 42</h2><p>Отчёт сохранён и проверен</p></div>
+    </div>
+    <dl class="job-stats" aria-label="Состояние задания">
+      <div><dt>Заданий</dt><dd>1</dd></div>
+      <div><dt>Скачиваний</dt><dd>1</dd></div>
+      <div><dt>Попыток отправки</dt><dd data-attempts>1</dd></div>
+    </dl>
+    <div aria-live="polite" aria-atomic="true" class="job-status">
+      <h3 data-status>1С не отвечает</h3>
+      <p data-result>Сообщение о готовности отчёта не дошло.</p>
+    </div>
+    <button class="trial-action" type="button">
+      <span>Восстановить связь</span> <Icon name="right" />
+    </button>
+    <noscript>Сервис повторит только отправку сообщения.</noscript>
+  </div>
+</section>
+<script>
+  const trial = document.querySelector<HTMLElement>(".job-trial");
+  if (trial) {
+    const status = trial.querySelector<HTMLElement>("[data-status]")!;
+    const result = trial.querySelector<HTMLElement>("[data-result]")!;
+    const attempts = trial.querySelector<HTMLElement>("[data-attempts]")!;
+    const action = trial.querySelector<HTMLButtonElement>("button")!;
+    const label = action.querySelector("span")!;
+    const steps = [
+      [status.innerText, result.innerText, label.textContent!, "1"],
+      ["Доставлено в 1С", "Сервис повторил только отправку сообщения. Файл скачался один раз.", "Повторить команду из 1С", "2"],
+      ["Это то же задание", "Номер и параметры совпали. Сервис вернул задание № 42.", "Изменить приоритет", "2"],
+      ["Конфликт параметров", "Номер прежний, а приоритет изменился с 12 на 13. Сервис отклонил команду.", "Начать заново", "2"],
+    ];
+    let current = 0;
+    action.addEventListener("click", () => {
+      current = (current + 1) % steps.length;
+      const [heading, text, next, count] = steps[current];
+      trial.dataset.step = String(current);
+      status.textContent = heading;
+      result.textContent = text;
+      label.textContent = next;
+      attempts.textContent = count;
+    });
+  }
+</script>

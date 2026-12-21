@@ -1,81 +1,75 @@
 ---
-import SiteLayout from "../../layouts/SiteLayout.astro";
-import Breadcrumbs from "../../components/Breadcrumbs.astro";
-import ContactBand from "../../components/ContactBand.astro";
-import { services } from "../../data/catalog";
+import StudioLayout from "../../layouts/StudioLayout.astro";
+import Icon from "../../components/coast/Icon.astro";
+import Tool from "../../components/services/Tool.astro";
+import { services, servicePath } from "../../data/services";
 
-const title = "Услуги разработки веб-приложений и автоматизации — Lazysoft";
-const description =
-  "Разработка веб-приложений, внутренних систем, браузерных расширений и MVP. Автоматизация повторяющихся бизнес-процессов.";
+const structuredData = [{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Услуги Lazysoft",
+  itemListElement: services.map(({slug, title}, index) => ({
+    "@type": "ListItem", position: index + 1, name: title, url: `https://lazysoft.ru${servicePath(slug)}`,
+  })),
+}];
 ---
-
-<SiteLayout title={title} description={description} canonicalPath="/services/" mainClass="services-catalog">
-  <section class="page-hero page-hero-catalog">
-    <div>
-      <Breadcrumbs items={[{ label: "Услуги" }]} />
-      <p class="eyebrow"><span class="dot"></span> Заказная разработка Lazysoft</p>
-      <h1><span>Разработка, которая</span><em>убирает рутину.</em></h1>
-      <p class="page-hero-lede">
-        Проектируем и создаём веб-приложения для конкретных рабочих процессов:
-        от узкого браузерного инструмента до внутренней системы или первого релиза продукта.
-      </p>
+<StudioLayout title="Услуги разработки на заказ и автоматизации бизнеса — Lazysoft"
+  description="Разработка сайтов, веб-сервисов и мобильных приложений, запуск MVP, автоматизация, доработка CRM и внедрение ИИ. Обсудите проект напрямую с Сергеем Мизиным."
+  invitation="Что хотите запустить? А что устали делать вручную?"
+  {structuredData}>
+  <section class="harbour">
+    <div class="boat" aria-hidden="true"></div>
+    <div class="wrap">
+      <h1>Что будем<br /> разрабатывать?</h1>
+      <p>«Каждое утро полчаса переношу цифры из писем в таблицу». Мне этого хватит, чтобы начать разговор.</p>
+      <div class="actions">
+        <a class="btn" href="/contact/">Обсудить задачу <Icon name="right" /></a>
+        <a class="text-link" href="#services">Выбрать услугу <Icon name="right" /></a>
+      </div>
     </div>
-    <aside class="page-hero-note">
-      <span>Принцип</span>
-      <strong>Сначала — задача и пользовательский сценарий. Затем — подходящий объём технологии.</strong>
-      <p>Не автоматизируем всё подряд и не прячем сложность за количеством экранов.</p>
-    </aside>
   </section>
-
-  <section class="section offer-spotlight">
-    <a href="/crm-automation/">
-      <div><span>Доработка CRM</span><h2>CRM подходит на 90%? Добавим недостающее</h2></div>
-      <p>Приложение, отчёт, рабочий экран или интеграция для Битрикс24 и других систем. Если нужно — отдельная мини-CRM.</p>
-      <strong>Оценить доработку →</strong>
-    </a>
-  </section>
-
-  <section class="section catalog-section" aria-labelledby="services-heading">
-    <div class="section-head">
-      <p class="kicker">Чем можем помочь</p>
-      <h2 id="services-heading">Четыре формата работы</h2>
-      <p class="lede">Выберите ближайший вариант. Границы конкретного проекта определим после знакомства с процессом.</p>
+  <section class="wrap directory" id="services" aria-labelledby="dir-title">
+    <div class="dir-head">
+      <h2 id="dir-title">Услуги</h2>
+      <div class="filters" role="group" aria-label="Цель проекта">
+        <button type="button" data-goal="all" aria-pressed="true">Все</button>
+        <button type="button" data-goal="launch" aria-pressed="false">Запустить продукт</button>
+        <button type="button" data-goal="simplify" aria-pressed="false">Упростить работу</button>
+      </div>
     </div>
-    <div class="catalog-grid service-catalog-grid">
-      {services.map((service, index) => (
-        <a class="catalog-card reveal-up" href={`/services/${service.slug}/`} style={`--i:${index}`}>
-          <span class="catalog-no">{String(index + 1).padStart(2, "0")}</span>
-          <p class="catalog-eyebrow">{service.eyebrow}</p>
-          <h2>{service.title}</h2>
-          <p>{service.description}</p>
-          <strong>{service.outcome}</strong>
-          <span class="catalog-link">Подробнее →</span>
-        </a>
+    <ul class="directory-list">
+      {services.map(service => (
+        <li data-group={service.group}>
+          <a href={servicePath(service.slug)}>
+            <Tool icon={service.icon} />
+            <div><h3>{service.title}</h3><p>{service.summary}</p></div>
+            <Icon name="diagonal" />
+          </a>
+        </li>
       ))}
+    </ul>
+    <span class="sr" role="status" id="service-count"></span>
+  </section>
+  <section class="decision">
+    <div class="wrap">
+      <h2>А если у меня пока только идея?</h2>
+      <div>
+        <p>Хотите сделать приложение для проката сапбордов? Я бы сначала проверил, забронируют ли доску и придут ли за ней на причал. Для этого может хватить одной страницы.</p>
+        <p>Вместе решим, что войдёт в первую версию. До начала работы назову цену и срок.</p>
+        <p>Дам вам доступ. Вы попробуете всё сами, а я быстро внесу правки. За качество отвечаю лично.</p>
+        <a class="text-link" href="/projects/">Смотреть кейсы <Icon name="right" /></a>
+      </div>
     </div>
   </section>
-
-  <section class="section process-section" aria-labelledby="process-heading">
-    <div class="section-head">
-      <p class="kicker">Без лишнего ритуала</p>
-      <h2 id="process-heading">Как начинается работа</h2>
-    </div>
-    <ol class="process-grid">
-      <li><span>01</span><h3>Контекст</h3><p>Вы описываете процесс, пользователей и результат, которого сейчас не хватает.</p></li>
-      <li><span>02</span><h3>Границы</h3><p>Отделяем обязательный сценарий от функций, которые можно спокойно отложить.</p></li>
-      <li><span>03</span><h3>План</h3><p>Фиксируем этапы, интеграции, риски и способ проверить готовый результат.</p></li>
-      <li><span>04</span><h3>Первый релиз</h3><p>Создаём законченную версию, публикуем и собираем обратную связь.</p></li>
-    </ol>
-  </section>
-
-  <ContactBand title="Есть процесс, который давно просится в приложение?" />
-</SiteLayout>
-
-<style>
-  /* The display and monospace webfonts only cover Latin. Use a single
-     system face per style for the catalogue's mixed Cyrillic and Latin. */
-  :global(.services-catalog) {
-    --font-display: serif;
-    --font-mono: monospace;
-  }
-</style>
+</StudioLayout>
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>("[data-goal]");
+  const items = document.querySelectorAll<HTMLElement>("[data-group]");
+  for (const button of filters) button.onclick = () => {
+    const goal = button.dataset.goal;
+    for (const item of items) item.hidden = goal !== "all" && item.dataset.group !== goal;
+    for (const option of filters) option.setAttribute("aria-pressed", String(button === option));
+    document.querySelector("#service-count")!.textContent =
+      "Показано услуг — " + Array.from(items).filter(item => !item.hidden).length;
+  };
+</script>

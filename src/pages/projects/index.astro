@@ -1,0 +1,41 @@
+---
+import StudioLayout from "../../layouts/StudioLayout.astro";
+import Icon from "../../components/coast/Icon.astro";
+import Tool from "../../components/services/Tool.astro";
+import { projects, projectPath } from "../../data/projects";
+import { services } from "../../data/services";
+import "../../styles/projects.css";
+
+const structuredData = [{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Кейсы Lazysoft",
+  itemListElement: projects.map(({slug, title}, index) => ({
+    "@type": "ListItem", position: index + 1, name: title,
+    url: "https://lazysoft.ru" + projectPath(slug),
+  })),
+}];
+---
+<StudioLayout title="Кейсы Lazysoft — автоматизация из 1С и ИИ-консультант по 152-ФЗ"
+  description="Два проекта Сергея Мизина. Как Script Factory обрабатывает повторные команды из 1С и как проверить ответ ИИ по источнику."
+  invitation="Что вам до сих пор приходится проверять вручную?"
+  {structuredData}>
+  <section class="logbook" aria-labelledby="book-title">
+    <div class="dive-art" aria-hidden="true"></div>
+    <div class="wrap">
+      <h1 id="book-title">Кейсы</h1>
+      <p class="book-lead">Два проекта на заказ. Оба я разработал целиком.</p>
+      <ul class="book-list">
+        {projects.map(({slug, title, summary, service}) => (
+          <li>
+            <a href={projectPath(slug)}>
+              <Tool icon={services.find(item => item.slug === service)!.icon} />
+              <div><h2>{title}</h2><p>{summary}</p></div>
+              <Icon name="right" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</StudioLayout>

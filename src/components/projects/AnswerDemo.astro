@@ -1,0 +1,64 @@
+---
+import Icon from "../coast/Icon.astro";
+import Tool from "../services/Tool.astro";
+
+const examples = [
+  {
+    question: "Что такое персональные данные?",
+    answer: "Это любые сведения о человеке, которого можно определить прямо или косвенно.",
+    heading: "«Прямо или косвенно»",
+    note: "Останется ли эта оговорка в ответе?",
+  },
+  {
+    question: "Какие данные считают персональными?",
+    answer: "Это сведения о человеке, которого можно определить прямо.",
+    heading: "Пропало «или косвенно»",
+    note: "Для примера я убрал из ответа два слова.",
+  },
+];
+---
+<section class="trial answer-trial" aria-label="Пример ответа и проверки ИИ-консультанта">
+  <div class="trial-cap"><i aria-hidden="true"></i>Учебный пример</div>
+  <div class="trial-body">
+    <div class="answer-variants" aria-live="polite" aria-atomic="true">
+      {examples.map(({question, answer}, i) => (
+        <div class="conversation" aria-hidden={i !== 0}>
+          <p class="user-question">{question}</p>
+          <div class="bot-answer">
+            <Tool icon={5} />
+            <p>{i === 1 && <strong>Неполный ответ. </strong>}{answer}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+    <details class="evidence">
+      <summary>Сверить с текстом закона <Icon name="chevron" /></summary>
+      <p>«…любая информация, относящаяся к <strong>прямо или косвенно</strong> определенному или определяемому физическому лицу…»</p>
+      <a href="https://www.consultant.ru/document/cons_doc_LAW_61801/4f41fe599ce341751e4e34dc50a4b676674c1416/" target="_blank" rel="noopener noreferrer">Пункт 1 статьи 3 закона № 152-ФЗ <Icon name="diagonal" /></a>
+    </details>
+    <div class="answer-variants" aria-live="polite" aria-atomic="true">
+      {examples.map(({heading, note}, i) => (
+        <p class="reference" aria-hidden={i !== 0}><strong>{heading}</strong>{note}</p>
+      ))}
+    </div>
+    <button class="trial-action" type="button"><span>Спросить другими словами</span> <Icon name="right" /></button>
+  </div>
+</section>
+<script>
+  const example = document.querySelector<HTMLElement>(".answer-trial");
+  if (example) {
+    const button = example.querySelector<HTMLButtonElement>("button")!;
+    const label = button.querySelector("span")!;
+    const original = label.textContent;
+    const groups = example.querySelectorAll(".answer-variants");
+    let second = false;
+    button.addEventListener("click", () => {
+      second = !second;
+      groups.forEach(group => {
+        group.children[0].setAttribute("aria-hidden", String(second));
+        group.children[1].setAttribute("aria-hidden", String(!second));
+      });
+      label.textContent = second ? "Вернуть первый вопрос" : original;
+    });
+  }
+</script>

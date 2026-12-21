@@ -1,0 +1,5 @@
+---
+interface Props { icon: number }
+const {icon} = Astro.props;
+---
+<span class="tool" aria-hidden="true" style={`background-position:${(icon % 4) * 100 / 3}% ${icon < 4 ? 0 : 100}%`}></span>

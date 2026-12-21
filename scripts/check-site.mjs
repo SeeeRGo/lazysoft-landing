@@ -6,37 +6,202 @@ import { join } from "node:path";
 const load = (path) => readFile(join("dist", path), "utf8");
 const sitemap = await load("sitemap.xml");
 const base = "https://lazysoft.ru";
+const robots = await load("robots.txt");
+assert.match(robots, /^User-agent: \*\s+Allow: \/\s*$/m);
+assert(robots.includes("Sitemap: " + base + "/sitemap.xml"));
 const pages = new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => {
   assert.equal(new URL(url).origin, base);
   return new URL(url).pathname;
 }));
-for (const path of ["/", "/articles/", "/about/", "/contact/", "/services/", "/apps/script-factory/"]) {
+for (const path of ["/", "/articles/", "/about/", "/contact/", "/services/", "/projects/"]) {
   assert(pages.has(path), path);
 }
 assert(!pages.has("/apps/"));
+assert(!pages.has("/apps/script-factory/"));
+const directions = [
+  "/services/websites/", "/services/web-apps/", "/mobile-app-development/",
+  "/services/business-automation/", "/crm-automation/", "/services/ai/",
+  "/services/mvp/", "/services/browser-extensions/",
+];
+const directory = await load("services/index.html");
+const solutions = ["ecommerce", "construction", "logistics", "small-business", "startups", "experts"];
+const map = await load("solutions/index.html");
+const contact = await load("contact/index.html");
+for (const mode of ["pixel", "real"]) {
+  const image = "/responsive/" + mode + "-radio-960.webp";
+  assert(contact.includes(image) && contact.includes("/coast/" + mode + "-radio.webp"), mode);
+  assert((await stat("dist" + image)).size < 80 * 1024, image);
+}
+assert.match(contact, /id="chat"[^>]+href="https:\/\/t\.me\/SeeeRGo88"/);
+assert.match(contact, /id="email"[^>]+href="mailto:hello@lazysoft\.ru"/);
+assert(contact.includes('id="topic"') && contact.includes('aria-describedby="hint"'));
+const topics = [...contact.matchAll(/<option value="((?:project|service|solution)=[^"]+)" data-prompt="[^"]+">/g)]
+  .map(match => match[1]);
+assert.equal(new Set(topics).size, topics.length);
+const journal = await load("articles/index.html");
+for (const mode of ["pixel", "real"]) {
+  for (const width of [720, 960]) {
+    const url = "/responsive/" + mode + "-journal-" + width + ".webp";
+    assert((await stat("dist" + url)).size < (width === 720 ? 55 : 80) * 1024, url);
+  }
+}
+const jsonLd = html => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+const person = jsonLd(contact).find(item => item["@type"] === "ContactPage")?.mainEntity;
+assert.equal(person?.name, "Сергей Мизин");
+assert.equal(person?.email, "hello@lazysoft.ru");
+const collection = jsonLd(journal).find(item => item["@type"] === "CollectionPage");
+const guides = collection.mainEntity.itemListElement.map(item => new URL(item.url).pathname);
+assert.deepEqual(new Set(guides), new Set([...pages].filter(path => /^\/articles\/.+\/$/.test(path))));
+const archive = jsonLd(journal).find(item => item["@type"] === "ItemList");
+const publications = new Set(archive.itemListElement.map(item => item.url));
+assert(publications.size >= 6);
+for (const url of publications) {
+  assert.match(url, /^https:\/\/habr\.com\/ru\/articles\/\d+\/$/);
+  assert(journal.includes('href="' + url + '"'), url);
+}
+for (const [slug, service, example] of [
+  ["first-automation", "business-automation", "time-calc"],
+  ["first-version", "mvp", "scope"],
+  ["ai-checks", "ai", "answer-check"],
+]) {
+  const path = "/articles/" + slug + "/";
+  const article = await load(path + "index.html");
+  assert(guides.includes(path) && journal.includes('href="' + path + '"'), path);
+  assert(article.includes('class="worksheet ' + example + '"'), path);
+  assert(article.includes('property="og:type" content="article"'), path);
+  const data = jsonLd(article).find(item => item["@type"] === "Article");
+  assert.equal(data.url, base + path);
+  assert.equal(data.author.name, "Сергей Мизин");
+  const direction = "/services/" + service + "/";
+  assert((await load(direction + "index.html")).includes('href="' + path + '"'), direction);
+  assert(article.includes('href="' + direction + '"'), path);
+  assert(article.includes('href="/contact/?service=' + service + '"'), path);
+  for (const [, id] of article.matchAll(/href="#([^"]+)"/g)) {
+    assert(article.includes('id="' + id + '"'), path + "#" + id);
+  }
+}
+const about = await load("about/index.html");
+for (const part of ["work", "contact"]) {
+  assert(about.includes('href="#' + part + '"') && about.includes('id="' + part + '"'), "/about/#" + part);
+}
+for (const revision of ["initial-report", "revised-report"]) {
+  assert(about.includes('id="' + revision + '"') && about.includes('for="' + revision + '"'), revision);
+}
+const aboutData = jsonLd(about);
+assert.equal(aboutData.find(value => value["@type"] === "AboutPage")?.mainEntity?.name, "Сергей Мизин");
+const projectIndex = await load("projects/index.html");
+for (const mode of ["pixel", "real"]) {
+  for (const width of [512, 896]) {
+    const url = "/responsive/" + mode + "-sub-" + width + ".webp";
+    assert(projectIndex.includes(url), url);
+    assert((await stat("dist" + url)).size < (width === 512 ? 55 : 115) * 1024, url);
+  }
+}
+const cases = [["script-factory", "business-automation"], ["ai-consultant", "ai"]];
+assert.deepEqual(new Set(topics), new Set([
+  ...cases.map(([slug]) => "project=" + slug),
+  ...solutions.map(slug => "solution=" + slug),
+  ...directions.map(path => "service=" + path.split("/").at(-2)),
+]));
+for (const [slug, service] of cases) {
+  const path = "/projects/" + slug + "/";
+  const page = await load(path + "index.html");
+  assert(pages.has(path), path);
+  for (const html of [projectIndex, about, await load("index.html"), await load("services/" + service + "/index.html")]) {
+    assert(html.includes('href="' + path + '"'), path);
+  }
+  assert.equal(page.match(/<h1\b/g)?.length, 1, path);
+  assert(page.includes('href="/contact/?project=' + slug + '"'), path);
+  assert(page.includes('href="/services/' + service + '/"'), path);
+  assert(contact.includes('value="project=' + slug + '"'), path);
+  assert(!page.includes(".containers.yandexcloud.net"), path);
+}
+assert(pages.has("/solutions/"));
+assert(directory.includes('href="/solutions/"'));
+for (const slug of solutions) {
+  const path = "/solutions/" + slug + "/";
+  const page = await load(path + "index.html");
+  assert(pages.has(path) && map.includes('href="' + path + '"'), path);
+  assert(page.includes('href="/contact/?solution=' + slug + '"'), path);
+  assert(contact.includes('value="solution=' + slug + '"'), slug);
+  assert.equal(page.match(/<h1\b/g)?.length, 1, path);
+  assert(page.includes('id="branch-0"') && page.includes('id="branch-1"'), path);
+  const related = directions.filter(url => page.includes('href="' + url + '"'));
+  assert(related.length > 0, path);
+  for (const url of related) {
+    const service = await load(url + "index.html");
+    assert(service.includes('href="' + path + '"'), url + " → " + path);
+  }
+}
+for (const path of directions) {
+  assert(pages.has(path), path);
+  assert(directory.includes('href="' + path + '"'), path);
+}
 for (const path of ["/request/", "/request-admin/", "/sayt-po-idee/", "/mvp-za-3-dnya/"]) {
   assert(!pages.has(path));
   await assert.rejects(access(join("dist", path, "index.html")), {code:"ENOENT"});
 }
 const metrika = /mc\.yandex\.(?:ru|com)|__YANDEX_METRIKA_ID__|metrika\/tag\.js/i;
-assert.doesNotMatch(await load("404.html"), metrika, "404.html");
+const checkFooter = (page, path) => {
+  const footer = page.match(/<footer class="night-footer"[^>]*>([\s\S]*?)<\/footer>/)?.[1];
+  assert(footer?.includes('class="night-scene"'), path);
+  for (const target of ["/services/", "/solutions/", "/projects/", "/about/", "/articles/",
+    "https://github.com/SeeeRGo/", "https://habr.com/ru/users/SeeeRgo/articles/",
+    "mailto:hello@lazysoft.ru", "https://t.me/SeeeRGo88", path === "/" ? "#beach" : "#top"]) {
+    assert(footer.includes('href="' + target + '"'), path + " footer → " + target);
+  }
+  const contactTarget = page.match(/class="write(?: btn)?" href="([^"]+)"/)?.[1];
+  assert(contactTarget && footer.includes('href="' + contactTarget + '">Контакты</a>'), path + " contact");
+  assert.match(footer, /ИП Мизин Сергей Юрьевич.*ИНН \d{12}.*ОГРНИП \d{15}/s, path);
+  assert(!footer.includes('href="/apps/'), path);
+};
+for (const mode of ["pixel", "real"]) {
+  for (const width of [720, 1088]) {
+    const url = "/responsive/" + mode + "-hammock-" + width + ".webp";
+    assert(contact.includes(url), url);
+    assert((await stat("dist" + url)).size < (width === 720 ? 65 : 115) * 1024, url);
+  }
+}
+const notFound = await load("404.html");
+assert.doesNotMatch(notFound, metrika, "404.html");
+checkFooter(notFound, "404.html");
 for (const path of pages) {
   const page = await load(path + "index.html");
+  checkFooter(page, path);
   assert.doesNotMatch(page, metrika, path);
+  for (const link of ["/services/", "/solutions/", "/projects/", "/about/", "/articles/"]) {
+    assert(page.includes('href="' + link + '"'), path + " → " + link);
+  }
+  assert(page.includes('aria-label="Стиль сайта"'), path);
+  if (path !== "/contact/") {
+    assert.match(page, /class="write(?: btn)?" href="\/contact\/(?:\?(?:project|service|solution)=[\w-]+)?"/, path);
+  }
+  assert.equal(page.match(/<h1\b/g)?.length, 1, path);
+  assert(!page.includes('href="/apps/script-factory/'), path);
   assert(page.includes('rel="canonical" href="' + base + path + '"'), path);
   assert.doesNotMatch(page, /(?:href|src|action)="\/(?:request(?:-admin)?|sayt-po-idee|mvp-za-3-dnya|api)(?:\/|[?#"])/);
   assert.doesNotMatch(page, /<form(?![^>]*method="dialog")/i);
-  if (["/", "/contact/", "/crm-automation/", "/mobile-app-development/"].includes(path)) {
-    assert(page.includes('href="https://t.me/SeeeRGo88"') && page.includes('href="mailto:hello@lazysoft.ru"'),path);
+  assert(page.includes('href="https://t.me/SeeeRGo88"') && page.includes('href="mailto:hello@lazysoft.ru"'),path);
+  if (directions.includes(path)) {
+    assert(page.includes('href="/contact/?service=' + path.split("/").at(-2) + '"'), path);
+    for (const id of ["example", "result", "faq", "contact"]) {
+      assert(page.includes('id="' + id + '"'), path + "#" + id);
+    }
+    const data = jsonLd(page);
+    assert(data.some(item => item["@type"] === "Service" && item.url === base + path), path);
   }
   assert(!page.includes("fonts.googleapis.com") && !page.includes("fonts.gstatic.com"), path);
-  for (const [, asset] of page.matchAll(/(?:href="|src="|url\(["']?)(\/(?:fonts|responsive|coast)\/[\w.-]+)/g)) {
+  for (const font of ["onest-basic", "onest-cyrillic-wght-normal"]) {
+    assert(page.includes('rel="preload" href="/coast/' + font + '.woff2" as="font"'), path);
+  }
+  for (const [, asset] of page.matchAll(/(?:href="|src="|url\(["']?)(\/(?:fonts|responsive|coast|sail|harbor)\/[\w.-]+)/g)) {
     await access(join("dist", asset));
   }
   assert.match(page, /<title>[^<]+<\/title>/);
   assert(!page.includes('name="robots" content="noindex'), path);
 }
 const home = await load("index.html");
+assert(home.includes('href="/solutions/"'));
 for (const id of ["beach", "cases", "tasks", "quality", "about", "contact"]) {
   assert(home.includes('id="' + id + '"'), id);
 }
@@ -62,9 +227,9 @@ assert((await stat("dist/responsive/mark.webp")).size < 4 * 1024);
 for (const font of ["onest-basic", "onest-cyrillic-wght-normal"]) {
   const data = await readFile("dist/coast/" + font + ".woff2");
   assert(data.length < 24 * 1024);
-  assert(home.includes(data.toString("base64")), font);
+  assert(!home.includes(data.toString("base64")), font);
 }
-assert(!home.includes('as="font"'));
+assert.equal(home.match(/as="font"/g)?.length, 2);
 assert((await stat("dist/responsive/logo.webp")).size < 12 * 1024);
 assert(!home.match(/<img[^>]*\ssrc="\/coast\/(?:real-palm|pixel-sub|break|repaired)\.webp"/));
 console.log("Checked homepage assets, navigation, canonical URLs and", pages.size, "public pages");

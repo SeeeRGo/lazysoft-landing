@@ -1,0 +1,22 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<dialog id="case-detail" aria-labelledby="case-name">
+  <button class="close" aria-label="Закрыть">×</button><div id="info"></div><a class="under" href="#contact"
+    >Обсудить похожую задачу <i><Icon name="right" /></i></a>
+</dialog>
+<dialog id="example" aria-labelledby="order-title">
+  <form method="dialog"><button class="close" aria-label="Закрыть пример">×</button></form>
+  <h3 id="order-title">Путь заявки</h3>
+  <p>
+    Клиент заказал замер. Что увидит менеджер в CRM?
+  </p>
+  <div class="scenarios" role="group" aria-label="Сценарий проверки">
+    <button aria-pressed="true">Новая заявка</button>
+    <button aria-pressed="false">Повтор</button>
+    <button aria-pressed="false">Сбой связи</button>
+  </div>
+  <ol class="trace" aria-live="polite" aria-atomic="true"></ol>
+  <small>Учебный пример. Данные никуда не отправляются.</small>
+</dialog>

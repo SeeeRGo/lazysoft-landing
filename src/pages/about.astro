@@ -1,97 +1,119 @@
 ---
-import SiteLayout from "../layouts/SiteLayout.astro";
-import Breadcrumbs from "../components/Breadcrumbs.astro";
-import ContactBand from "../components/ContactBand.astro";
+import StudioLayout from "../layouts/StudioLayout.astro";
+import Icon from "../components/coast/Icon.astro";
+import Tool from "../components/services/Tool.astro";
+import ReportRevision from "../components/ReportRevision.astro";
+import { projects, projectPath } from "../data/projects";
+import { getService } from "../data/services";
+import { telegram, email } from "../data/contact";
+import "../styles/studio.css";
+import "../styles/about.css";
 
-const title = "О разработчике Lazysoft — опыт в веб-приложениях и продуктовых системах";
-const description =
-  "Сергей Мизин, основатель Lazysoft. 9 лет опыта в разработке банковских сервисов, образовательных платформ и систем для бизнеса.";
-
-const timeline = [
-  {
-    period: "2025–2026",
-    title: "Senior frontend на продуктовых платформах",
-    description:
-      "Интерфейсы сложных пользовательских сценариев на React, Next.js, Nx, React Query, Webpack и GitLab CI.",
-  },
-  {
-    period: "2023–2025",
-    title: "Финтех и бэк-офисные системы",
-    description:
-      "Миграция банковского сервиса, микрофронтенды, подготовка релизов, код-ревью и работа с аналитиками.",
-  },
-  {
-    period: "2018–2022",
-    title: "Образование, ERP, ecommerce и web3",
-    description:
-      "Сложные SPA, общий код для web/mobile, формы, таблицы, карты и рост от frontend-разработчика до лида команды.",
-  },
+const experience = [
+  ["2025–2026", "Продуктовые платформы", "Делал интерфейсы на React и Next.js, настраивал автоматические проверки перед релизом."],
+  ["2023–2025", "Банковские сервисы", "Переносил банковский сервис на новую платформу, проверял код и готовил релизы."],
+  ["2018–2022", "Образование и торговля", "Начинал с карт и таблиц в веб-приложениях. Позже руководил командой."],
 ];
-
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "AboutPage",
-  name: "О разработчике Lazysoft",
-  url: "https://lazysoft.ru/about/",
-  mainEntity: {
-    "@type": "Person",
-    jobTitle: "Senior Frontend Developer",
-    worksFor: { "@type": "Organization", name: "Lazysoft", url: "https://lazysoft.ru" },
-    sameAs: ["https://github.com/SeeeRGo/", "https://habr.com/ru/users/SeeeRgo/articles/"],
+const examples = [
+  {
+    slug: "script-factory",
+    text: "В тесте я имитировал сбой связи с 1С. Сообщение дошло со второй попытки, файл скачался один раз.",
   },
-};
+  {
+    slug: "ai-consultant",
+    text: "В панели я добавил проверку для разных формулировок одного вопроса. Сохранилась ли важная оговорка?",
+  },
+].map(({slug, text}) => {
+  const project = projects.find(item => item.slug === slug)!;
+  const { icon } = getService(project.service);
+  return { title: project.title, url: projectPath(slug), icon, text };
+});
+const github = "https://github.com/SeeeRGo/";
+const structuredData = [{
+  "@context": "https://schema.org", "@type": "AboutPage",
+  name: "О студии Lazysoft", url: "https://lazysoft.ru/about/",
+  mainEntity: {
+    "@type": "Person", name: "Сергей Мизин", jobTitle: "Разработчик и основатель Lazysoft",
+    url: "https://lazysoft.ru/about/",
+    worksFor: { "@type": "Organization", name: "Lazysoft", url: "https://lazysoft.ru" },
+    sameAs: [github, "https://habr.com/ru/users/SeeeRgo/articles/"],
+  },
+}];
 ---
-
-<SiteLayout title={title} description={description} canonicalPath="/about/" structuredData={structuredData}>
-  <section class="page-hero about-hero">
-    <div>
-      <Breadcrumbs items={[{ label: "О разработчике" }]} />
-      <p class="eyebrow"><span class="dot"></span> Инженерия за спокойствием</p>
-      <h1>Опыт, который<br /><em>не требует лишнего шума.</em></h1>
-      <p class="page-hero-lede">
-        Lazysoft — это практический взгляд senior frontend-разработчика на приложения:
-        сложность остаётся внутри системы, а пользователь получает понятный сценарий.
-      </p>
-    </div>
-    <aside class="experience-card">
-      <span><strong>9 лет</strong> коммерческого опыта</span>
-      <span><strong>Senior / Lead</strong> frontend-роли</span>
-      <span><strong>React + TypeScript</strong> основной стек</span>
-      <span><strong>58K+</strong> прочтений на Хабре</span>
-    </aside>
-  </section>
-
-  <section class="section about-principles">
-    <div class="section-head">
-      <p class="kicker">Подход</p>
-      <h2>Полезная лень — это инженерная задача</h2>
-    </div>
-    <div class="about-values">
-      <article><span>01</span><h3>Понять процесс</h3><p>Код начинается после того, как понятны пользователь, повторение и цена ошибки.</p></article>
-      <article><span>02</span><h3>Сделать один сценарий хорошо</h3><p>Первая версия должна завершать реальную задачу, а не только демонстрировать набор экранов.</p></article>
-      <article><span>03</span><h3>Оставить контроль</h3><p>Автоматизация помогает принимать решения, но не прячет важное действие от пользователя.</p></article>
-    </div>
-  </section>
-
-  <section class="section career-section">
-    <div class="section-head"><p class="kicker">Опыт</p><h2>От интерфейсов до продуктовых систем</h2></div>
-    <div class="career-timeline">
-      {timeline.map((item) => (
-        <article><span>{item.period}</span><div><h3>{item.title}</h3><p>{item.description}</p></div></article>
-      ))}
-    </div>
-  </section>
-
-  <section class="section proof-section">
-    <div class="proof-card">
-      <div><p class="kicker">Открытая работа</p><h2>Код и мысли можно проверить</h2></div>
-      <p>Публичные репозитории показывают архитектуру и статус проектов, а статьи — ход рассуждений о разработке, процессах и автоматизации.</p>
-      <div class="proof-links">
-        <a class="btn btn-primary" href="https://github.com/SeeeRGo/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a class="btn btn-ghost" href="https://habr.com/ru/users/SeeeRgo/articles/" target="_blank" rel="noopener noreferrer">Хабр ↗</a>
+<StudioLayout title="О студии Lazysoft — Сергей Мизин, разработчик сайтов и приложений"
+  description="Я Сергей Мизин, основатель Lazysoft. Уже 9 лет в разработке. Показываю, как мы с заказчиком пробуем первую версию, обсуждаем правки и проверяем результат."
+  {structuredData}>
+  <section class="anchorage near about-scene">
+    <div class="wrap">
+      <div class="invitation">
+        <h1>Я Сергей Мизин</h1>
+        <p>В Lazysoft я пока работаю один. Уже 9 лет разрабатываю сайты и приложения для бизнеса.</p>
+        <p>От первой встречи до запуска вы общаетесь со мной. За качество отвечаю лично.</p>
+        <div class="actions">
+          <a class="btn" href="#work">Как я работаю <Icon name="right" /></a>
+          <a class="text-link" href="#contact">Почему Lazysoft?</a>
+        </div>
       </div>
     </div>
   </section>
-
-  <ContactBand />
-</SiteLayout>
+  <section class="workshop-example" id="work" aria-labelledby="process-title">
+    <div class="wrap about-grid">
+      <div class="process-copy">
+        <h2 id="process-title">Что вы увидите до&nbsp;запуска</h2>
+        <p>Вы показываете, как работаете сейчас. Вместе решаем, что упростить.</p>
+        <p>Даю доступ к первой версии. Вы пробуете её сами. Потом обсуждаем, что улучшить, и я вношу правки.</p>
+        <p>Скажем, в сводке видно, кто сдал отчёт. А вы каждое утро ищете, <strong>кому напомнить</strong>. Я бы сразу показал этот список.</p>
+      </div>
+      <ReportRevision />
+    </div>
+  </section>
+  <section class="personal-work" aria-labelledby="proof-title">
+    <div class="wrap about-grid">
+      <div>
+        <h2 id="proof-title">Как я проверяю результат</h2>
+        <p>Оба проекта я разработал целиком. В каждом разборе можно попробовать один из сценариев.</p>
+        <a class="text-link" href="/projects/">Все кейсы <Icon name="right" /></a>
+      </div>
+      <ul class="proof-list">
+        {examples.map(({title, icon, text, url}) => (
+          <li>
+            <a href={url}>
+              <Tool {icon} />
+              <div><h3>{title}</h3><p>{text}</p></div>
+              <Icon name="right" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="wrap career">
+    <div>
+      <h2>Мой опыт</h2>
+      <div class="actions">
+        <a class="text-link" href="/articles/">Мои статьи <Icon name="right" /></a>
+        <a class="text-link" href={github} target="_blank" rel="noopener noreferrer">GitHub <Icon name="diagonal" /></a>
+      </div>
+    </div>
+    <ol class="notes">
+      {experience.map(([period, title, text]) => <li>
+        <span>{period}</span>
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </li>)}
+    </ol>
+  </section>
+  <section class="studio-shore" id="contact" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="shore-copy">
+        <h2 id="why-title">Почему Lazysoft?</h2>
+        <p>Иногда хочется полениться без ущерба для дела. То, что делать неохота, а надо, я стараюсь поручить программе.</p>
+        <p>Можно спокойно закрыть ноутбук. На один повод для беспокойства меньше.</p>
+        <div class="actions">
+          <a class="btn" href={telegram} target="_blank" rel="noopener noreferrer">Написать в Telegram <Icon name="diagonal" /></a>
+          <a class="text-link" href={email}>hello@lazysoft.ru</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</StudioLayout>

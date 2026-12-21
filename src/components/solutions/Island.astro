@@ -1,0 +1,8 @@
+---
+interface Props { index: number; single?: boolean }
+const {index, single = false} = Astro.props;
+const style = single
+  ? `--pixel:url(/responsive/pixel-island-${index}.webp);--hybrid:url(/responsive/hybrid-island-${index}.webp)`
+  : `background-position:${index % 3 * 50}% ${index < 3 ? 0 : 100}%`;
+---
+<span class="island" aria-hidden="true" {style}></span>

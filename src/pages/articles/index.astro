@@ -1,0 +1,87 @@
+---
+import StudioLayout from "../../layouts/StudioLayout.astro";
+import Icon from "../../components/coast/Icon.astro";
+import Tool from "../../components/services/Tool.astro";
+import { archive, guides, guidePath, profile, formatDate } from "../../data/journal";
+import { getService } from "../../data/services";
+import "../../styles/journal.css";
+
+const posts = archive.flatMap(group => group.posts);
+const structuredData = [{
+  "@context": "https://schema.org", "@type": "CollectionPage",
+  name: "Бортовой журнал Lazysoft", url: "https://lazysoft.ru/articles/",
+  inLanguage: "ru-RU",
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: guides.map(({title, slug}, i) => ({
+      "@type": "ListItem", position: i + 1, name: title, url: "https://lazysoft.ru" + guidePath(slug),
+    })),
+  },
+}, {
+  "@context": "https://schema.org", "@type": "ItemList",
+  name: "Публикации Сергея Мизина на Хабре",
+  itemListElement: posts.map(({title, href}, i) => ({
+    "@type": "ListItem", position: i + 1, name: title, url: href,
+  })),
+}];
+---
+<StudioLayout title="Бортовой журнал Lazysoft — статьи о разработке, автоматизации и ИИ"
+  description="Разборы Сергея Мизина с примерами и калькулятором времени. Какой процесс автоматизировать, что включить в MVP и как проверить ИИ-консультанта."
+  {structuredData}>
+  <header class="journal-cover">
+    <div class="wrap">
+      <h1>Бортовой<br /> журнал</h1>
+      <p>Пишу о том, что автоматизировать, какие функции отложить до второй версии и как поймать ИИ на ошибке.</p>
+      <div class="actions">
+        <a href="#guides" class="btn">Разборы задач <Icon name="right" /></a>
+        <a href="#notes" class="text-link">Статьи на Хабре <Icon name="right" /></a>
+      </div>
+    </div>
+  </header>
+
+  <section class="wrap guide-list" id="guides" aria-labelledby="guides-heading">
+    <h2 id="guides-heading">Разборы задач</h2>
+    <ul>
+      {guides.map(guide =>
+        <li>
+          <a href={guidePath(guide.slug)}>
+            <Tool icon={getService(guide.service).icon} />
+            <div>
+              <h3>{guide.title}</h3>
+              <p>{guide.summary}</p>
+            </div>
+            <Icon name="right" />
+          </a>
+        </li>
+      )}
+    </ul>
+  </section>
+
+  <section class="journal-archive" id="notes" aria-labelledby="archive-heading">
+    <div class="wrap">
+      <div class="archive-top">
+        <h2 id="archive-heading">Статьи на Хабре</h2>
+        <a href={profile} target="_blank" rel="noopener noreferrer" class="text-link">Мой профиль <Icon name="diagonal" /></a>
+      </div>
+      <div class="archive-groups">
+        {archive.map(({heading, posts}) =>
+          <section>
+            <h3>{heading}</h3>
+            <ol>
+              {posts.map(({title, date, href, minutes, description}) =>
+                <li>
+                  <a href={href} target="_blank" rel="noopener noreferrer">
+                    <span><time datetime={date}>{formatDate(date)}</time> · {minutes} мин</span>
+                    <Icon name="diagonal" />
+                    <strong>{title}</strong>
+                    <p>{description}</p>
+                  </a>
+                </li>
+              )}
+            </ol>
+          </section>
+        )}
+      </div>
+    </div>
+  </section>
+</StudioLayout>

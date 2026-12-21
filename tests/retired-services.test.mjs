@@ -23,6 +23,16 @@ it("retires the generator and private pages without sharing old query parameters
   }
 });
 
+it("redirects the old catalog and Script Factory URLs to their case pages", async () => {
+  for (const slug of ["", "/script-factory"]) {
+    for (const suffix of ["", "/", "/index.html", "/?utm_source=link"]) {
+      const result = await fetch(origin + "/apps" + slug + suffix, { redirect: "manual" });
+      expect(result.status).toBe(301);
+      expect(result.headers.get("location")).toBe("/projects" + slug + "/" + new URL(result.url).search);
+    }
+  }
+});
+
 it("rejects old API requests and keeps health checks working", async () => {
   for (const route of ["mvp-brief", "mvp-request", "request-thread", "request-automation",
     "request-thread/message", "request-admin/thread", "request-admin/message", "request-admin/notified"]) {

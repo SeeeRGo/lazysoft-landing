@@ -65,10 +65,6 @@ async function findStaticFile(pathname) {
 }
 
 async function serveStatic(request, response, url) {
-  if (/^\/apps(?:\/|\/index\.html)?$/.test(url.pathname)) {
-    response.writeHead(301, { Location: `/${url.search}#cases` });
-    return response.end();
-  }
   const match = await findStaticFile(url.pathname);
   if (!match) {
     const notFound = join(root, "404.html");
@@ -146,7 +142,13 @@ export const server = createServer(async (request, response) => {
       if (request.method === "HEAD") return response.end();
       return response.end(gonePage);
     }
-    if (forwardedHost.toLowerCase().startsWith("www.lazysoft.ru")) {
+    const oldProjects = /^\/apps(\/script-factory)?(?:\/index\.html|\/)?$/.exec(url.pathname);
+    if (oldProjects) {
+      response.writeHead(301, { Location: `/projects${oldProjects[1] ?? ""}/${url.search}` });
+      return response.end();
+    }
+    // Let crawlers fetch the same rules directly on either host.
+    if (forwardedHost.toLowerCase().startsWith("www.lazysoft.ru") && url.pathname !== "/robots.txt") {
       response.writeHead(301, { Location: `https://lazysoft.ru${url.pathname}${url.search}` });
       return response.end();
     }

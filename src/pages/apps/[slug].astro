@@ -1,9 +1,11 @@
 ---
 import type { GetStaticPaths } from "astro";
-import SiteLayout from "../../layouts/SiteLayout.astro";
-import Breadcrumbs from "../../components/Breadcrumbs.astro";
-import ContactBand from "../../components/ContactBand.astro";
-import { apps, services, type App } from "../../data/catalog";
+import StudioLayout from "../../layouts/StudioLayout.astro";
+import Icon from "../../components/coast/Icon.astro";
+import Questions from "../../components/Questions.astro";
+import "../../styles/direction.css";
+import { services, servicePath } from "../../data/services";
+import { apps, type App } from "../../data/catalog";
 
 export const getStaticPaths = (() =>
   apps.map((app) => ({ params: { slug: app.slug }, props: { app } }))) satisfies GetStaticPaths;
@@ -35,78 +37,56 @@ const structuredData = [
 ];
 ---
 
-<SiteLayout title={app.seoTitle} description={app.description} canonicalPath={canonicalPath} structuredData={structuredData}>
-  <section class="page-hero app-detail-hero">
+<StudioLayout title={app.seoTitle} description={app.description} {structuredData}>
+  <section class="deep archive">
+    <div class="wrap">
+      <div class="introduction">
+        <p class="terms">{app.category}</p>
+        <h1>{app.title}</h1>
+        <p>{app.description}</p>
+        <div class="actions">
+          <a class="btn" href={app.repository} target="_blank" rel="noopener noreferrer">Исходный код <Icon name="diagonal" /></a>
+          <a class="text-link" href="#how-it-works">Как работает <Icon name="right" /></a>
+        </div>
+      </div>
+      <aside class="demo">
+        <div class="demo-top"><span aria-hidden="true"></span>{app.status} · {app.year}</div>
+        <div class="demo-content">
+          <div class="demo-title"><h2>{app.benefit}</h2></div>
+          <ul>{app.capabilities.map(item => <li>{item}</li>)}</ul>
+          <strong>{app.stack.join(" · ")}</strong>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section class="wrap split steps" id="how-it-works">
+    <div><h2>Задача</h2><p>{app.problem}</p></div>
     <div>
-      <Breadcrumbs items={[{ label: app.title }]} />
-      <p class="eyebrow"><span class="dot"></span> {app.category}</p>
-      <h1>{app.title}</h1>
-      <p class="app-benefit">{app.benefit}</p>
-      <p class="page-hero-lede">{app.description}</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href={app.repository} target="_blank" rel="noopener noreferrer">Исходный код ↗</a>
-        <a class="btn btn-ghost" href="#how-it-works">Как работает</a>
-      </div>
-    </div>
-    <aside class="app-fact-card">
-      <div><span>Год</span><strong>{app.year}</strong></div>
-      <div><span>Статус</span><strong>{app.status}</strong></div>
-      <div><span>Стек</span><strong>{app.stack.join(" · ")}</strong></div>
-    </aside>
-  </section>
-
-  <section class="section problem-solution-section">
-    <article class="problem-card">
-      <span>До приложения</span>
-      <h2>Проблема</h2>
-      <p>{app.problem}</p>
-    </article>
-    <article class="solution-card">
-      <span>С приложением</span>
-      <h2>Решение</h2>
-      <p>{app.solution}</p>
-    </article>
-  </section>
-
-  <section class="section workflow-section" id="how-it-works">
-    <div class="section-head">
-      <p class="kicker">Один законченный сценарий</p>
       <h2>Как это работает</h2>
-    </div>
-    <ol class="workflow-list">
-      {app.workflow.map((step, index) => (
-        <li class="reveal-up" style={`--i:${index}`}><span>{String(index + 1).padStart(2, "0")}</span><p>{step}</p></li>
-      ))}
-    </ol>
-  </section>
-
-  <section class="section capability-section">
-    <div class="detail-split">
-      <div class="detail-intro"><p class="kicker">Внутри проекта</p><h2>Основные<br />возможности</h2></div>
-      <div class="pill-list">{app.capabilities.map((item) => <span>{item}</span>)}</div>
+      <ol>{app.workflow.map((step, i) => <li><span aria-hidden="true">0{i+1}</span><div>{step}</div></li>)}</ol>
     </div>
   </section>
-
-  {relatedServices.length > 0 && (
-    <section class="section related-section">
-      <div class="section-head"><p class="kicker">Для похожей задачи</p><h2>Связанные услуги</h2></div>
-      <div class="related-grid">
-        {relatedServices.map((service) => (
-          <a class="related-card" href={`/services/${service.slug}/`}>
-            <span>{service.eyebrow}</span>
-            <h3>{service.title}</h3>
-            <p>{service.description}</p>
-            <strong>Подробнее →</strong>
-          </a>
-        ))}
-      </div>
-    </section>
-  )}
-
-  <section class="section faq-section">
-    <div class="section-head"><p class="kicker">О проекте</p><h2>Вопросы и ответы</h2></div>
-    <div class="faq-list">{app.faq.map((item) => <details><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div>
+  <section class="project">
+    <div class="wrap split">
+      <h2>Результат</h2>
+      <div><p>{app.solution}</p><a class="text-link" href="/projects/">Посмотреть кейсы <Icon name="right" /></a></div>
+    </div>
   </section>
+  {relatedServices.length > 0 && <section class="wrap split examples">
+    <h2>Связанные услуги</h2>
+    <div>
+      {relatedServices.map(service => <a href={servicePath(service.slug)}>
+        <div><span>{service.summary}</span><b>{service.title}</b></div><Icon name="right" />
+      </a>)}
+    </div>
+  </section>}
+  <Questions items={app.faq.map(item => [item.question, item.answer])} />
+</StudioLayout>
 
-  <ContactBand title="Нужно приложение для похожего процесса?" description="Опишите, какие действия приходится повторять. Выберем между веб-приложением, расширением и небольшой интеграцией." />
-</SiteLayout>
+<style>
+  .archive h1 { font-size:clamp(2.4rem,4.2vw,4.5rem); overflow-wrap:anywhere; }
+  .archive ul { padding-left:1.1em; margin:1em 0; }
+  .archive li { margin:.48em 0; }
+  .archive strong { color:#006451; font-size:.94em; }
+  @media(max-width:900px) { .archive h1 { font-size:min(9vw,3.8rem); } }
+</style>
