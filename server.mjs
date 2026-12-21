@@ -65,8 +65,10 @@ async function findStaticFile(pathname) {
   return null;
 }
 
-async function serveStatic(request, response, url) {
-  const match = await findStaticFile(url.pathname);
+async function serveStatic(request, response, url, canonicalHost) {
+  // Old links may include the file name, or the slash once appended to it.
+  const pathname = url.pathname.replace(/\/index\.html\/?$/, "/");
+  const match = pathname === "/404.html" ? null : await findStaticFile(pathname);
   if (!match) {
     const notFound = join(root, "404.html");
     response.writeHead(404, {
@@ -78,8 +80,9 @@ async function serveStatic(request, response, url) {
     if (request.method === "HEAD") return response.end();
     return createReadStream(notFound).pipe(response);
   }
-  if (match.needsSlash) {
-    response.writeHead(301, { Location: `${url.pathname}/${url.search}` });
+  if (canonicalHost || match.needsSlash || pathname !== url.pathname) {
+    const target = match.needsSlash ? pathname + "/" : pathname;
+    response.writeHead(301, { Location: canonicalHost + target + url.search });
     return response.end();
   }
 
@@ -155,14 +158,12 @@ export const server = createServer(async (request, response) => {
       if (request.method === "HEAD") return response.end();
       return response.end(gonePage);
     }
-    const oldProjects = /^\/apps(\/script-factory)?(?:\/index\.html|\/)?$/.exec(url.pathname);
+    // Keep robots.txt accessible on both hosts. Combine host and path redirects.
+    const canonicalHost = /^www\.lazysoft\.ru(?::\d+)?$/i.test(forwardedHost) && url.pathname !== "/robots.txt"
+      ? "https://lazysoft.ru" : "";
+    const oldProjects = /^\/apps(\/script-factory)?(?:\/index\.html)?\/?$/.exec(url.pathname);
     if (oldProjects) {
-      response.writeHead(301, { Location: `/projects${oldProjects[1] ?? ""}/${url.search}` });
-      return response.end();
-    }
-    // Let crawlers fetch the same rules directly on either host.
-    if (forwardedHost.toLowerCase().startsWith("www.lazysoft.ru") && url.pathname !== "/robots.txt") {
-      response.writeHead(301, { Location: `https://lazysoft.ru${url.pathname}${url.search}` });
+      response.writeHead(301, { Location: `${canonicalHost}/projects${oldProjects[1] ?? ""}/${url.search}` });
       return response.end();
     }
     if (url.pathname === "/healthz") return sendJson(response, 200, { ok: true });
@@ -170,7 +171,7 @@ export const server = createServer(async (request, response) => {
       response.writeHead(405, { Allow: "GET, HEAD" });
       return response.end();
     }
-    return await serveStatic(request, response, url);
+    return await serveStatic(request, response, url, canonicalHost);
   } catch (error) {
     console.error("Unhandled server error", error?.message || error);
     if (!response.headersSent) sendJson(response, 500, { error: "Внутренняя ошибка сервера" });

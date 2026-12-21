@@ -1,3 +1,5 @@
+import type { ServiceId } from "./services";
+
 export interface FaqItem {
   question: string;
   answer: string;
@@ -18,7 +20,9 @@ export interface App {
   solution: string;
   workflow: string[];
   capabilities: string[];
-  serviceSlugs: string[];
+  // The first service also shows this project as an example.
+  serviceSlugs: [ServiceId, ...ServiceId[]];
+  example: string;
   faq: FaqItem[];
 }
 
@@ -51,7 +55,8 @@ export const apps: App[] = [
       "Интерфейс для просмотра сигналов",
       "Telegram-дайджест",
     ],
-    serviceSlugs: ["mvp", "web-apps"],
+    serviceSlugs: ["web-apps", "mvp"],
+    example: "Как собрать отраслевые публикации в одном окне и отправить подборку в Telegram",
     faq: [
       {
         question: "Что демонстрирует проект?",
@@ -93,6 +98,7 @@ export const apps: App[] = [
       "Формирование DOCX",
     ],
     serviceSlugs: ["browser-extensions", "business-automation"],
+    example: "Как перенести описание API из Swagger в Word",
     faq: [
       {
         question: "Зачем DOCX, если существует Swagger UI?",
@@ -135,6 +141,7 @@ export const apps: App[] = [
       "OAuth 2.0 и Manifest V3",
     ],
     serviceSlugs: ["browser-extensions", "business-automation"],
+    example: "Как добавить Яндекс Телемост в Google Календарь",
     faq: [
       {
         question: "Какие сервисы поддерживаются?",

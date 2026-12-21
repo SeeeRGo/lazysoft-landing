@@ -5,6 +5,7 @@ import { solutions } from "../data/solutions";
 import { services } from "../data/services";
 import { projects } from "../data/projects";
 import { telegram, email } from "../data/contact";
+import { founder } from "../data/identity";
 import "../styles/contact.css";
 
 const address = email.slice("mailto:".length);
@@ -12,8 +13,7 @@ const structuredData = [{
   "@context": "https://schema.org", "@type": "ContactPage",
   name: "Контакты студии Lazysoft", url: "https://lazysoft.ru/contact/",
   mainEntity: {
-    "@type": "Person", name: "Сергей Мизин", jobTitle: "Разработчик и основатель Lazysoft",
-    email: address, url: "https://lazysoft.ru/about/", sameAs: [telegram],
+    ...founder, email: address, sameAs: [telegram, ...founder.sameAs],
   },
 }];
 ---

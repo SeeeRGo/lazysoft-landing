@@ -8,11 +8,11 @@
   padding: calc(var(--bar) + clamp(46px,4vw,82px)) 0 clamp(78px,8.5vw,160px);
 }
 [data-landscape=hybrid] .deep { --reef: url(/coast/hybridreef.webp); }
-.deep .wrap { display:grid; grid-template-columns:1.04fr .96fr; gap:5%; align-items:center; }
+.deep .wrap { display:grid; grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr); gap:5%; align-items:center; }
 .introduction { padding-bottom:1.5rem; }
 .return { display:inline-flex; align-items:center; gap:.6em; color:var(--mint); font-weight:650; font-size:clamp(1rem,1.15vw,1.2rem); }
 .return .coast-icon { font-size:1.25em; }
-.introduction h1 { font-size:clamp(2.8rem,5vw,5.15rem); line-height:1.025; margin:.42em 0 .35em; }
+.introduction h1 { font-size:clamp(2.8rem,5vw,5.15rem); line-height:1.025; margin:.42em 0 .35em; overflow-wrap:anywhere; }
 .introduction p { max-width:27em; font-size:clamp(1.09rem,1.5vw,1.52rem); text-wrap:pretty; line-height:1.45; }
 .introduction .terms { color:var(--mint); margin-top:.86em; font-weight:700; }
 .introduction .terms-note { margin-top:.3em; font-size:clamp(.94rem,1.15vw,1.18rem); }

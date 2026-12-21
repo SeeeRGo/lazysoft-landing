@@ -6,6 +6,7 @@ import Tool from "../../components/services/Tool.astro";
 import JobDemo from "../../components/projects/JobDemo.astro";
 import AnswerDemo from "../../components/projects/AnswerDemo.astro";
 import { type Project, projects, projectPath } from "../../data/projects";
+import { founder } from "../../data/identity";
 import { services, servicePath } from "../../data/services";
 import { guideFor, guidePath } from "../../data/journal";
 import { coastVariant } from "../../data/landscape";
@@ -28,7 +29,7 @@ const structuredData = [
   {
     "@context": "https://schema.org", "@type": "Article",
     headline: title, description: project.summary, url, inLanguage: "ru-RU",
-    author: {"@type": "Person", name: "Сергей Мизин", url: "https://lazysoft.ru/about/"},
+    author: founder,
     image: `https://lazysoft.ru/coast/${coastVariant}-sub.webp`,
     mainEntityOfPage: url,
   },

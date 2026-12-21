@@ -7,6 +7,7 @@ import Automation from "../../components/journal/Automation.astro";
 import FirstVersion from "../../components/journal/FirstVersion.astro";
 import Consultant from "../../components/journal/Consultant.astro";
 import { guides, guidePath } from "../../data/journal";
+import { founder } from "../../data/identity";
 import { coastVariant } from "../../data/landscape";
 import { getService, servicePath } from "../../data/services";
 import "../../styles/journal.css";
@@ -31,7 +32,7 @@ const url = "https://lazysoft.ru" + guidePath(slug);
 const structuredData = [{
   "@context": "https://schema.org", "@type": "Article",
   headline: title, description: summary, url, mainEntityOfPage: url, inLanguage: "ru-RU",
-  author: {"@type": "Person", name: "Сергей Мизин", url: "https://lazysoft.ru/about/"},
+  author: founder,
   image: `https://lazysoft.ru/coast/${coastVariant}-journal.webp`,
 }, {
   "@context": "https://schema.org", "@type": "BreadcrumbList",

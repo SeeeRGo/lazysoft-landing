@@ -5,7 +5,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
-COPY astro.config.mjs tsconfig.json ./
+COPY astro.config.mjs tsconfig.json server.mjs ./
 COPY public ./public
 COPY src ./src
 COPY scripts/check-site.mjs scripts/prepare-images.mjs ./scripts/

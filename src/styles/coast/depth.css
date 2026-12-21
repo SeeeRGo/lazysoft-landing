@@ -79,6 +79,11 @@
   font-weight: 420;
   text-wrap: pretty;
 }
+.needs p a {
+  color: var(--seafoam);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
 #tasks .needs button {
   font-size: clamp(15px, 1.19vw, 22px);
   margin: -0.36em 0 1.35em;

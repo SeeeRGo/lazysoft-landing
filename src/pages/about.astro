@@ -6,6 +6,7 @@ import ReportRevision from "../components/ReportRevision.astro";
 import { projects, projectPath } from "../data/projects";
 import { getService } from "../data/services";
 import { telegram, email } from "../data/contact";
+import { founder, github, organizationId } from "../data/identity";
 import "../styles/studio.css";
 import "../styles/about.css";
 
@@ -28,16 +29,10 @@ const examples = [
   const { icon } = getService(project.service);
   return { title: project.title, url: projectPath(slug), icon, text };
 });
-const github = "https://github.com/SeeeRGo/";
 const structuredData = [{
   "@context": "https://schema.org", "@type": "AboutPage",
   name: "О студии Lazysoft", url: "https://lazysoft.ru/about/",
-  mainEntity: {
-    "@type": "Person", name: "Сергей Мизин", jobTitle: "Разработчик и основатель Lazysoft",
-    url: "https://lazysoft.ru/about/",
-    worksFor: { "@type": "Organization", name: "Lazysoft", url: "https://lazysoft.ru" },
-    sameAs: [github, "https://habr.com/ru/users/SeeeRgo/articles/"],
-  },
+  mainEntity: { ...founder, worksFor: { "@id": organizationId } },
 }];
 ---
 <StudioLayout title="О студии Lazysoft — Сергей Мизин, разработчик сайтов и приложений"

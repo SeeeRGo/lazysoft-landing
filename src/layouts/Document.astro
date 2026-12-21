@@ -1,5 +1,7 @@
 ---
 import { beachSizes, beachSrcset } from "../data/beach";
+import { email } from "../data/contact";
+import { siteUrl, organizationId, founder } from "../data/identity";
 import { defaultLandscape, landscapeSwitchEnabled } from "../data/landscape";
 import CoastFonts from "../components/coast/CoastFonts.astro";
 
@@ -27,13 +29,14 @@ const {
   imageAlt = "Черепаха Lazysoft отдыхает с ноутбуком",
 } = Astro.props;
 
-const siteUrl = "https://lazysoft.ru";
 const canonical = new URL(canonicalPath, siteUrl).toString();
 const socialImage = new URL(image, siteUrl).toString();
 const baseStructuredData = [
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
+    publisher: { "@id": organizationId },
     name: "Lazysoft",
     alternateName: "lazysoft",
     url: siteUrl,
@@ -42,14 +45,13 @@ const baseStructuredData = [
   {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": organizationId,
     name: "Lazysoft",
     url: siteUrl,
+    founder,
+    email: email.slice("mailto:".length),
     logo: `${siteUrl}/lazysoft-logo.webp`,
     slogan: "Пусть работает софт. А вы — чуть меньше.",
-    sameAs: [
-      "https://github.com/SeeeRGo/",
-      "https://habr.com/ru/users/SeeeRgo/articles/",
-    ],
   },
 ];
 const extraStructuredData = structuredData

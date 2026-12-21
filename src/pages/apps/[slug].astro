@@ -6,6 +6,7 @@ import Questions from "../../components/Questions.astro";
 import "../../styles/direction.css";
 import { services, servicePath } from "../../data/services";
 import { apps, type App } from "../../data/catalog";
+import { organizationId } from "../../data/identity";
 
 export const getStaticPaths = (() =>
   apps.map((app) => ({ params: { slug: app.slug }, props: { app } }))) satisfies GetStaticPaths;
@@ -24,7 +25,7 @@ const structuredData = [
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     codeRepository: app.repository,
-    author: { "@type": "Organization", name: "Lazysoft", url: "https://lazysoft.ru" },
+    author: { "@id": organizationId },
   },
   {
     "@context": "https://schema.org",

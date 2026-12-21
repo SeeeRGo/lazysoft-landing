@@ -1,5 +1,6 @@
 ---
 import Icon from "./Icon.astro";
+import { servicePath } from "../../data/services";
 ---
 
 <section id="tasks" aria-labelledby="process-title">
@@ -13,7 +14,8 @@ import Icon from "./Icon.astro";
       <details name="need" open>
         <summary>Вручную переносим заявки с сайта в CRM</summary>
         <p>
-          Свяжу форму с CRM. Менеджер получит карточку сделки с контактами клиента и задачей на звонок.
+          <a href={servicePath("crm-automation")}>Свяжу форму с CRM</a>. Менеджер получит карточку сделки с контактами клиента и задачей на звонок.
+          Если заказы приходят на чужую площадку, проверю, хватит ли <a href={servicePath("browser-extensions")}>расширения для браузера</a>.
         </p>
         <button type="button" class="under" id="show-order" aria-haspopup="dialog"
           >Пройти путь заявки <i><Icon name="diagonal" /></i></button
@@ -22,19 +24,21 @@ import Icon from "./Icon.astro";
       <details name="need">
         <summary>Клиенты звонят, чтобы узнать, где заказ</summary>
         <p>
-          Покажу в личном кабинете, где заказ, когда его привезут и как связаться с курьером.
+          Для одного заказа хватит ссылки со статусом. Для постоянных клиентов сделаю
+          <a href={servicePath("web-apps")}>личный кабинет</a> с историей покупок.
         </p>
       </details>
       <details name="need">
         <summary>Чтобы записаться, приходится звонить</summary>
         <p>
-          Свяжу сайт с вашим календарём. Клиент выберет свободное время и получит подтверждение.
+          Подключу календарь к <a href={servicePath("websites")}>сайту с онлайн-записью</a>.
+          Клиент выберет свободное время и получит подтверждение.
         </p>
       </details>
       <details name="need">
         <summary>Поддержке задают одни и те же вопросы</summary>
         <p>
-          ИИ подготовит ответ по вашим инструкциям. Оператор сверит его с источником и решит, что
+          <a href={servicePath("ai")}>ИИ-консультант</a> подготовит ответ по вашим инструкциям. Оператор сверит его с источником и решит, что
           отправить клиенту.
         </p>
         <button type="button" class="under" id="show-rag" aria-haspopup="dialog"
@@ -42,10 +46,24 @@ import Icon from "./Icon.astro";
         >
       </details>
       <details name="need">
+        <summary>Каждое утро загружаем отчёты в 1С</summary>
+        <p>
+          Покажите один файл и расскажите, что в нём проверяете. Я <a href={servicePath("business-automation")}>автоматизирую загрузку</a>,
+          а вам оставлю только расхождения.
+        </p>
+      </details>
+      <details name="need">
+        <summary>Фото со стройки теряются в чатах</summary>
+        <p>
+          Мастер откроет задание в <a href={servicePath("mobile-app-development")}>мобильном приложении</a>
+          и сделает снимок. Вы найдёте его по объекту, этажу и дате.
+        </p>
+      </details>
+      <details name="need">
         <summary>Есть идея сервиса. С чего начать?</summary>
         <p>
-          Для чего человек откроет ваш сервис? Начнём с одной задачи. Я соберу прототип, вы покажете его
-          первым пользователям.
+          Что человек захочет сделать в вашем сервисе? Выберем одну задачу и
+          <a href={servicePath("mvp")}>соберём первую версию</a>, чтобы проверить идею на реальных заказах.
         </p>
       </details>
     </div>

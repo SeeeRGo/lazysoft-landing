@@ -1,6 +1,8 @@
 ---
 import StudioLayout from "../../layouts/StudioLayout.astro";
 import { getService, servicePath, type Service } from "../../data/services";
+import { apps } from "../../data/catalog";
+import { organizationId } from "../../data/identity";
 import { solutions, solutionPath } from "../../data/solutions";
 import { projects, projectPath } from "../../data/projects";
 import { calendarStory, guideFor, guidePath } from "../../data/journal";
@@ -12,17 +14,23 @@ import "../../styles/direction.css";
 
 interface Props { service: Service }
 const { service } = Astro.props;
-const { title, lead, offer, faq, estimate, workflow, check } = service;
+const { title, heading, lead, offer, faq, estimate, workflow, check } = service;
 const project = projects.find(item => item.service === service.slug);
 const guide = guideFor(service.slug);
 const related = getService(service.related);
-const uses = solutions.filter(entry => entry.services.some(([id]) => id === service.slug));
+const examples = [
+  ...solutions.filter(entry => entry.services.some(([id]) => id === service.slug))
+    .map(entry => ({ href: solutionPath(entry.slug), label: entry.sector, text: entry.task })),
+  ...apps.filter(app => app.serviceSlugs[0] === service.slug)
+    .map(app => ({ href: `/apps/${app.slug}/`, label: app.title, text: app.example })),
+];
 const url = "https://lazysoft.ru" + servicePath(service.slug);
 const structuredData = [
   {
     "@context": "https://schema.org", "@type": "Service",
-    name: title, serviceType: title, url, description: service.description,
-    provider: { "@type": "Organization", name: "Lazysoft", url: "https://lazysoft.ru/" },
+    name: heading, serviceType: title, url, description: service.description,
+    provider: { "@id": organizationId },
+    areaServed: { "@type": "Country", name: "Россия" },
     offers: offer && {
       "@type": "Offer", url,
       priceSpecification: { "@type": "PriceSpecification", minPrice: offer.price, priceCurrency: "RUB" },
@@ -46,7 +54,7 @@ const structuredData = [
     <div class="wrap">
       <div class="introduction">
         <a class="return" href="/services/#services"><Icon name="left" /> Все услуги</a>
-        <h1>{title}</h1>
+        <h1>{heading}</h1>
         <p id="capabilities">{lead}</p>
         {offer && <p class="terms">от {offer.price.toLocaleString("ru-RU")}&nbsp;₽ <span>·</span> {offer.duration}</p>}
         {offer?.note && <p class="terms-note">{offer.note}</p>}
@@ -85,14 +93,17 @@ const structuredData = [
         </div>
         <div>
           <p>{project.lead}</p>
-          <a class="text-link" href={projectPath(project.slug)}>Смотреть кейс <Icon name="right" /></a>
+          <a class="text-link" href={projectPath(project.slug)}>
+            {project.slug === "script-factory" ? "Как скачать отчёт с сайта по команде из 1С" : "Как проверить ответ по документу"}
+            <Icon name="right" />
+          </a>
         </div>
       </div>
     </section>
   }
   <section class="decision">
     <div class="wrap">
-      <h2>Цена и сроки</h2>
+      <h2>{service.estimateTitle}</h2>
       <div>
         {offer && <p><strong>{service.slug === "crm-automation" ? "Небольшая доработка" : "Небольшая первая версия"} — от {offer.price.toLocaleString("ru-RU")}&nbsp;₽, {offer.duration}.</strong></p>}
         <p>{estimate}</p>
@@ -100,13 +111,13 @@ const structuredData = [
       </div>
     </div>
   </section>
-  {uses.length > 0 &&
+  {examples.length > 0 &&
     <section class="wrap split examples" id="solutions">
       <h2>Примеры задач</h2>
       <div>
-        {uses.map(({slug, sector, task}) => (
-          <a href={solutionPath(slug)}>
-            <div><span>{sector}</span><b>{task}</b></div>
+        {examples.map(({href, label, text}) => (
+          <a {href}>
+            <div><span>{label}</span><b>{text}</b></div>
             <Icon name="diagonal" />
           </a>
         ))}

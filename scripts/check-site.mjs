@@ -2,6 +2,8 @@ import { strict as assert } from "node:assert";
 import { readFile, access, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
+import { once } from "node:events";
+import { server } from "../server.mjs";
 import { defaultLandscape, landscapeSwitchEnabled } from "../src/data/landscape.ts";
 
 // Run against the static output inside the image. No external API or credentials needed.
@@ -181,8 +183,29 @@ const notFound = await load("404.html");
 checkLandscape(notFound, "404.html");
 assert.doesNotMatch(notFound, metrika, "404.html");
 checkFooter(notFound, "404.html");
+const titles = new Set();
+const descriptions = new Set();
+const links = new Map();
 for (const path of pages) {
   const page = await load(path + "index.html");
+  const title = page.match(/<title>([^<]+)<\/title>/)?.[1]?.trim();
+  const description = page.match(/<meta name="description" content="([^"]+)"/)?.[1]?.trim();
+  assert(title && !titles.has(title), path + " needs a unique title");
+  assert(description && !descriptions.has(description), path + " needs a unique description");
+  titles.add(title);
+  descriptions.add(description);
+  const targets = new Set();
+  for (const [, href] of page.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)) {
+    const url = new URL(href, base + path);
+    if (url.origin !== base) continue;
+    assert(pages.has(url.pathname), path + " → " + href);
+    if (url.hash) {
+      const target = url.pathname === path ? page : await load(url.pathname + "index.html");
+      assert(target.includes('id="' + url.hash.slice(1) + '"'), path + " → " + href);
+    }
+    targets.add(url.pathname);
+  }
+  links.set(path, targets);
   checkFooter(page, path);
   assert.doesNotMatch(page, metrika, path);
   for (const link of ["/services/", "/solutions/", "/projects/", "/about/", "/articles/"]) {
@@ -193,6 +216,14 @@ for (const path of pages) {
     assert.match(page, /class="write(?: btn)?" href="\/contact\/(?:\?(?:project|service|solution)=[\w-]+)?"/, path);
   }
   assert.equal(page.match(/<h1\b/g)?.length, 1, path);
+  const data = jsonLd(page);
+  const studio = data.find(item => item["@type"] === "Organization");
+  assert.equal(studio?.["@id"], base + "/#organization", path);
+  assert.equal(data.find(item => item["@type"] === "WebSite")?.publisher?.["@id"], studio["@id"], path);
+  assert.equal(studio.founder["@id"], base + "/about/#sergey", path);
+  for (const article of data.filter(item => item["@type"] === "Article")) {
+    assert.equal(article.author["@id"], studio.founder["@id"], path);
+  }
   assert(!page.includes('href="/apps/script-factory/'), path);
   assert(page.includes('rel="canonical" href="' + base + path + '"'), path);
   assert.doesNotMatch(page, /(?:href|src|action)="\/(?:request(?:-admin)?|sayt-po-idee|mvp-za-3-dnya|api)(?:\/|[?#"])/);
@@ -203,8 +234,10 @@ for (const path of pages) {
     for (const id of ["example", "result", "faq", "contact"]) {
       assert(page.includes('id="' + id + '"'), path + "#" + id);
     }
-    const data = jsonLd(page);
-    assert(data.some(item => item["@type"] === "Service" && item.url === base + path), path);
+    const service = data.find(item => item["@type"] === "Service");
+    assert.equal(service?.url, base + path);
+    assert.equal(service.name, page.match(/<h1>([^<]+)<\/h1>/)?.[1], path);
+    assert.equal(service.provider["@id"], studio["@id"], path);
   }
   assert(!page.includes("fonts.googleapis.com") && !page.includes("fonts.gstatic.com"), path);
   for (const font of ["onest-basic", "onest-cyrillic-wght-normal"]) {
@@ -216,9 +249,15 @@ for (const path of pages) {
   for (const [, asset] of page.matchAll(/(?:href="|src="|url\(["']?)(\/(?:fonts|responsive|coast|sail|harbor)\/[\w.-]+)/g)) {
     await access(join("dist", asset));
   }
-  assert.match(page, /<title>[^<]+<\/title>/);
   assert(!page.includes('name="robots" content="noindex'), path);
 }
+// A sitemap alone cannot replace navigation from a page on the site.
+const reachable = new Set(["/"]);
+for (const path of reachable) {
+  for (const target of links.get(path)) reachable.add(target);
+}
+assert.deepEqual(reachable, pages, "Pages unreachable from the homepage");
+for (const path of directions) assert(links.get("/").has(path), "Homepage → " + path);
 const home = await load("index.html");
 assert(home.includes('href="/solutions/"'));
 for (const id of ["beach", "cases", "tasks", "quality", "about", "contact"]) {
@@ -260,4 +299,32 @@ assert(!home.includes('as="font"'));
 assert(gzipSync(home).length < 60 * 1024, "compressed homepage");
 assert((await stat("dist/responsive/logo.webp")).size < 12 * 1024);
 assert(!home.match(/<img[^>]*\ssrc="\/coast\/(?:real-palm|pixel-sub|break|repaired)\.webp"/));
-console.log("Checked homepage assets, navigation, canonical URLs and", pages.size, "public pages");
+// Test the production HTTP handler against the files actually emitted by Astro.
+server.listen(0, "127.0.0.1");
+await once(server, "listening");
+try {
+  const origin = "http://127.0.0.1:" + server.address().port;
+  const request = (path, host = "lazysoft.ru") => fetch(origin + path, {
+    method: "HEAD", redirect: "manual", headers: { "X-Forwarded-Host": host },
+  });
+  for (const path of pages) {
+    assert.equal((await request(path)).status, 200, path);
+    const aliases = [path + "index.html", path + "index.html/"];
+    if (path !== "/") aliases.push(path.slice(0, -1));
+    for (const alias of aliases) {
+      const response = await request(alias + "?utm_source=test");
+      assert.equal(response.status, 301, alias);
+      assert.equal(response.headers.get("location"), path + "?utm_source=test", alias);
+    }
+  }
+  const www = await request("/services/index.html", "www.lazysoft.ru");
+  assert.equal(www.status, 301);
+  assert.equal(www.headers.get("location"), base + "/services/");
+  assert.equal((await request("/robots.txt", "www.lazysoft.ru")).status, 200);
+  for (const path of ["/404.html", "/missing/index.html", "/missing/"]) {
+    assert.equal((await request(path)).status, 404, path);
+  }
+} finally {
+  server.close();
+}
+console.log("Checked metadata, navigation, redirects, homepage assets and", pages.size, "public pages");
