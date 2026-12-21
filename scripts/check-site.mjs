@@ -1,6 +1,7 @@
 import { strict as assert } from "node:assert";
 import { readFile, access, stat } from "node:fs/promises";
 import { join } from "node:path";
+import { gzipSync } from "node:zlib";
 
 // Run against the static output inside the image. No external API or credentials needed.
 const load = (path) => readFile(join("dist", path), "utf8");
@@ -192,8 +193,11 @@ for (const path of pages) {
   }
   assert(!page.includes("fonts.googleapis.com") && !page.includes("fonts.gstatic.com"), path);
   for (const font of ["onest-basic", "onest-cyrillic-wght-normal"]) {
-    assert(page.includes('rel="preload" href="/coast/' + font + '.woff2" as="font"'), path);
+    const preload = 'rel="preload" href="/coast/' + font + '.woff2" as="font"';
+    assert.equal(page.includes(preload), path !== "/", path + " " + font);
+    assert(page.includes("url(/coast/" + font + ".woff2)"), path + " font fallback");
   }
+  if (path !== "/") assert(!page.includes("Onest Initial"), path);
   for (const [, asset] of page.matchAll(/(?:href="|src="|url\(["']?)(\/(?:fonts|responsive|coast|sail|harbor)\/[\w.-]+)/g)) {
     await access(join("dist", asset));
   }
@@ -217,6 +221,12 @@ for (const [, url] of home.matchAll(/(?:href|src)="([/#][^"]+)"/g)) {
 }
 // Catch missing responsive files and accidental full-size images in the initial payload.
 for (const kind of ["pixel", "real"]) {
+  for (const [width, budget] of [[768, 48], [1088, 70], [1440, 100], [1672, 125]]) {
+    const path = "/responsive/" + kind + "-palm-" + width + ".avif";
+    const candidate = path + " " + width + "w";
+    assert(home.split(candidate).length >= 3, path + " preload and picture");
+    assert((await stat(join("dist", path))).size < budget * 1024, path);
+  }
   for (const width of [768, 1088, 1440]) {
     const path = "/responsive/" + kind + "-palm-" + width + ".webp";
     assert(home.includes(path + " " + width + "w"), path);
@@ -227,9 +237,10 @@ assert((await stat("dist/responsive/mark.webp")).size < 4 * 1024);
 for (const font of ["onest-basic", "onest-cyrillic-wght-normal"]) {
   const data = await readFile("dist/coast/" + font + ".woff2");
   assert(data.length < 24 * 1024);
-  assert(!home.includes(data.toString("base64")), font);
+  assert.equal(home.split(data.toString("base64")).length, 2, font + " embedded once");
 }
-assert.equal(home.match(/as="font"/g)?.length, 2);
+assert(!home.includes('as="font"'));
+assert(gzipSync(home).length < 60 * 1024, "compressed homepage");
 assert((await stat("dist/responsive/logo.webp")).size < 12 * 1024);
 assert(!home.match(/<img[^>]*\ssrc="\/coast\/(?:real-palm|pixel-sub|break|repaired)\.webp"/));
 console.log("Checked homepage assets, navigation, canonical URLs and", pages.size, "public pages");

@@ -1,5 +1,6 @@
 ---
 import { beachSizes, beachSrcset } from "../data/beach";
+import CoastFonts from "../components/coast/CoastFonts.astro";
 
 export interface Props {
   coast?: boolean;
@@ -64,13 +65,14 @@ const jsonLd = [...baseStructuredData, ...extraStructuredData];
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     {coast && (
-      <script is:inline define:vars={{ beachSizes, pixel: beachSrcset("pixel"), real: beachSrcset("real") }}>
+      <script is:inline define:vars={{ beachSizes, pixel: beachSrcset("pixel", "avif"), real: beachSrcset("real", "avif") }}>
         let hybrid = false;
         try { hybrid = ["hybrid", "real", "model"].includes(localStorage.getItem("lazysoft.landscape")); } catch {}
         document.documentElement.dataset.landscape = hybrid ? "hybrid" : "pixel";
         const link = document.createElement("link");
         link.rel = "preload";
         link.as = "image";
+        link.type = "image/avif";
         link.fetchPriority = "high";
         link.imageSizes = beachSizes;
         link.imageSrcset = hybrid ? real : pixel;
@@ -96,8 +98,12 @@ const jsonLd = [...baseStructuredData, ...extraStructuredData];
     <meta name="twitter:image" content={socialImage} />
     <link rel="icon" type="image/webp" href="/responsive/mark.webp" />
     <slot name="head" />
-    <link rel="preload" href="/coast/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/coast/onest-basic.woff2" as="font" type="font/woff2" crossorigin />
+    {coast ? <CoastFonts /> : (
+      <>
+        <link rel="preload" href="/coast/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/coast/onest-basic.woff2" as="font" type="font/woff2" crossorigin />
+      </>
+    )}
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
   </head>
   <body data-theme={coast ? "sea" : undefined} data-look={coast ? "pixel" : undefined}>

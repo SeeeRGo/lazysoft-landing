@@ -8,10 +8,13 @@
   scroll-padding-top: var(--bar);
   color: var(--ink);
   font:
-    500 clamp(16px, 1.35vw, 22px)/1.44 Onest,
+    500 clamp(16px, 1.35vw, 22px)/1.44 "Onest Initial", Onest,
     Arial,
     sans-serif;
   letter-spacing: -0.02em;
+}
+body[data-theme="sea"] .night-footer {
+  font-family: inherit;
 }
 body,
 h1,

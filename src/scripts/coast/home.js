@@ -12,6 +12,8 @@ const scenes = all("#cases, #tasks, #quality, .voyage, #contact, .night-scene");
 function loadScene(section) {
   section.classList.add("near");
   for (const image of section.querySelectorAll("img." + look + "view[data-src]")) {
+    const source = image.previousElementSibling;
+    if (source?.matches("source[data-srcset]")) source.srcset = source.dataset.srcset;
     if (image.dataset.srcset) image.srcset = image.dataset.srcset;
     image.src = image.dataset.src;
     image.removeAttribute("data-src");

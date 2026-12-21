@@ -17,6 +17,7 @@ const mimeTypes = {
   ".pdf": "application/pdf",
   ".xml": "application/xml; charset=utf-8",
   ".txt": "text/plain; charset=utf-8",
+  ".avif": "image/avif",
   ".webp": "image/webp",
   ".png": "image/png",
   ".jpg": "image/jpeg",
@@ -93,6 +94,18 @@ async function serveStatic(request, response, url) {
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src 'none'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto: https://t.me",
   };
+  // HTML is revalidated on every visit. Let returning readers reuse the full
+  // page (including the home page's fonts) until the static build changes.
+  if (extension === ".html") {
+    const tag = `"${match.info.size.toString(16)}-${match.info.mtimeMs.toString(16)}"`;
+    headers.ETag = "W/" + tag;
+    headers.Vary = "Accept-Encoding";
+    const validators = request.headers["if-none-match"]?.split(",") ?? [];
+    if (validators.some(value => value.trim() === "*" || value.trim().replace(/^W\//, "") === tag)) {
+      response.writeHead(304, headers);
+      return response.end();
+    }
+  }
   if (request.method === "HEAD") {
     response.writeHead(200, { ...headers, "Content-Length": match.info.size });
     return response.end();

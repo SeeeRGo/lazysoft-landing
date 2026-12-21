@@ -57,10 +57,14 @@ for (const mode of ["pixel", "hybrid"]) {
 }
 
 for (const scene of ["pixel-palm", "real-palm"]) {
-  for (const width of [768, 1088, 1440]) {
-    await sharp("public/coast/" + scene + ".webp")
-      .resize({ width })
-      .webp({ quality: width === 1440 ? 85 : 78, effort: 5, smartSubsample: true })
-      .toFile(out + "/" + scene + "-" + width + ".webp");
+  for (const width of [768, 1088, 1440, 1672]) {
+    const artwork = sharp("public/coast/" + scene + ".webp").resize({ width });
+    const path = out + "/" + scene + "-" + width;
+    await artwork.clone().avif({ quality: 48, effort: 3 }).toFile(path + ".avif");
+    // At full width the original artwork is already the WebP fallback.
+    if (width < 1672) {
+      await artwork.webp({ quality: width === 1440 ? 85 : 78, effort: 5, smartSubsample: true })
+        .toFile(path + ".webp");
+    }
   }
 }
