@@ -2,8 +2,15 @@
   <div class="inspection">
     <section class="copy">
       <h2 id="quality-title">За качество<br /> отвечаю лично</h2>
-      <p class="lead">«Заявка одна. Почему клиенту позвонили два менеджера?»</p>
-      <div class="steps" aria-live="polite">
+      <div class="lead">
+        <p>«Заявка одна. Почему клиенту позвонили два менеджера?»</p>
+        <button type="button" class="rotation" aria-controls="quality-steps" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path></path>
+          </svg>
+        </button>
+      </div>
+      <div class="steps" id="quality-steps">
         <div class="step">
           <button aria-controls="quality-a" aria-expanded="true"><span>01</span>Разбираю ваш случай</button><p
             id="quality-a"

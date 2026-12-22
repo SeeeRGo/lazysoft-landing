@@ -32,12 +32,31 @@
   font-weight: 770;
 }
 .lead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6em;
   font-size: 1.48vw;
   line-height: 1.36;
   letter-spacing: -0.025em;
   margin: 1.25em 0;
   color: #d4e4f6;
   text-wrap: pretty;
+}
+.rotation {
+  flex: none;
+  width: clamp(36px, 2.5vw, 46px);
+  aspect-ratio: 1;
+  border: 1px solid #84dfe266;
+  border-radius: 50%;
+  color: #8bf8df;
+}
+.rotation svg {
+  display: block;
+  margin: auto;
+}
+.rotation:hover {
+  background: #84dfe21a;
 }
 .steps {
   position: relative;
@@ -91,6 +110,8 @@
   color: #8bf8df;
 }
 .step p {
+  /* Keep the scene and the following section still while the description changes. */
+  min-height: calc(3lh + 1.18em);
   font-size: 1.22vw;
   line-height: 1.5;
   letter-spacing: -0.01em;
@@ -367,6 +388,7 @@
     padding: 1em 0;
   }
   .step p {
+    min-height: calc(4lh + 1.18em);
     font-size: clamp(16px, 4.1vw, 22px);
     padding-left: 2.15em;
   }
@@ -377,6 +399,11 @@
   }
   [data-phase="1"] .tag {
     left: 96%;
+  }
+}
+@media (max-width: 350px) {
+  .step p {
+    min-height: calc(5lh + 1.18em);
   }
 }
 @media (prefers-reduced-motion: reduce) {
